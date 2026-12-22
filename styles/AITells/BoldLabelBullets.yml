@@ -1,0 +1,7 @@
+extends: existence
+message: "Label-colon bullet ('%s'). AI drafts stamp a bold label on every list item. Write the bullet as a sentence, or make the labels real headings."
+level: suggestion
+scope: list
+nonword: true
+tokens:
+  - "^[A-Z][A-Za-z /&-]{1,30}:\\s"

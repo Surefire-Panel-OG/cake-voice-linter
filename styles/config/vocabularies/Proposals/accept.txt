@@ -1,0 +1,15 @@
+# Terms Vale should accept as spelled. One per line. Case-insensitive unless capitalized.
+FedRAMP
+GovCon
+SharePoint
+OneDrive
+CMMC
+NIST
+RFP
+RFI
+RFQ
+IDIQ
+GWAC
+CPARS
+SAM.gov
+misroutes

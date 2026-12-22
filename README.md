@@ -1,0 +1,168 @@
+# CAKE Voice Linter
+
+The free part of the CAKE Voice Kit: a Vale rule set that flags the habits of AI-drafted prose, the short voice brief you paste into any AI tool, and a ready-made skill for Claude, ChatGPT and Gemini. Built for proposal teams in government contracting. It works on any prose.
+
+A working Vale setup that flags the habits of AI-drafted prose: em-dashes, "not X, it's Y," three-adjective lists, rhetorical questions, bland connectors, hedges, participial tails, bold-label bullets, uniform sentence rhythm, the 2023 vocabulary (delve, tapestry, robust) and the 2026 vocabulary ("this matters," "looking ahead," "grounded"). It also checks sentence length, readability grade, undefined acronyms and, through two community packages, passive voice and weasel words.
+
+Tested on December 21, 2026 with Vale 3.32.0 on macOS. All 18 custom rules fire on `samples/before.md` and the human-written `samples/after.md` passes with one passive-voice warning.
+
+## Three ways to use it
+
+**1. Lint with Vale (the checker that never gets tired).** Install Vale, then add this repo as a package. In your own `.vale.ini`:
+
+```ini
+StylesPath = styles
+MinAlertLevel = suggestion
+Packages = https://github.com/Surefire-Panel-OG/cake-voice-linter/releases/latest/download/AITells.zip
+
+[*.{md,txt,markdown}]
+BasedOnStyles = Vale, AITells
+```
+
+Then `vale sync` once and `vale your-draft.md`. Or clone this repo and run from its folder, as described under Run it.
+
+**2. Paste the voice brief.** `brief/voice-brief-short.txt` is about 1,400 characters, which fits one instruction field. Copilot: Settings > Custom instructions. Claude: Settings > Profile > Instructions for Claude. ChatGPT: Personalization > Custom instructions. Gemini: Settings > Instructions for Gemini. It names Acme as the example company; put your own in.
+
+**3. Install the skill.** `skills/past-performance-rewrite/` is a `SKILL.md` folder in the shared format Claude, ChatGPT and Gemini all accept. Upload the folder as a skill and ask for a past-performance paragraph from your source facts.
+
+The paid kit adds the full brief, the few-shot samples, the rewrite and critic passes, setup instructions for every tool and the research behind it, plus a seat at the live workshop: https://www.surefirepanel.com/voice-kit
+
+## Install Vale
+
+macOS:
+```bash
+brew install vale
+```
+Windows:
+```bash
+winget install -e --id errata-ai.Vale
+```
+Anything else: download from https://github.com/vale-cli/vale/releases or `go install github.com/vale-cli/vale/v3/cmd/vale@latest`.
+
+Optional, for Word files (Vale does not read .docx):
+```bash
+brew install pandoc
+```
+
+## Run it
+
+From this folder:
+
+```bash
+vale sync
+```
+That downloads the two community packages named in `.vale.ini` (write-good for passive voice and weasel words, Readability for the Flesch scores) into `styles/`. Run it once, and again whenever you edit the `Packages` line.
+
+```bash
+vale samples/before.md
+```
+You will see a long list. Then:
+
+```bash
+vale samples/after.md
+```
+One warning (a passive sentence) and a few suggestions.
+
+Lint your own file:
+```bash
+vale path/to/draft.md
+```
+
+Lint a Word document by converting it first:
+```bash
+pandoc "Volume 1 Technical.docx" -t gfm -o /tmp/vol1.md && vale /tmp/vol1.md
+```
+
+Only the serious findings:
+```bash
+vale --minAlertLevel=warning draft.md
+```
+
+Only the AI-tell rules:
+```bash
+vale --filter='.Name matches "AITells"' draft.md
+```
+
+## What is in here
+
+```
+.vale.ini                          the configuration
+brief/voice-brief-short.txt        the short voice brief, paste into any AI tool
+skills/past-performance-rewrite/   a SKILL.md plus its rewrite rules
+styles/AITells/*.yml               18 rules, one per file, described below
+styles/config/vocabularies/Proposals/accept.txt   words Vale should never flag (add your acronyms and product names)
+styles/config/vocabularies/Proposals/reject.txt   words Vale should always flag as errors
+samples/before.md                  an AI-flavored past-performance paragraph (fails loudly)
+samples/after.md                   the same facts written by hand (passes)
+```
+
+`vale sync` adds `styles/write-good/` and `styles/Readability/`; do not edit those, they are overwritten on the next sync.
+
+## The rules
+
+| Rule | Level | What it catches |
+|---|---|---|
+| EmDash | error | Em-dashes, en-dashes, double hyphens |
+| Vocabulary | warning | The 2023 to 2025 word list: delve, tapestry, testament, robust, seamless, leverage, utilize, landscape, journey and about 50 more |
+| Tells2026 | warning | The newer habits: "this matters," "why this matters," "looking ahead," dependable, grounded, genuine, "serves as," "does not establish," "not necessarily," "let that sink in" |
+| Phrases | warning | Stock phrases: "in today's fast-paced," "stands as a testament," "plays a crucial role," "whether you're a," "we are committed to," "proven track record" |
+| NotXButY | warning | "It's not X, it's Y," "not just X but Y," "not only X but also Y," "more than just," "less about X and more about Y" |
+| ParticipialTails | warning | Sentences ending ", ensuring...", ", highlighting...", ", demonstrating..." |
+| Acronyms | warning | Any 2 to 6 capital-letter acronym not defined as "Spelled Out Name (ACRONYM)" somewhere in the file; common ones (RFP, FAR, DoD, NIST) are excepted |
+| SentenceLength | warning | Any sentence over 35 words |
+| ReadabilityGrade | warning | Flesch-Kincaid grade above 12 for the whole file |
+| Exclamations | warning | More than one exclamation point in a paragraph |
+| Transitions | suggestion | Furthermore, Moreover, Additionally, Ultimately, In conclusion, Thus, Notably and friends |
+| Hedging | suggestion | arguably, generally speaking, may potentially, to some extent, tends to, various, numerous |
+| Signposting | suggestion | "In this section," "as mentioned above," "let's explore," "here's why," "below is" |
+| Triplets | suggestion | "X, Y, and Z" lists of single words, for you to judge |
+| RhetoricalQuestions | suggestion | "So what does this mean for...?", "Why does this matter?", "Sound familiar?" |
+| BoldLabelBullets | suggestion | List items that start "Label: text" |
+| ColonHeadlines | suggestion | Headings shaped "Topic: Subtitle" |
+| UniformSentences | suggestion | A paragraph of four or more sentences whose word counts barely vary (standard deviation under 3.5). This is the "burstiness" check, written as a Vale script rule |
+
+Plus, from the packages: `write-good.Passive`, `write-good.Weasel`, `write-good.TooWordy`, `Readability.FleschReadingEase`, `Readability.GunningFog`, and Vale's built-in spelling check against the `Proposals` vocabulary.
+
+## Tuning it
+
+- **A rule annoys you.** Turn it off in `.vale.ini` under the `[*.{md,txt,markdown}]` section: `AITells.Triplets = NO`. Or change its level: `AITells.Transitions = warning`.
+- **A word is fine in your shop.** Add it to `styles/config/vocabularies/Proposals/accept.txt`, one per line. Add your acronyms there too, or to the `exceptions` list in `styles/AITells/Acronyms.yml`.
+- **Add a banned word.** Open `styles/AITells/Vocabulary.yml` (or `Phrases.yml`) and add a line under `tokens:`. Keep the banned-words block in your AI tool's instructions in step with it, so the model and the checker agree.
+- **Change the readability ceiling.** Edit `condition: "> 12"` in `styles/AITells/ReadabilityGrade.yml`.
+- **Change the sentence cap.** Edit `max: 35` in `styles/AITells/SentenceLength.yml`.
+- **Multiple patterns in one rule.** Use `tokens:` with `nonword: true`. Vale joins `raw:` entries into one regex rather than treating them as alternatives, which is why every multi-pattern rule here uses `tokens`.
+- **Vale 3.32 habit counts.** Vale now exposes `em_dashes`, `semicolons`, `exclamations`, `questions`, `first_person_plural`, `contractions` and `sentence_length_sd` as variables for `metric` rules, so you can write a whole-document rate rule, for example em-dashes per 100 words. The `UniformSentences` script rule here works per paragraph, which is finer.
+
+## Editor and chat integrations
+
+- **VS Code**: the "Vale VSCode" extension (ChrisChinchilla.vale-vscode) shows alerts inline. Needs Vale 3.10 or later.
+- **Claude Code, Cursor and other agents**: `vale mcp` (Vale 3.31 and later) runs Vale as a tool an AI agent can call, with `lint_text`, `list_rules` and `test_rule`. A drafting agent can lint its own output before showing it to you.
+- **Word**: no add-in. Convert with pandoc as above, or paste the text into a `.md` file.
+- **Hosted**: Vale Studio (studio.vale.sh) is a free playground for testing a rule; Vale CMS is a paid hosted editor.
+
+## Other linters worth knowing
+
+| Tool | Install | Good for | Status (Dec 2026) |
+|---|---|---|---|
+| write-good | `npm install -g write-good` | passive voice, weasel words, "so," "there is," cliches | stable, last release 2021; use via Vale |
+| proselint | `pip install proselint` | 120 usage checks (jargon, redundancy, hedging, cliches) | 0.16.0 Nov 2025, slow but alive; use via Vale |
+| alex | `npm install -g alex` | insensitive or condescending language | last release 2023 |
+| textlint | `npm i -D textlint textlint-rule-write-good textlint-rule-alex textlint-rule-terminology` | pluggable, JavaScript; the `slopless` preset targets AI tells | very active, v16.2.0 Dec 2026 |
+| LanguageTool | `brew install languagetool` or the web app | grammar; `level=picky` adds dashes, passives, wordiness | open-source server plus Premium; no AI detection |
+| Hemingway Editor | hemingwayapp.com; desktop $19.99 | grade level, hard sentences, adverbs, passive, at a glance | Plus tier adds AI rewrites |
+| Grammarly | app | tone detector, Goals per document, team Style rule sets | voice profile per person |
+| textstat | `pip install textstat` | readability numbers in a script | 0.7.13 Feb 2026 |
+
+Community Vale packages for AI tells, if you want a second opinion: `ai-tells` (tbhb, 130-plus rules, noisy by its own admission) and `AiTells` (krishnasunkam, 17 rules). Add either to the `Packages` line and sync. Note the name clash: this kit's style is `AITells`, theirs are `ai-tells` and `AiTells`.
+
+## What this kit is not
+
+It is not an AI detector and it will not make text pass one. Detectors are unreliable in both directions. This kit is a checklist a tired editor would run by hand, made fast. Read every flag and decide; a triplet or a "furthermore" is sometimes right.
+
+## License
+
+MIT. Use it, change it, ship it inside your own style. A link back is appreciated, not required.
+
+## Rather have it done for you?
+
+Surefire Panel, the company behind CAKE, will install this on your team's machines with your acronyms in the vocabulary, tune the rules to your house style, and put the voice brief in every AI tool your team uses. Thirty minutes to see if it fits: https://calendly.com/ryn-surefirepanel/30min

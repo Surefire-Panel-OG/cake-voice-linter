@@ -1,0 +1,12 @@
+extends: existence
+message: "'%s' is the 'not X, it's Y' contrast AI drafts love. State Y on its own."
+link: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - "\\b(?:it'?s|this is|that'?s|this isn'?t|it isn'?t|is|are|was|were)\\s+not\\s+(?:just|only|merely|simply|about)\\s+[^.;:]{1,60}?[,;]?\\s+(?:but|it'?s|they'?re|rather)\\b"
+  - "\\bisn'?t\\s+(?:just|only|about)\\s+[^.;:]{1,60}?[,;]?\\s+(?:it'?s|but)\\b"
+  - "\\bnot\\s+only\\s+[^.;:]{1,80}?\\bbut\\s+also\\b"
+  - "\\bmore\\s+than\\s+just\\b"
+  - "\\bless\\s+about\\s+[^.;:]{1,40}?\\s+and\\s+more\\s+about\\b"

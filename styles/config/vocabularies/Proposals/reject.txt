@@ -1,0 +1,4 @@
+# Terms Vale should always flag as errors regardless of other rules. One per line.
+synergies
+world-class
+best-in-class

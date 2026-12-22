@@ -1,0 +1,7 @@
+extends: existence
+message: "Rule-of-three list '%s'. Check it is real, not padding. Two true things beat three round ones."
+level: suggestion
+ignorecase: true
+nonword: true
+tokens:
+  - "\\b[a-z-]+,\\s+[a-z-]+,?\\s+and\\s+[a-z-]+\\b"

@@ -1,0 +1,9 @@
+extends: existence
+message: "Em-dash. Use a period, a comma, or a colon. One per page at most."
+level: error
+nonword: true
+tokens:
+  - "—"
+  - "–"
+  - " -- "
+  - "\\w--\\w"

@@ -1,0 +1,50 @@
+extends: conditional
+message: "'%s' has no definition. Spell it out on first use, then use the acronym."
+link: https://www.plainlanguage.gov/guidelines/words/minimize-abbreviations/
+level: warning
+ignorecase: false
+# Flag an acronym unless it appears as "Spelled Out Name (ACRONYM)" somewhere in the file.
+first: \b([A-Z]{2,6})\b
+second: (?:\b[A-Z][a-zA-Z-]+\s)+\(([A-Z]{2,6})s?\)
+scope: text
+exceptions:
+  - US
+  - USA
+  - UK
+  - EU
+  - IT
+  - AI
+  - PDF
+  - HTML
+  - URL
+  - FAQ
+  - CEO
+  - CFO
+  - CTO
+  - HR
+  - PhD
+  - RFP
+  - RFI
+  - RFQ
+  - SOW
+  - PWS
+  - CDRL
+  - CLIN
+  - FAR
+  - DFARS
+  - GSA
+  - DoD
+  - DOD
+  - DHS
+  - VA
+  - NASA
+  - NIST
+  - CMMC
+  - ISO
+  - CMMI
+  - PMP
+  - OK
+  - AM
+  - PM
+  - EST
+  - ET

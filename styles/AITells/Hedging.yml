@@ -1,0 +1,28 @@
+extends: existence
+message: "'%s' hedges. Decide, then say it plainly, or give the number."
+level: suggestion
+ignorecase: true
+tokens:
+  - arguably
+  - generally speaking
+  - in many cases
+  - in some cases
+  - in most cases
+  - can potentially
+  - could potentially
+  - may potentially
+  - has the potential to
+  - may help
+  - can help to
+  - to some extent
+  - to a certain degree
+  - it could be argued
+  - some might say
+  - it is possible that
+  - tends to
+  - often
+  - typically
+  - various
+  - numerous
+  - several
+  - a number of

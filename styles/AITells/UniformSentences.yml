@@ -1,0 +1,41 @@
+extends: script
+message: "Sentences in this paragraph are nearly all the same length (low burstiness). Vary them: one short, one long."
+level: suggestion
+scope: paragraph
+script: |
+  text := import("text")
+  math := import("math")
+
+  matches := []
+
+  // Split the paragraph into sentences on ., ! or ? followed by a space.
+  raw := text.re_replace("([.!?])\\s+", scope, "$1\n")
+  parts := text.split(raw, "\n")
+
+  lengths := []
+  for p in parts {
+    p = text.trim_space(p)
+    if len(p) == 0 { continue }
+    words := text.fields(p)
+    if len(words) < 3 { continue }
+    lengths = append(lengths, len(words))
+  }
+
+  n := len(lengths)
+  if n >= 4 {
+    sum := 0
+    for l in lengths { sum += l }
+    mean := float(sum) / float(n)
+
+    sq := 0.0
+    for l in lengths {
+      d := float(l) - mean
+      sq += d * d
+    }
+    sd := math.sqrt(sq / float(n))
+
+    // Four or more sentences whose lengths differ by under 3.5 words on average.
+    if sd < 3.5 {
+      matches = append(matches, {begin: 0, end: len(scope)})
+    }
+  }

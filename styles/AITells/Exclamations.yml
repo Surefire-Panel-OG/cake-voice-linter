@@ -1,0 +1,6 @@
+extends: occurrence
+message: "More than one exclamation point in a paragraph. Keep the one that is earned."
+level: warning
+scope: paragraph
+max: 1
+token: "!"

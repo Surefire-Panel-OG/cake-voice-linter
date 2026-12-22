@@ -1,0 +1,7 @@
+extends: existence
+message: "Heading with a colon subtitle ('Topic: Why It Matters'). AI drafts do this on every heading. Pick one half."
+level: suggestion
+scope: heading
+nonword: true
+tokens:
+  - "^[^:\\n]{3,60}:\\s+[A-Z][^\\n]{3,60}$"

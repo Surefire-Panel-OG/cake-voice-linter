@@ -1,0 +1,7 @@
+extends: metric
+message: "Flesch-Kincaid grade is %s. Proposal prose reads best at grade 10 to 12. Shorten sentences and swap long words."
+link: https://www.plainlanguage.gov/guidelines/
+level: warning
+formula: |
+  (0.39 * (words / sentences)) + (11.8 * (syllables / words)) - 15.59
+condition: "> 12"

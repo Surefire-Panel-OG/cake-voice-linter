@@ -1,0 +1,62 @@
+extends: existence
+message: "'%s' is a stock AI phrase. Say the specific thing instead."
+link: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+level: warning
+ignorecase: true
+tokens:
+  - in today's fast-paced
+  - in today's world
+  - in today's digital
+  - in the ever-evolving
+  - in an era of
+  - in the realm of
+  - stands as a testament
+  - serves as a testament
+  - a testament to
+  - plays a crucial role
+  - plays a vital role
+  - plays a pivotal role
+  - a wide range of
+  - a wide array of
+  - a rich tapestry
+  - at the end of the day
+  - when it comes to
+  - it's worth noting
+  - it is worth noting
+  - it is important to note
+  - it's important to note
+  - it should be noted
+  - needless to say
+  - let's dive in
+  - let's delve
+  - dive into
+  - deep dive
+  - i hope this helps
+  - great question
+  - whether you're a
+  - whether you are a
+  - look no further
+  - the bottom line
+  - at its core
+  - a game changer
+  - unlock the potential
+  - unlock the power
+  - take it to the next level
+  - a step in the right direction
+  - moving forward
+  - going forward
+  - the key takeaway
+  - key takeaways
+  - in a nutshell
+  - last but not least
+  - hit the ground running
+  - best practices
+  - proven track record
+  - unparalleled
+  - second to none
+  - we are committed to
+  - we are dedicated to
+  - we pride ourselves
+  - we understand that
+  - we recognize that
+  - we believe that

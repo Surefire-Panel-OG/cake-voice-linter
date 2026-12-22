@@ -1,0 +1,6 @@
+extends: occurrence
+message: "Sentence runs past 35 words. Split it, or cut the clause that is doing nothing."
+level: warning
+scope: sentence
+max: 35
+token: \b(\w+)\b

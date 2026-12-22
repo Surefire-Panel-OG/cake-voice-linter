@@ -1,0 +1,48 @@
+extends: existence
+message: "'%s' is a 2026-model habit (salience flags, therapy-speak, soft qualifiers). Cut it or replace it with the specific fact."
+link: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+level: warning
+ignorecase: true
+tokens:
+  - this matters
+  - that matters
+  - why this matters
+  - why it matters
+  - what matters
+  - here's what matters
+  - looking ahead
+  - dependable
+  - quietly
+  - steady
+  - grounded
+  - genuine
+  - genuinely
+  - resonate
+  - resonates
+  - sit with
+  - show up
+  - name it
+  - carries real weight
+  - carries weight
+  - the kind of
+  - does not by itself establish
+  - does not establish
+  - not necessarily
+  - based on available information
+  - should be distinguished from
+  - serves as
+  - functions as
+  - represents a
+  - boasts
+  - nestled in
+  - indelible mark
+  - evolving landscape
+  - setting the stage
+  - set the stage
+  - a pivotal moment
+  - let that sink in
+  - read that again
+  - full stop
+  - it's that simple
+  - simple as that
+  - plain and simple

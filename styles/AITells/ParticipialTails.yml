@@ -1,0 +1,8 @@
+extends: existence
+message: "'%s' is a participial tail: a sentence that ends by telling the reader what to conclude. End on the fact, or make the point its own sentence."
+link: https://www.pnas.org/doi/10.1073/pnas.2422455122
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - ",\\s+(?:highlighting|ensuring|underscoring|showcasing|emphasizing|reflecting|demonstrating|reinforcing|signaling|signalling|marking|cementing|solidifying|positioning|enabling|fostering|driving|paving|further\\s+\\w+ing)\\s+[^.;:]{3,80}\\."

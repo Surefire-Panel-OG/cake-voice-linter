@@ -1,0 +1,26 @@
+extends: existence
+message: "'%s' announces what you are about to say. Just say it."
+level: suggestion
+ignorecase: true
+tokens:
+  - in this section
+  - in this document
+  - in this proposal
+  - this section describes
+  - this section outlines
+  - as mentioned above
+  - as noted above
+  - as discussed
+  - as we will see
+  - let's explore
+  - let's take a look
+  - let's break it down
+  - let's unpack
+  - now that we've
+  - it's clear that
+  - it is clear that
+  - here's why
+  - here's how
+  - the following
+  - below is
+  - below are
