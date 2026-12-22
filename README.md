@@ -55,6 +55,8 @@ vale sync
 ```
 That downloads the two community packages named in `.vale.ini` (write-good for passive voice and weasel words, Readability for the Flesch scores) into `styles/`. Run it once, and again whenever you edit the `Packages` line.
 
+**No downloads allowed on your machine?** Skip `vale sync` and run `vale --config=vale-offline.ini samples/before.md`. That runs all 24 CAKE rules with no network.
+
 ```bash
 vale samples/before.md
 ```
@@ -89,11 +91,12 @@ vale --filter='.Name matches "AITells|Punctuation"' draft.md
 
 ```
 .vale.ini                          the configuration
+vale-offline.ini                   the same 24 rules for a machine that blocks downloads
 brief/voice-brief-short.txt        the short voice brief, paste into any AI tool
 skills/past-performance-rewrite/   a SKILL.md plus its rewrite rules
 styles/AITells/*.yml               18 rules for AI tells, one per file, described below
 styles/Punctuation/*.yml           6 rules for commas and colons, described below
-styles/config/vocabularies/Proposals/accept.txt   words Vale should never flag (add your acronyms and product names)
+styles/config/vocabularies/Proposals/accept.txt   words Vale should never flag (product, system, and agency names)
 styles/config/vocabularies/Proposals/reject.txt   words Vale should always flag as errors
 samples/before.md                  an AI-flavored past-performance paragraph (fails loudly)
 samples/after.md                   the same facts written by hand (passes)
@@ -146,7 +149,7 @@ Plus, from the packages: `write-good.Passive`, `write-good.Weasel`, `write-good.
 ## Tuning it
 
 - **A rule annoys you.** Turn it off in `.vale.ini` under the `[*.{md,txt,markdown}]` section: `AITells.Triplets = NO`. Or change its level: `AITells.Transitions = warning`.
-- **A word is fine in your shop.** Add it to `styles/config/vocabularies/Proposals/accept.txt`, one per line. Add your acronyms there too, or to the `exceptions` list in `styles/AITells/Acronyms.yml`.
+- **A word is fine in your shop.** Add it to `styles/config/vocabularies/Proposals/accept.txt`, one per line. Type it exactly as it should appear, because Vale then enforces that spelling. An acronym on this list no longer needs a definition, so add only the ones every reader knows.
 - **Add a banned word.** Open `styles/AITells/Vocabulary.yml` (or `Phrases.yml`) and add a line under `tokens:`. Keep the banned-words block in your AI tool's instructions in step with it, so the model and the checker agree.
 - **Change the readability ceiling.** Edit `condition: "> 12"` in `styles/AITells/ReadabilityGrade.yml`.
 - **Change the sentence cap.** Edit `max: 35` in `styles/AITells/SentenceLength.yml`.
