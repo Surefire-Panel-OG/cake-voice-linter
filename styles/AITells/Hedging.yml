@@ -1,5 +1,6 @@
 extends: existence
-message: "'%s' hedges. Decide, then say it plainly, or give the number."
+message: "CAKE Voice Linter: '%s' hedges. Decide, then say it plainly, or give the number."
+link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 ignorecase: true
 tokens:

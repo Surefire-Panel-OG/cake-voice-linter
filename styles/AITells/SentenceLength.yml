@@ -1,5 +1,6 @@
 extends: occurrence
-message: "Sentence runs past 35 words. Split it, or cut the clause that is doing nothing."
+message: "CAKE Voice Linter: Sentence runs past 35 words. Split it, or cut the clause that is doing nothing."
+link: https://www.surefirepanel.com/voice-kit
 level: warning
 scope: sentence
 max: 35

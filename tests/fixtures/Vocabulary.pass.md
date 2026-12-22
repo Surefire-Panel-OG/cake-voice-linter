@@ -1,0 +1,3 @@
+# Our Approach
+
+Buttercream Federal runs the desk on a single ticket system that the agency already owns. We read every ticket and send it to the right queue on the first pass. Our team will cut the queue from 2,300 misroutes a month to under 150 within the first quarter.

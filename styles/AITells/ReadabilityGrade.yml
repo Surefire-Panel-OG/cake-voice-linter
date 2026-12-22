@@ -1,6 +1,6 @@
 extends: metric
-message: "Flesch-Kincaid grade is %s. Proposal prose reads best at grade 10 to 12. Shorten sentences and swap long words."
-link: https://www.plainlanguage.gov/guidelines/
+message: "CAKE Voice Linter: Flesch-Kincaid grade is %s. Proposal prose reads best at grade 10 to 12. Shorten sentences and swap long words."
+link: https://www.surefirepanel.com/voice-kit
 level: warning
 formula: |
   (0.39 * (words / sentences)) + (11.8 * (syllables / words)) - 15.59

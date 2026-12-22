@@ -1,5 +1,6 @@
 extends: existence
-message: "Em-dash. Use a period, a comma, or a colon. One per page at most."
+message: "CAKE Voice Linter: Em-dash. Use a period, a comma, or a colon. One per page at most."
+link: https://www.surefirepanel.com/voice-kit
 level: error
 nonword: true
 tokens:

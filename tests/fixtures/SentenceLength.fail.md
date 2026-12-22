@@ -1,0 +1,3 @@
+# Transition
+
+Buttercream Federal will begin the transition on the first day of the period of performance by submitting badge requests for all twelve agents, scheduling account setup with the agency's identity team, and shadowing the incumbent's phone lines for the first two weeks so that no caller hears a new voice without a warm hand-off. During the second phase, which runs from the third week through the end of the second month, we will move the phone lines, the ticket queue, and the knowledge base to our instance one at a time, with a rollback plan for each move that the contracting officer's representative signs before we start.

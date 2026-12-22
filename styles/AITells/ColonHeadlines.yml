@@ -1,5 +1,6 @@
 extends: existence
-message: "Heading with a colon subtitle ('Topic: Why It Matters'). AI drafts do this on every heading. Pick one half."
+message: "CAKE Voice Linter: Heading with a colon subtitle ('Topic: Why It Matters'). AI drafts do this on every heading. Pick one half."
+link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 scope: heading
 nonword: true

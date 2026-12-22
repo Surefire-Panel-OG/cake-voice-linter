@@ -1,5 +1,6 @@
 extends: existence
-message: "'%s' is a bland connector AI drafts use to glue paragraphs. Cut it or join the ideas directly."
+message: "CAKE Voice Linter: '%s' is a bland connector AI drafts use to glue paragraphs. Cut it or join the ideas directly."
+link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 ignorecase: true
 tokens:

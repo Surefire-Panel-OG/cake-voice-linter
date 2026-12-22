@@ -1,0 +1,3 @@
+# Help Desk Staffing
+
+Buttercream Federal staffed the Office of Public Fountains (OPF) help desk with twelve agents in Boise. Each agent completed the OPF onboarding course before taking a call. The OPF quality team scored every tenth call.

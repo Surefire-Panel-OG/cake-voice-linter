@@ -4,7 +4,7 @@ The free part of the CAKE Voice Kit: a Vale rule set that flags the habits of AI
 
 A working Vale setup that flags the habits of AI-drafted prose: em-dashes, "not X, it's Y," three-adjective lists, rhetorical questions, bland connectors, hedges, participial tails, bold-label bullets, uniform sentence rhythm, the 2023 vocabulary (delve, tapestry, robust) and the 2026 vocabulary ("this matters," "looking ahead," "grounded"). It also checks sentence length, readability grade, undefined acronyms and, through two community packages, passive voice and weasel words.
 
-Tested on December 21, 2026 with Vale 3.32.0 on macOS. All 18 custom rules fire on `samples/before.md` and the human-written `samples/after.md` passes with one passive-voice warning.
+Tested on December 22, 2026 with Vale 3.32.0 on macOS. All 18 custom rules fire on `samples/before.md` and the human-written `samples/after.md` passes the AITells rules clean, with a few suggestions from the community packages.
 
 ## Three ways to use it
 
@@ -21,9 +21,11 @@ BasedOnStyles = Vale, AITells
 
 Then `vale sync` once and `vale your-draft.md`. Or clone this repo and run from its folder, as described under Run it.
 
-**2. Paste the voice brief.** `brief/voice-brief-short.txt` is about 1,400 characters, which fits one instruction field. Copilot: Settings > Custom instructions. Claude: Settings > Profile > Instructions for Claude. ChatGPT: Personalization > Custom instructions. Gemini: Settings > Instructions for Gemini. It names Acme as the example company; put your own in.
+**2. Paste the voice brief.** `brief/voice-brief-short.txt` is about 1,400 characters, which fits one instruction field. Copilot: Chat settings > Personalization > Custom instructions. Claude: Settings > Your Claude > Instructions for Claude. ChatGPT: Settings > Personalization > Custom instructions. Gemini: Menu > Settings > Personal Intelligence > Instructions for Gemini. It names Acme as the example company; put your own in.
 
 **3. Install the skill.** `skills/past-performance-rewrite/` is a `SKILL.md` folder in the shared format Claude, ChatGPT and Gemini all accept. Upload the folder as a skill and ask for a past-performance paragraph from your source facts.
+
+**Rolling it out to a whole team?** Read [ROLLOUT.md](ROLLOUT.md): three weeks of small steps, from one machine to every writer, with the Word route, the shared-folder route and the git route.
 
 The paid kit adds the full brief, the few-shot samples, the rewrite and critic passes, setup instructions for every tool and the research behind it, plus a seat at the live workshop: https://www.surefirepanel.com/voice-kit
 
@@ -61,7 +63,7 @@ You will see a long list. Then:
 ```bash
 vale samples/after.md
 ```
-One warning (a passive sentence) and a few suggestions.
+Clean on the AITells rules, with a few suggestions from the community packages.
 
 Lint your own file:
 ```bash
@@ -159,9 +161,18 @@ Community Vale packages for AI tells, if you want a second opinion: `ai-tells` (
 
 It is not an AI detector and it will not make text pass one. Detectors are unreliable in both directions. This kit is a checklist a tired editor would run by hand, made fast. Read every flag and decide; a triplet or a "furthermore" is sometimes right.
 
-## License
+## License, and a word to software vendors
 
-MIT. Use it, change it, ship it inside your own style. A link back is appreciated, not required.
+This repo is under the [PolyForm Shield License 1.0.0](LICENSE.md). In plain words:
+
+- **Any company may use it on its own proposals**, change it, add rules, put it on every writer's machine and keep the changes private. No fee, no permission needed, no attribution required (a link back is appreciated).
+- **Nobody may build or sell a product that competes with it, or with the CAKE Voice Kit, the workshops or Surefire Panel's services, using it.** That includes bundling these rules into proposal software, a writing assistant, a browser extension or a hosted checker, free or paid. The license text spells out what counts as competing, and it reads broadly on purpose.
+
+Every alert carries the CAKE Voice Linter name and a link to the kit page. That is deliberate. Strip them and you are no longer using this software under its license. If you are a vendor and want these rules inside your product, write to ryn@surefirepanel.com and ask. The answer might be yes.
+
+## Tests
+
+`bash tests/run.sh` checks that every rule fires on a fixture that should trip it and stays quiet on one that should not, then runs both samples against a recorded baseline. Run it after you change a rule. It needs Vale 3 and Python 3.
 
 ## Rather have it done for you?
 

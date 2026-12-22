@@ -1,5 +1,6 @@
 extends: existence
-message: "'%s' announces what you are about to say. Just say it."
+message: "CAKE Voice Linter: '%s' announces what you are about to say. Just say it."
+link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 ignorecase: true
 tokens:
@@ -21,6 +22,6 @@ tokens:
   - it is clear that
   - here's why
   - here's how
-  - the following
+  - the following (?:section|sections|steps|points|items|list|table|paragraphs?)
   - below is
   - below are

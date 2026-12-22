@@ -1,0 +1,71 @@
+# Tests for the CAKE Voice Linter
+
+These tests prove that each of the 18 rules in `styles/AITells/` fires on the text it should catch and stays quiet on clean proposal prose.
+
+## Run it
+
+From the repository folder:
+
+```bash
+bash tests/run.sh
+```
+
+You need Vale 3 (`brew install vale`) and Python 3. Nothing else. On a fresh clone the script runs `vale sync` once to fetch the two community packages, which needs an internet connection.
+
+A good run ends with one line:
+
+```
+PASSED: 18 rules, 38 checks (36 fixtures + 2 samples), 0 failures
+```
+
+A bad run ends with `FAILED:` and a list naming each fixture that broke, the rule, and the words that fired. The exit code is 0 on success and 1 on failure.
+
+## What it checks
+
+1. Every rule file has a fail fixture, a pass fixture and an entry in `expected.json`.
+2. Each `fixtures/<Rule>.fail.md` raises that rule at least `fail_min` times.
+3. Each `fixtures/<Rule>.pass.md` raises that rule zero times. Other rules may fire on a pass fixture; the test only looks at the rule under test.
+4. `samples/before.md` raises at least the baseline below, in total and per rule.
+5. `samples/after.md` raises zero alerts, apart from the known exceptions listed in `KNOWN-ISSUES.md`. Any new alert fails the run.
+
+## Baseline, Dec 22, 2026, Vale 3.32.0
+
+`samples/before.md` raises 47 alerts. 39 come from AITells:
+
+| Rule | Alerts |
+|---|---|
+| Vocabulary | 16 |
+| Phrases | 7 |
+| Transitions | 4 |
+| BoldLabelBullets | 3 |
+| Acronyms | 2 |
+| NotXButY | 2 |
+| Triplets | 2 |
+| ColonHeadlines | 1 |
+| EmDash | 1 |
+| RhetoricalQuestions | 1 |
+
+The other 8 come from the community packages: write-good Adverbs 4, Passive 1, So 1, and Readability FleschReadingEase 1, GunningFog 1.
+
+`samples/after.md` raises 5 alerts today. All five are recorded in `KNOWN-ISSUES.md`.
+
+## When a rule changes
+
+1. Run `bash tests/run.sh` and read what broke.
+2. If the rule now catches more, the run still passes and prints a note. Raise `fail_min` for that rule in `expected.json` if the new count is right.
+3. If the rule now catches less, fix the rule or rewrite the fail fixture so it holds a sentence the rule is meant to catch. Do not lower `fail_min` just to get a green run.
+4. If a pass fixture starts firing, decide whether the rule is too broad or the fixture really is bad prose. Fix one of them, never both at once.
+
+## Adding a new rule
+
+1. Add `styles/AITells/<Rule>.yml`.
+2. Add `tests/fixtures/<Rule>.fail.md` with two to four sentences of made-up proposal prose that should trigger it.
+3. Add `tests/fixtures/<Rule>.pass.md` with clean prose on the same subject that should not.
+4. Add `"<Rule>": {"fail_min": N}` to `expected.json`, where N is the number of hits you wrote into the fail fixture.
+5. Run the suite. It fails if any of the three files is missing.
+
+## House rules for fixtures
+
+- Invented companies and agencies only. Buttercream Federal and the Office of Public Fountains are the house examples. Never a real contractor.
+- Pass fixtures follow the same voice rules as everything else CAKE ships: no em-dashes or en-dashes, plain words, "proposal manager" spelled out.
+- Fail fixtures may break any rule, since that is their job.

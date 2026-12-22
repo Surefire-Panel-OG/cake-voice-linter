@@ -1,5 +1,6 @@
 extends: existence
-message: "'%s' is a rhetorical question. Evaluators are not reading for suspense. Answer it as a statement."
+message: "CAKE Voice Linter: '%s' is a rhetorical question. Evaluators are not reading for suspense. Answer it as a statement."
+link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 ignorecase: true
 nonword: true

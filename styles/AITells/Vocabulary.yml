@@ -1,6 +1,6 @@
 extends: existence
-message: "'%s' is a word AI drafts lean on. Use a plainer word or cut it."
-link: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+message: "CAKE Voice Linter: '%s' is a word AI drafts lean on. Use a plainer word or cut it."
+link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: true
 tokens:

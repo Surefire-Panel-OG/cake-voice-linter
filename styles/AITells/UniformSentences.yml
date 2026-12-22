@@ -1,5 +1,6 @@
 extends: script
-message: "Sentences in this paragraph are nearly all the same length (low burstiness). Vary them: one short, one long."
+message: "CAKE Voice Linter: Sentences in this paragraph are nearly all the same length (low burstiness). Vary them: one short, one long."
+link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 scope: paragraph
 script: |
@@ -34,8 +35,8 @@ script: |
     }
     sd := math.sqrt(sq / float(n))
 
-    // Four or more sentences whose lengths differ by under 3.5 words on average.
-    if sd < 3.5 {
+    // Four or more sentences whose lengths differ by under 2.5 words on average.
+    if sd < 2.5 {
       matches = append(matches, {begin: 0, end: len(scope)})
     }
   }

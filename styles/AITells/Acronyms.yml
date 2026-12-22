@@ -1,6 +1,6 @@
 extends: conditional
-message: "'%s' has no definition. Spell it out on first use, then use the acronym."
-link: https://www.plainlanguage.gov/guidelines/words/minimize-abbreviations/
+message: "CAKE Voice Linter: '%s' has no definition. Spell it out on first use, then use the acronym."
+link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: false
 # Flag an acronym unless it appears as "Spelled Out Name (ACRONYM)" somewhere in the file.
@@ -45,6 +45,5 @@ exceptions:
   - PMP
   - OK
   - AM
-  - PM
   - EST
   - ET

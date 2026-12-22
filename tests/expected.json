@@ -1,0 +1,87 @@
+{
+  "_about": "Expected counts for tests/run.sh. fail_min: the rule must fire at least this many times on tests/fixtures/<Rule>.fail.md. Every <Rule>.pass.md must raise zero alerts from that rule. Baseline recorded Dec 22, 2026 with Vale 3.32.0.",
+  "rules": {
+    "Acronyms": {
+      "fail_min": 3
+    },
+    "BoldLabelBullets": {
+      "fail_min": 3
+    },
+    "ColonHeadlines": {
+      "fail_min": 2
+    },
+    "EmDash": {
+      "fail_min": 4
+    },
+    "Exclamations": {
+      "fail_min": 2
+    },
+    "Hedging": {
+      "fail_min": 5
+    },
+    "NotXButY": {
+      "fail_min": 4
+    },
+    "ParticipialTails": {
+      "fail_min": 3
+    },
+    "Phrases": {
+      "fail_min": 6
+    },
+    "ReadabilityGrade": {
+      "fail_min": 1
+    },
+    "RhetoricalQuestions": {
+      "fail_min": 4
+    },
+    "SentenceLength": {
+      "fail_min": 2
+    },
+    "Signposting": {
+      "fail_min": 5
+    },
+    "Tells2026": {
+      "fail_min": 6
+    },
+    "Transitions": {
+      "fail_min": 6
+    },
+    "Triplets": {
+      "fail_min": 3
+    },
+    "UniformSentences": {
+      "fail_min": 2
+    },
+    "Vocabulary": {
+      "fail_min": 9
+    }
+  },
+  "samples": {
+    "before": {
+      "_about": "samples/before.md must raise at least min_total alerts, and at least min_by_check of each listed check.",
+      "min_total": 47,
+      "min_by_check": {
+        "AITells.Acronyms": 2,
+        "AITells.BoldLabelBullets": 3,
+        "AITells.ColonHeadlines": 1,
+        "AITells.EmDash": 1,
+        "AITells.NotXButY": 2,
+        "AITells.Phrases": 7,
+        "AITells.RhetoricalQuestions": 1,
+        "AITells.Transitions": 4,
+        "AITells.Triplets": 2,
+        "AITells.Vocabulary": 16
+      }
+    },
+    "after": {
+      "_about": "samples/after.md must raise zero alerts. known_exceptions lists alerts that fire today and are recorded in tests/KNOWN-ISSUES.md; each may fire up to the count given. Anything else fails the suite. Delete an entry once the sample or rule is fixed.",
+      "max_total": 0,
+      "known_exceptions": {
+        "Readability.FleschReadingEase": 1,
+        "Readability.GunningFog": 1,
+        "write-good.TooWordy": 1,
+        "write-good.Passive": 1
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 extends: existence
-message: "Rule-of-three list '%s'. Check it is real, not padding. Two true things beat three round ones."
+message: "CAKE Voice Linter: Rule-of-three list '%s'. Check it is real, not padding. Two true things beat three round ones."
+link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 ignorecase: true
 nonword: true
