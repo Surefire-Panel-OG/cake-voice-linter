@@ -2,9 +2,11 @@
 
 What changed in each version of the CAKE Voice Linter. To update without losing your own settings, read [Updating](README.md#updating) in the README.
 
-## v1.3.0 (not released yet)
+## v1.3.0 (December 22, 2026)
 
 **In short:** a checker for Word documents, six new rules, far fewer false alarms, and messages that say what to do. There are now 30 rules, 24 for AI tells and 6 for commas and colons. No rule was renamed or removed, so your own `.vale.ini`, accept list and reject list keep working.
+
+On text the rules had never seen (4,900 words, with 186 marked tells), 95% of the flags were right, up from 74%. Wrong flags fell from 48 to 8. The rules found 70% of the tells, up from 64%, so they still miss some. An AI model marked the tells, and no person has checked them.
 
 ### New: check a Word document
 

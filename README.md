@@ -133,7 +133,7 @@ CHANGELOG.md                       what changed in each version, with the number
 
 | Rule | Level | What it catches |
 |---|---|---|
-| EmDash | error | Em-dashes, double hyphens, and en-dashes used as punctuation. Ranges (1:00–2:30, May 5, 2026 – May 4, 2031, FY26–FY28) and a lone dash in an empty table cell pass |
+| EmDash | error | Em-dashes, double hyphens, and en-dashes used as punctuation. Ranges of times, dates and fiscal years pass, and so does a lone dash in an empty table cell |
 | ChatLeftovers | error | What a chat tool says around a draft: "Certainly!", "Would you like me to," "feel free to ask," NEED SOURCE, and links tagged utm_source=chatgpt.com |
 | Vocabulary | warning | The 2023 to 2025 word list: delve, tapestry, testament, robust, seamless, leverage, utilize, landscape, journey, and about 60 more. Plain uses pass, such as "unlock the account" and "landscape crew" |
 | Tells2026 | warning | The newer habits: "this matters," "why this matters," "looking ahead," dependable, grounded, genuine, steady, "serves as," "does not establish," "not necessarily," "let that sink in" |
