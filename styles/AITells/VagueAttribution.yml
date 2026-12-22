@@ -4,10 +4,11 @@ link: https://www.surefirepanel.com/voice-kit
 level: warning
 # Why: the research report (2.1, "Word level") lists vague attribution, "experts say," "observers note,"
 # "industry reports" with nobody named. No other rule caught it, and an evaluator cannot check it.
+# "Our experts recommend" and "two subject matter experts say" pass, because a reader can ask who.
 ignorecase: true
 nonword: true
 tokens:
-  - '\b(?:many |most |some |industry |leading )?(?:experts|observers|analysts|researchers|practitioners|industry leaders|thought leaders) (?:say|note|agree|believe|suggest|argue|recognize|warn|recommend|point out)\b'
+  - '(?<!\b(?:matter|our|these|those|two|three|four|five|six|\d+) )\b(?:many |most |some |industry |leading )?(?:experts|observers|analysts|researchers|practitioners|industry leaders|thought leaders) (?:say|note|agree|believe|suggest|argue|recognize|warn|recommend|point out)\b'
   - '\b(?:studies|(?<!\w )research|surveys|industry reports|industry data|evidence) (?:consistently )?(?:shows?|suggests?|indicates?|demonstrates?|confirms?|finds?|has shown|have shown)\b'
   - '\b(?:it is|is|are) (?:widely|universally) (?:recognized|regarded|acknowledged|accepted|considered|known|believed)\b'
   - '\baccording to (?:experts|industry experts|analysts|studies|research|industry reports)\b'

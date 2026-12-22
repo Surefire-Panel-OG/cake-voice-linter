@@ -1,0 +1,3 @@
+# Keep the Windows line endings these two files need, on every machine.
+check/*.cmd -text
+check/*.ps1 -text

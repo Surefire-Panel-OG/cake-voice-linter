@@ -48,7 +48,7 @@ const NAMES = {
   "Punctuation.Spacing": "Spacing around commas and colons",
   "Vale.Spelling": "Spelling and names",
   "Vale.Terms": "Names typed the wrong way",
-  "Vale.Avoid": "Words your team banned",
+  "Vale.Avoid": "Banned words",
   "Vale.Repetition": "Repeated words",
 };
 const LEVELS = { error: "Fix", warning: "Check", suggestion: "Consider" };
@@ -485,9 +485,8 @@ function quote(doc, a) {
 function report(name, doc, alerts) {
   const groups = {};
   alerts.forEach(a => {
-    const g = groups[a.Check] = groups[a.Check] || { id: a.Check, level: a.Severity, count: 0, items: [], seen: {} };
+    const g = groups[a.Check] = groups[a.Check] || { id: a.Check, level: a.Check === "Vale.Spelling" ? "warning" : a.Severity, count: 0, items: [], seen: {} };
     g.count++;
-    if (RANK[a.Severity] < RANK[g.level]) g.level = a.Severity;
     const q = quote(doc, a);
     const key = ONCE.includes(a.Check) ? "w:" + a.Match : "s:" + a.Line + q.before + "|" + q.hit;
     if (g.seen[key]) { g.seen[key].times++; return; }
@@ -515,7 +514,7 @@ function report(name, doc, alerts) {
   if (!alerts.length) o.push("<h2>Nothing flagged</h2><p>No rule found anything in this draft. A person should still read it.</p>");
   else {
     o.push("<p class=\"score\"><b>" + rate(total) + "</b> flags per 1,000 words</p>");
-    o.push("<p class=\"meta\">" + count("error") + " to fix, " + count("warning") + " to check, " + count("suggestion") + " to consider" + (spelling ? ", and " + spelling + " spelling or name flags counted apart" : "") + ". A flag is a question, not a verdict. Read the sentence and decide.</p>");
+    o.push("<p class=\"meta\">" + count("error") + " to fix, " + count("warning") + " to check, " + count("suggestion") + " to consider" + (spelling ? ", and " + spelling + " spelling or name flags counted apart" : "") + ". Read each sentence and decide. A flag can be wrong.</p>");
     o.push("<table><thead><tr><th>Rule</th><th>Level</th><th class=\"n\">Flags</th><th class=\"n\">Per 1,000 words</th></tr></thead><tbody>");
     list.forEach((g, i) => o.push("<tr><td><a href=\"#g" + i + "\">" + title(g) + "</a></td><td>" + (LEVELS[g.level] || "") + "</td><td class=\"n\">" + g.count + "</td><td class=\"n\">" + rate(g.count) + "</td></tr>"));
     o.push("</tbody></table>");

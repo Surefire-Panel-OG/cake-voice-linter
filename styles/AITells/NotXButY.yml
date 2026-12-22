@@ -23,4 +23,6 @@ tokens:
   # is not a plan. It is a promise.
   - '(?:\b(?:is|are|was|were|isn|aren|wasn|weren)|[''’](?:s|re))(?:\s+not|[''’]t)\s+(?:a|an|the)\s+(?:[\w''’-]+\s+){0,5}[\w''’-]+[,;.]\s+(?:it|they|this|that)(?:[''’]s|[''’]re|\s+is|\s+are|\s+was|\s+were)\s+(?:a|an|the)\b'
   # The goal isn't more data. The goal is better decisions.
-  - '\bthe\s+([\w-]+)\s+(?:is not|isn[''’]t|was not|wasn[''’]t)\s+[^.;:!?]{1,60}[.;]\s+(?:the\s+\1|it)\s+(?:is|was)\b(?!\s+not\b)'
+  - '\bthe\s+([\w-]+)\s+(?:is not|isn[''’]t|was not|wasn[''’]t)\s+[^.;:!?]{1,60}[.;]\s+the\s+\1\s+(?:is|was)\b(?!\s+not\b)'
+  # The goal is not speed. It is accuracy.
+  - '\bthe\s+(?:real\s+)?(?:goal|point|aim|issue|problem|question|challenge|answer|focus|key|difference|risk|job)\s+(?:is not|isn[''’]t|was not|wasn[''’]t)\s+[^.;:!?]{1,60}[,.;]\s+it(?:[''’]s|\s+is|\s+was)\b(?!\s+not\b)'

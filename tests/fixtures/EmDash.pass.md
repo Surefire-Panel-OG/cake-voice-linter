@@ -5,3 +5,5 @@ Buttercream Federal starts the transition on day one, and badge requests go in b
 | Phase | Owner |
 |---|---|
 | Phones | — |
+
+The period of performance is May 5, 2026 – May 4, 2031. The ceiling is $1.1M–$1.4M across FY26–FY28. Dana Whitfield, March 2023 – Present, leads Sections 3.2.1–3.2.4.
