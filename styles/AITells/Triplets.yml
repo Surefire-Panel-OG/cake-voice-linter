@@ -12,7 +12,7 @@ script: |
   praise := "|" + text.join([
     "accountability", "accountable", "accurate", "adaptability", "adaptable", "agile", "agility",
     "attentive", "clarity", "clear", "collaboration", "collaborative", "commitment", "committed",
-    "compassion", "compliant", "comprehensive", "confidence", "consistency", "consistent",
+    "compassion", "compliant", "comprehensive", "actionable", "confidence", "consistency", "consistent",
     "creativity", "credibility", "dedicated", "dedication", "dependability", "dependable",
     "diligence", "disciplined", "discipline", "effective", "effectiveness", "efficiency",
     "efficient", "empathy", "excellence", "experienced", "expertise", "fast", "flexibility",
@@ -36,6 +36,12 @@ script: |
     if n >= 2 {
       matches = append(matches, {begin: m[0].begin, end: m[0].end})
     }
+  }
+
+  // Stock threes that turn up in every bid.
+  stock := `(?i)\b(?:people, process(?:es)?,? and (?:technology|technologies|platforms?|tools)|(?:recruit, train,? and retain|recruiting, training,? and retaining)|(?:on time, on budget|on schedule, on budget|on time, within budget),? and [a-z-]+)\b`
+  for m in text.re_find(stock, scope, -1) {
+    matches = append(matches, {begin: m[0].begin, end: m[0].end})
   }
 
   announced := `(?i)\b(?:bring|brings|offer|offers|gets?|gives?|deliver|delivers|provides?|rests? on|built on|on|with|our|these|share|these are|there are|taught us|has|have) three (?:\w+ )?(?:things|strengths|pillars|principles|reasons|benefits|advantages|commitments|lessons|promises|priorities)\b`

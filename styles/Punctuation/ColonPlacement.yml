@@ -7,5 +7,5 @@ nonword: true
 # A colon follows a complete statement. It never comes between a verb or a preposition and what it introduces.
 # A stem that ends its line and leads into bullets is left alone.
 tokens:
-  - '\b(?:such as|including|includes|include|consists of|consist of|especially):(?=[ \t]+\S)'
+  - '\b(?:such as|including|includes|included|include|consists of|consist of|especially):(?=[ \t]+\S)'
   - '(?<!\b(?:what|who|where|when|how|why|which|that)\b[^.:?!]{0,40})\b(?:is|are|was|were):(?=[ \t]+[a-z])'

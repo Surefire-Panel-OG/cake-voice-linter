@@ -8,5 +8,5 @@ level: suggestion
 scope: raw
 nonword: true
 tokens:
-  - '(?m)^[ \t]*(?:[-*+•▪●]|\d{1,2}[.)])[ \t]+(?!\W*(?i:(?:tier|phase|task|step|priority|level|week|day|month|year|site|volume|section|factor) (?:\d|[IVX]))|\W*(?i:contract|client|customer|agency|value|total|price|cost|budget|period|term|dates?|start|end|phone|tel|fax|e-?mail|name|title|role|location|place|address|website|url|NAICS|DUNS|UEI|CAGE|POC|point of contact|reference|size|status|number|scope)\b[^:\n]{0,25}:)(?:\*\*|__)?[A-Z][A-Za-z0-9’'' /&,()-]{1,40}:(?:\*\*|__)?[ \t]+(?=\S)'
+  - '(?m)^[ \t]*(?:[-*+•▪●]|\d{1,2}[.)])[ \t]+(?!\W*(?i:(?:tier|phase|task|step|priority|level|site|volume|section|factor) (?:\d|[IVX]))|\W*(?i:contract|client|customer|agency|value|total|price|cost|budget|period|term|dates?|start|end|phone|tel|fax|e-?mail|name|title|role|location|place|address|website|url|NAICS|DUNS|UEI|CAGE|POC|point of contact|reference|size|status|number|scope)\b[^:\n]{0,25}:)(?:\*\*|__)?[A-Z][A-Za-z0-9’'' /&,()-]{1,40}:(?:\*\*|__)?[ \t]+(?=\S)'
   - '(?m)^[ \t]*(?:[-*+•▪●]|\d{1,2}[.)])[ \t]+(?:\*\*|__)[A-Z][^*_\n]{1,60}\.(?:\*\*|__)[ \t]+(?=\S)'

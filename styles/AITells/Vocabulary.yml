@@ -62,6 +62,10 @@ tokens:
   - 'utilize[sd]?'
   - utilizing
   - vibrant
+  - 'spearhead(?:s|ed|ing)?'
+  - unwavering
+  - nuanced
+  - paradigm shift
   - 'showcase[sd]?'
   - '(?<!, )showcasing'
   - paramount

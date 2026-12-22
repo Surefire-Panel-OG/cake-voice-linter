@@ -12,7 +12,7 @@ tokens:
   - 'as discussed(?=,)'
   - as we will see
   - 'let[''’]s explore'
-  - 'let[''’]s take a look'
+  - 'let[''’]s take a (?:closer |quick |deeper )?look'
   - 'let[''’]s break it down'
   - 'let[''’]s unpack'
   - 'now that we[''’]ve'

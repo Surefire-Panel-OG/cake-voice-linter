@@ -4,11 +4,11 @@ link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 ignorecase: true
 nonword: true
-# Most of these are connectors only when a comma follows them. "Overall goals," "significantly
+# Most of these are connectors only at the start of a sentence with a comma after them. "Overall goals," "significantly
 # faster" and "in addition to the pumps" are ordinary uses, so they pass.
 tokens:
   - '\b(?:furthermore|moreover|additionally)\b'
   - '\bin (?:conclusion|summary|essence|closing)(?=,)'
   - '\bto (?:summarize|sum up)(?=,)'
-  - '\b(?:in addition|overall|ultimately|consequently|notably|importantly|significantly|essentially|fundamentally|hence|as such|that said|with that in mind)(?=,)'
+  - '(?<=(?:^|[.!?;:]\s+|\*\*\s?))(?:in addition|in short|overall|ultimately|consequently|notably|importantly|significantly|essentially|fundamentally|hence|as such|that said|with that in mind)(?=,)'
   - '(?<=(?:^|[.!?;]\s+))(?:thus|hence)\b'

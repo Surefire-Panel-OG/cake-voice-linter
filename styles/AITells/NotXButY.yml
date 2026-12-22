@@ -4,15 +4,23 @@ link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: true
 nonword: true
-# The last three patterns are the forms the late-2026 models use now that "not just X, it's Y" is
-# trained down: "a process problem, not a staffing problem," "is not a cost, it is a promise,"
-# "This is not a plan. It is a promise." They need matching a/an/the on both sides,
-# so "The part is not in stock. It is on order." passes.
+# "Not just X, it's Y" is the old form. The late-2026 models write the quieter ones: "a process
+# problem, not a staffing problem" and "This is not a plan. It is a promise." The two-sentence
+# patterns need the same small word on both sides (a and a, about and about), so
+# "The part is not in stock. It is on order." passes.
 tokens:
-  - "\\b(?:it['’]?s|this is|that['’]?s|this isn['’]?t|it isn['’]?t|is|are|was|were)\\s+not\\s+(?:just|only|merely|simply|about)\\s+[^.;:]{1,60}?[,;]?\\s+(?:but|it['’]?s|it is|they['’]?re|they are|rather)\\b"
-  - "\\b(?:is|are|was|were|do|does)n['’]?t\\s+(?:just|only|merely|simply|about)\\s+[^.;:]{1,60}?[,;]?\\s+(?:it['’]?s|it is|they['’]?re|they are|but)\\b"
-  - "\\bnot\\s+only\\s+[^.;:]{1,80}?\\bbut\\s+also\\b"
-  - "\\bmore\\s+than\\s+just\\b"
-  - "\\bless\\s+about\\s+[^.;:]{1,40}?\\s+and\\s+more\\s+about\\b"
-  - "\\b(?:a|an|the)\\s+[\\w'’-]+(?:\\s+[\\w'’-]+){0,4},\\s+not\\s+(?:a|an|the)\\s+[\\w'’-]+"
-  - "\\b(?:is|are|was|were)(?:\\s+not|n['’]t)\\s+(?:a|an|the|about)\\s+(?:[\\w'’-]+\\s+){0,5}[\\w'’-]+[,;.]\\s+(?:it|they|this|that)(?:['’]s|['’]re|\\s+is|\\s+are|\\s+was|\\s+were)\\s+(?:a|an|the|about)\\b"
+  # is not just X, it's Y / aren't just X; they are Y / not just X but also Y
+  - '(?:\b(?:not|never)|n[''’]t)\s+(?:just|only|merely|simply|solely)\s+[^.;:!?]{1,80}?(?:[,;—–-]|\s)\s*(?:it[''’]?s|it is|they[''’]?re|they are|we[''’]?re|we are|but(?:\s+also)?|rather)\b'
+  - '\bnot\s+only\b[^.;:!?]{1,120}?\balso\b'
+  - '\b(?:is|are|was|were|it[''’]?s|that[''’]?s)(?:\s+not|\s+never|n[''’]t)\s+about\s+[^.;:!?]{1,60}?[,;.]\s+(?:but|(?:it|they|this|that)(?:[''’]s|[''’]re|\s+is|\s+are|\s+was|\s+were)\s+about|(?:it|they|this|that)(?:[''’]s|[''’]re|\s+is|\s+are|\s+was|\s+were))\b'
+  - '\bmore\s+than\s+just\b'
+  - '\bless\s+about\s+[^.;:]{1,40}?\s+and\s+more\s+about\b'
+  # doesn't simply log problems. It solves them.
+  - '\b(?:do|does|did|is|are|was|were|will|can)(?:\s+not|n[''’]t)\s+(?:just|only|merely|simply)\s+[^.;:!?]{1,80}\.\s+(?:it|they|we)\b'
+  # a process problem, not a staffing problem / not an afterthought, but a mindset
+  - '\b(?:a|an|the)\s+[\w''’-]+(?:\s+[\w''’-]+){0,4},\s+not\s+(?:a|an|the)\s+[\w''’-]+'
+  - '\bnot\s+(?:a|an|the)\s+(?:[\w''’-]+\s+){0,4}[\w''’-]+,?\s+but\s+(?:a|an|the)\s+[\w''’-]+'
+  # is not a plan. It is a promise.
+  - '\b(?:is|are|was|were|isn|aren|wasn|weren)(?:\s+not|[''’]t)\s+(?:a|an|the)\s+(?:[\w''’-]+\s+){0,5}[\w''’-]+[,;.]\s+(?:it|they|this|that)(?:[''’]s|[''’]re|\s+is|\s+are|\s+was|\s+were)\s+(?:a|an|the)\b'
+  # The goal isn't more data. The goal is better decisions.
+  - '\bthe\s+([\w-]+)\s+(?:is not|isn[''’]t|was not|wasn[''’]t)\s+[^.;:!?]{1,60}[.;]\s+(?:the\s+\1|it)\s+(?:is|was)\b(?!\s+not\b)'

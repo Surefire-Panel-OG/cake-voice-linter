@@ -5,10 +5,11 @@ level: suggestion
 ignorecase: true
 nonword: true
 tokens:
-  - "\\b(?:so\\s+)?what\\s+does\\s+(?:this|that|it|all\\s+this)\\s+mean(?:\\s+for\\s+[\\w\\s'’]{1,40})?\\?"
-  - "\\b(?:so\\s+)?why\\s+does\\s+(?:this|that|it|any\\s+of\\s+this)\\s+matter(?:\\s+(?:to|for)\\s+[\\w\\s'’]{1,40})?\\?"
+  - "\\b(?:so\\s+)?what\\s+does\\s+(?:this|that|it|all\\s+this)\\s+mean(?:\\s+for\\s+[^.?!]{1,80})?\\?"
+  - "\\b(?:so\\s+)?why\\s+does\\s+(?:this|that|it|any\\s+of\\s+this)\\s+matter(?:\\s+(?:to|for)\\s+[^.?!]{1,80})?\\?"
   - "\\bthe\\s+(?:answer|result|solution|key|secret|difference|catch|takeaway)\\?"
   - "\\bsound\\s+familiar\\?"
   - "\\bwhat(?:['’]?s|\\s+is)\\s+the\\s+(?:catch|difference|takeaway|point)\\?"
-  - "\\bhow\\s+do\\s+we\\s+(?:know|do\\s+(?:this|it|that)|get\\s+there)\\?"
-  - "\\bwhy\\s+(?:choose|pick|select)\\s+[\\w\\s]{1,40}\\?"
+  - "\\bhow\\s+(?:do|did|does|will|can)\\s+(?:we|you|it|this)\\b[^.?!]{0,80}\\?"
+  - "\\bwhat\\s+(?:do|did|does|will|can|if)\\s+(?:we|you)\\b[^.?!]{0,80}\\?"
+  - "\\bwhy\\s+(?:choose|pick|select)\\s+[^.?!]{1,60}\\?"

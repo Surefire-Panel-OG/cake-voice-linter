@@ -8,3 +8,4 @@ nonword: true
 # "Nothing but" and "no one but" are a different word and pass.
 tokens:
   - '(?<![,;:.?!(–—-]|\b(?:not|all|nothing|anything|everything|none|no one|nobody|anyone|everyone|last|cannot help))(?<!\bnot [^,;:.?!]{1,60}) but (?:I|we|you|he|she|they|it|there)(?:[''’](?:s|re|ve|ll|d))? \w+'
+  - '(?<![,;:.?!(–—-]|\b(?:not|all|nothing|anything|everything|none|no one|nobody|anyone|everyone|last))(?<!\bnot [^,;:.?!]{1,60}) but (?:the|our|this|these|that|those|each|every|their|its) (?:[\w-]+ ){1,3}(?:is|are|was|were|has|have|had|will|can|could|may|must|did|does|do|should|would|(?!need|speed|feed)[a-z]{2,}ed)\b'

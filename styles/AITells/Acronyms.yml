@@ -59,6 +59,38 @@ exceptions:
   - DC
   - ID
   - TV
+  # Departments, agencies and titles every federal reader knows.
+  - FBI
+  - CIA
+  - GAO
+  - OMB
+  - OPM
+  - HHS
+  - HUD
+  - DOE
+  - DOI
+  - DOJ
+  - DOL
+  - DOT
+  - USDA
+  - EPA
+  - FDA
+  - CDC
+  - NIH
+  - IRS
+  - FAA
+  - FEMA
+  - FCC
+  - FTC
+  - NSF
+  - NOAA
+  - USPS
+  - USAF
+  - USMC
+  - USCG
+  - NATO
+  - CIO
+  - COO
   # Roman numerals (Volume II, Phase IV) and words typed in capitals for emphasis.
   - II
   - III

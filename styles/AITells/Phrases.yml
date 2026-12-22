@@ -5,7 +5,7 @@ level: warning
 ignorecase: true
 # ['’] matches both the straight apostrophe and the curly one Word types.
 tokens:
-  - 'in today[''’]s (?:fast-paced|world|digital|environment|complex)'
+  - 'in today[''’]s (?:fast-paced|world|digital|environment|complex|competitive|rapidly|ever-)'
   - in the ever-evolving
   - in an era of
   - in the realm of
@@ -37,6 +37,8 @@ tokens:
   - look no further
   - 'the bottom line(?! up front| of\b)'
   - at its core
+  - at the heart of
+  - above and beyond
   - a game changer
   - 'unlock the (?:full )?potential'
   - 'unlock the (?:full )?power'
@@ -56,7 +58,7 @@ tokens:
   - 'track record of (?:success|excellence)'
   - unparalleled
   - second to none
-  - we are committed to
+  - '(?:we are|we remain|[\w-]+(?<!\bfunds?) (?:is|remains)) (?:fully |deeply |firmly |strongly )?committed to'
   - 'we[''’]re committed to'
   - we are dedicated to
   - 'we[''’]re dedicated to'

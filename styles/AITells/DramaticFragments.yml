@@ -1,0 +1,14 @@
+extends: existence
+message: "CAKE Voice Linter: Join '%s' into one full sentence that states the fact."
+link: https://www.surefirepanel.com/voice-kit
+level: suggestion
+# Why: the research report (2.1, "Sentence level") lists fake-casual pivots, one-word sentences and three short
+# clauses used for effect. The test corpus found "The result: 99.2 percent uptime" and "No handoffs.
+# No guesswork. Just answers." with nothing here to catch them.
+ignorecase: true
+nonword: true
+tokens:
+  - '(?<=(?:^|[.!?]\s+))no [^.,!?;:]{1,40}\. no [^.,!?;:]{1,40}\.(?: (?:just|only|no) [^.,!?;:]{1,40}\.)?'
+  - '(?<=(?:^|[.!?]\s+))(?:the|our) (?:result|results|outcome|payoff|bottom line|takeaway|upshot|difference|answer|solution): (?=\S)'
+  - '(?<=(?:^|[.!?]\s+))(an? [\w-]+) (?:that|who|with|for) [^.!?]{2,60}\. \1 (?:that|who|with|for) [^.!?]{2,60}\.'
+  - '(?<=[.!?]\s+)(?:simple|period|enough said|end of story|just [\w-]+(?: [\w-]+)?)\.'

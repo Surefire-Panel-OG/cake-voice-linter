@@ -4,7 +4,7 @@ link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 ignorecase: true
 nonword: true
-# "Several," "often" and "typically" are ordinary words, so they count only in two places:
+# "Various" and "numerous" always hide a count. "Several," "often" and "typically" are ordinary words, so they count only in two places:
 # in front of something you could count (several agencies), and on what you or your team does
 # (we typically answer within an hour). "Pumps often fail in July" passes.
 tokens:
@@ -20,6 +20,7 @@ tokens:
   - '\bsome might say\b'
   - '\bit is possible that\b'
   - '\btends? to\b'
-  - '\b(?:several|numerous|(?<!\bthe )various|countless|a number of) (?:[\w''’-]+ ){0,2}(?:agenc(?:y|ies)|contracts?|task orders?|customers?|clients?|projects?|programs?|awards?|sites?|locations?|years|months|employees|staff|people|engineers|agents|technicians|specialists|experts|professionals|certifications|occasions|systems|users|initiatives|partners|subcontractors|tools|offices|facilities|deliverables|improvements|departments|organizations|deployments|migrations|transitions)\b'
+  - '\b(?:numerous|countless|(?<!\b(?:the|these|those|all) )various)\b'
+  - '\b(?:several|a number of) (?:[\w''’-]+ ){0,2}(?:agenc(?:y|ies)|contracts?|task orders?|customers?|clients?|projects?|programs?|awards?|sites?|locations?|years|months|employees|staff|people|engineers|agents|technicians|specialists|experts|professionals|certifications|occasions|systems|users|initiatives|partners|subcontractors|tools|offices|facilities|deliverables|improvements|departments|organizations|deployments|migrations|transitions)\b'
   - '\b(?:we|our [\w-]+(?: [\w-]+)?|the (?:team|desk|crew|staff)|(?-i:[A-Z][\w-]+ [A-Z][\w-]+)) (?:will |can )?(?:typically|often|usually|generally|normally)\b'
   - '(?<=(?:^|[.!?]\s+))(?:typically|usually|generally|normally|often), (?:we|our)\b'
