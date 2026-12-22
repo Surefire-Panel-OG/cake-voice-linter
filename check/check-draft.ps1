@@ -109,7 +109,9 @@ function Select-Drafts {
     $box.Title = 'Pick the draft to check'
     $box.Filter = 'Drafts (*.docx;*.docm;*.md;*.txt)|*.docx;*.docm;*.md;*.txt|All files (*.*)|*.*'
     $box.Multiselect = $true
-    if ($box.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) { return $box.FileNames }
+    # An owner that stays on top keeps the picker from opening behind other windows.
+    $owner = New-Object System.Windows.Forms.Form -Property @{ TopMost = $true }
+    if ($box.ShowDialog($owner) -eq [System.Windows.Forms.DialogResult]::OK) { return $box.FileNames }
 }
 
 # ---------- reading files ----------
@@ -243,7 +245,7 @@ function Get-Target($rels, [string]$type, [string]$base) {
 function Test-On($value) { return ([string]$value) -notmatch '^(0|false|off|none)$' }
 
 function Read-Styles($zip, [string]$name) {
-    $styles = @{}
+    $styles = New-Object System.Collections.Hashtable $ordinal
     $r = Open-Part $zip $name
     if (-not $r) { return $styles }
     $s = $null
@@ -481,7 +483,10 @@ function Invoke-Vale([string]$text, [string]$vale, [string]$config) {
     $problem = $process.StandardError.ReadToEndAsync()
     # Two blank lines go first. On some computers Windows adds a hidden mark at the start of the
     # stream, and a heading on that same line would not be seen as a heading.
-    $data = $utf8.GetBytes("`n`n" + $text)
+    # A Markdown file that opens with a settings block needs that block on line 1, so it gets none.
+    $pad = "`n`n"
+    if ($text -match '^---[ \t]*\n') { $pad = '' }
+    $data = $utf8.GetBytes($pad + $text)
     try { $process.StandardInput.BaseStream.Write($data, 0, $data.Length); $process.StandardInput.BaseStream.Flush() } catch { }
     try { $process.StandardInput.Close() } catch { }
     $out = $process.StandardOutput.ReadToEnd()
@@ -501,7 +506,7 @@ function Invoke-Vale([string]$text, [string]$vale, [string]$config) {
         foreach ($a in $json[$key]) {
             $span = 1
             if ($a['Span']) { $span = [int]$a['Span'][0] }
-            $alerts.Add(@{ check = [string]$a['Check']; level = [string]$a['Severity']; message = [string]$a['Message']; match = [string]$a['Match']; line = [Math]::Max(0, [int]$a['Line'] - 3); span = $span })
+            $alerts.Add(@{ check = [string]$a['Check']; level = [string]$a['Severity']; message = [string]$a['Message']; match = [string]$a['Match']; line = [Math]::Max(0, [int]$a['Line'] - 1 - $pad.Length); span = $span })
         }
     }
     return , $alerts
@@ -677,7 +682,7 @@ function Test-Draft([string]$path, [string]$vale, [string]$config) {
         $out = Get-ReportPath $path
         [System.IO.File]::WriteAllText($out, $report, (New-Object System.Text.UTF8Encoding($true)))
     }
-    catch { Stop-Check 'The report could not be saved next to the draft, because this folder does not let you add files. Copy the draft to a folder where you can save, one approved for what the draft contains, and check it there.' }
+    catch { Stop-Check 'The report could not be saved next to the draft, because this folder does not let you add files or its path is too long. Copy the draft to a folder where you can save, one approved for what the draft contains, and check it there.' }
     $flags = ' flags in '
     if ($alerts.Count -eq 1) { $flags = ' flag in ' }
     Write-Host "Checked: $name"
@@ -707,7 +712,7 @@ if ($dropped -and $env:CAKE_CMDLINE) {
     if ($line.StartsWith('"')) { $line = $line.Substring(1) }
     # An odd number of quote marks means the last one closes the whole command, not a file name.
     if (([regex]::Matches($line, '"').Count % 2) -and $line.EndsWith('"')) { $line = $line.Substring(0, $line.Length - 1) }
-    $Files = @(foreach ($m in [regex]::Matches($line, '"([^"]+)"|([^\s"]+)')) { if ($m.Groups[1].Success) { $m.Groups[1].Value } else { $m.Groups[2].Value } })
+    $Files = @(foreach ($m in [regex]::Matches($line, '"([^"]+)"|([^ "]+)')) { if ($m.Groups[1].Success) { $m.Groups[1].Value } else { $m.Groups[2].Value } })
     if ($Files -contains '-NoOpen') { $NoOpen = $true; $Files = @($Files | Where-Object { $_ -ne '-NoOpen' }) }
 }
 $Files = @($Files | Where-Object { $_ })
@@ -725,5 +730,5 @@ foreach ($file in $Files) {
         else { Write-Host "Something went wrong: $($_.Exception.Message) (line $($_.InvocationInfo.ScriptLineNumber))" }
     }
 }
-if ($failed) { Close-Window 1 }
+if ($failed) { Close-Window 3 } # not 1: check-draft.cmd reads 1 as "PowerShell itself was stopped"
 Close-Window 0

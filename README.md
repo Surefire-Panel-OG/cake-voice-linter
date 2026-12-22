@@ -68,7 +68,7 @@ What it reads: .docx, .md and .txt. In a Word file it reads headings, lists, tab
 - macOS may refuse to open it. Go to System Settings > Privacy & Security and click Open Anyway. It may also ask whether Terminal can use your Documents folder. Say yes.
 - Some companies block PowerShell scripts. If yours does, the Windows checker will not run, and IT has to allow it. Until then, save the section from Word as Plain Text, choose Unicode (UTF-8), and run Vale on that file.
 
-**Tested:** the Mac checker, on macOS 27.3, with Word files that hold headings, bullets, tables, tracked changes, footnotes and text boxes. **Not tested yet:** the Windows checker. It is written for the PowerShell 5.1 that ships with Windows, but nobody has run it on a Windows machine. If it fails for you, write to ryn@surefirepanel.com.
+**Tested:** the Mac checker, on macOS 27.3, with .docx files that hold headings, bullets, tables, tracked changes, footnotes and text boxes. A script built those files, so a long proposal volume saved from Word may still hold a surprise. **Not tested yet:** the Windows checker. It is written for the PowerShell 5.1 that ships with Windows, but nobody has run it on a Windows machine. If it fails for you, write to ryn@surefirepanel.com.
 
 ## Run it
 

@@ -15,5 +15,16 @@ setlocal DisableDelayedExpansion
 
 powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File "%~dp0check-draft.ps1" %*
 set "CAKE_RESULT=%ERRORLEVEL%"
+
+rem 0, 2 and 3 come from the script, which has already said what happened. Anything else means Windows
+rem stopped the script before it could speak, so say so here and keep the window open.
+if "%CAKE_RESULT%"=="0" goto done
+if "%CAKE_RESULT%"=="2" goto done
+if "%CAKE_RESULT%"=="3" goto done
+echo.
+echo The checker could not run, so nothing was checked. Your company may block PowerShell scripts.
+echo Show this window to your IT team, or use the steps for a text file in ROLLOUT.md.
+if defined CAKE_DROPPED pause
+:done
 if defined CAKE_DROPPED exit %CAKE_RESULT%
 exit /b %CAKE_RESULT%

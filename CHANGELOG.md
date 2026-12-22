@@ -47,7 +47,7 @@ On 122,000 words of published federal writing, write-good's wordy-phrase and adv
 
 ### The numbers, before and after
 
-**Right and wrong flags.** These come from 5,100 words of made-up proposal text, part written to sound human and part to sound like AI. The tells were marked before the rules were changed. "Missed" means a marked tell that the rule did not flag.
+**Right and wrong flags.** These come from 5,100 words: 3,200 of published federal writing, and 1,900 of made-up proposal text written to carry AI habits. The tells were marked before the rules were changed. "Missed" means a marked tell that the rule did not flag.
 
 | Rule | v1.2.1 right | v1.2.1 wrong | v1.2.1 missed | v1.3.0 right | v1.3.0 wrong | v1.3.0 missed |
 |---|---|---|---|---|---|---|
@@ -87,7 +87,7 @@ In short, 95 of every 100 flags are right, up from 78. The rules now catch 93 of
 
 Read these with care:
 
-- One AI model wrote the test text and marked the tells. No person has checked its work yet.
+- One AI model wrote the made-up text and marked the tells in all of it. No person has checked its work yet.
 - The rules were tuned on this same text, so expect somewhat lower numbers on yours. A second set was kept hidden from whoever edits the rules, and it has not been scored for this version yet.
 - The new rules have no marked tells in this set. By our reading, most of their six "wrong" flags are real tells that nobody had marked.
 
