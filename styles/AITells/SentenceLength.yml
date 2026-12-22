@@ -1,5 +1,5 @@
 extends: occurrence
-message: "CAKE Voice Linter: Split this sentence in two, because it runs past 35 words."
+message: "CAKE Voice Linter: Split this sentence in two and keep every fact, because it runs past 35 words."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 scope: sentence

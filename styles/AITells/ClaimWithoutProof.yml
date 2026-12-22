@@ -1,5 +1,5 @@
 extends: script
-message: "CAKE Voice Linter: Back up '%s' with a number, a date, or a name in this paragraph, or cut it."
+message: "CAKE Voice Linter: Back up '%s' with a number, a date, or a name you can prove in this paragraph, or cut it."
 link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 # Why: the research report (2.1) names claims without evidence as the first tell that matters for

@@ -7,6 +7,8 @@
 - **SerialComma misses about one in three missing commas.** It stays quiet on a three-part list of longer items, such as "tablets, spare batteries and a printed map," because the same shape often is not a list.
 - **Acronyms counts every use.** One undefined acronym used ten times raises ten alerts. The Word checker folds them into one line. In a .md file the definition has to come before the first use.
 - **ClaimWithoutProof only looks for figures.** A paragraph that proves its claim with a name and no number still gets flagged, as a suggestion.
+- **ClosingLine knows a list of openings, such as "our approach" and "together."** A closing line that starts another way gets through. Now and then it flags a last sentence that adds a real promise, so read it before you cut it.
+- **NothingToCheck counts an agency's initials as no name.** "We will send the OPF a report" still has nothing in it an evaluator can check.
 - **"Phase 1: Staff answer calls" passes as a bullet.** BoldLabelBullets treats a numbered label as something the solicitation asked for.
 
 ## History

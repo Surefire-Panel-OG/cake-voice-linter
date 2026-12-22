@@ -1,5 +1,5 @@
 extends: script
-message: "CAKE Voice Linter: Keep the one or two items in '%s' that you can prove and cut the rest."
+message: "CAKE Voice Linter: Keep the one or two items in '%s' that you can prove, and cut the rest."
 link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 scope: [paragraph, list]

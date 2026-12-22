@@ -1,5 +1,5 @@
 extends: metric
-message: "CAKE Voice Linter: This file reads at grade %s, so shorten sentences and swap long words until it is 12 or lower."
+message: "CAKE Voice Linter: This file reads at grade %s, so split long sentences and swap long words until it is 12 or lower."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 formula: |

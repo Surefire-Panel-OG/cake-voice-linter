@@ -13,6 +13,9 @@
     "ClaimWithoutProof": {
       "fail_min": 4
     },
+    "ClosingLine": {
+      "fail_min": 2
+    },
     "ClosingSummary": {
       "fail_min": 2
     },
@@ -25,6 +28,9 @@
     "EmDash": {
       "fail_min": 4
     },
+    "EvenParagraphs": {
+      "fail_min": 1
+    },
     "Exclamations": {
       "fail_min": 2
     },
@@ -33,6 +39,9 @@
     },
     "NotXButY": {
       "fail_min": 6
+    },
+    "NothingToCheck": {
+      "fail_min": 1
     },
     "ParticipialTails": {
       "fail_min": 3
@@ -45,6 +54,9 @@
     },
     "ReadabilityGrade": {
       "fail_min": 1
+    },
+    "RepeatedOpenings": {
+      "fail_min": 3
     },
     "RhetoricalQuestions": {
       "fail_min": 4

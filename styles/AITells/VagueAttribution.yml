@@ -1,5 +1,5 @@
 extends: existence
-message: "CAKE Voice Linter: Name the source behind '%s', or cut the claim."
+message: "CAKE Voice Linter: Name the real source behind '%s', or cut the claim."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 # Why: the research report (2.1, "Word level") lists vague attribution, "experts say," "observers note,"

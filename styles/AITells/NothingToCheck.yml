@@ -1,0 +1,12 @@
+extends: existence
+message: "CAKE Voice Linter: Add a figure, a date, or a name you can prove to this paragraph, or cut the claims in it."
+link: https://www.surefirepanel.com/voice-kit
+level: suggestion
+scope: paragraph
+nonword: true
+# Why: the research report (2.1) puts claims without evidence, and prose that would fit any bid, among the tells that
+# matter most in proposals. ClaimWithoutProof looks for stock phrases. This one looks at the whole paragraph:
+# three sentences or more about "we" and "our," with no figure, no date, and no name anywhere in them.
+# A paragraph that makes a plain promise can still be fine, so this is a suggestion.
+tokens:
+  - '^(?![\s\S]*\d)(?![\s\S]*(?:[a-z,;]|\b[A-Z]) [\"“(]?[A-Z][a-z]+)(?![\s\S]*(?i:\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|twice|daily|weekly|monthly|quarterly|january|february|march|april|june|july|august|september|october|november|december)\b))(?=(?:[\s\S]*?(?i:\b(?:we|our|us)\b)){2})(?=(?:[\s\S]*?[.!?][\"”’)]*(?:\s+|$)){3})[\s\S]+$'

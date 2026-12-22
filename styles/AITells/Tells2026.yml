@@ -1,5 +1,5 @@
 extends: existence
-message: "CAKE Voice Linter: Cut '%s' or replace it with the specific fact."
+message: "CAKE Voice Linter: Cut '%s', or replace it with a fact you already have."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: true

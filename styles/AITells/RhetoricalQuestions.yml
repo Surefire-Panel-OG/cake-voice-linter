@@ -1,5 +1,5 @@
 extends: existence
-message: "CAKE Voice Linter: Turn the question '%s' into a statement that gives the answer."
+message: "CAKE Voice Linter: Cut the question '%s' and open with the answer as a statement."
 link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 ignorecase: true

@@ -1,5 +1,5 @@
 extends: existence
-message: "CAKE Voice Linter: Replace the hedge '%s' with the number or a plain statement."
+message: "CAKE Voice Linter: Replace the hedge '%s' with the real number if you have it, or make the plain statement."
 link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 ignorecase: true
@@ -20,7 +20,8 @@ tokens:
   - '\bsome might say\b'
   - '\bit is possible that\b'
   - '\btends? to\b'
-  - '\b(?:numerous|countless|(?<!\b(?:the|these|those|all) )various)\b'
+  - '\b(?:numerous|countless)\b'
+  - '(?<!\b(?:the|these|those|all) )\bvarious\b'
   - '\b(?:several|a number of) (?:[\w''’-]+ ){0,2}(?:agenc(?:y|ies)|contracts?|task orders?|customers?|clients?|projects?|programs?|awards?|sites?|locations?|years|months|employees|staff|people|engineers|agents|technicians|specialists|experts|professionals|certifications|occasions|systems|users|initiatives|partners|subcontractors|tools|offices|facilities|deliverables|improvements|departments|organizations|deployments|migrations|transitions)\b'
   - '\b(?:we|our [\w-]+(?: [\w-]+)?|the (?:team|desk|crew|staff)|(?-i:[A-Z][\w-]+ [A-Z][\w-]+)) (?:will |can )?(?:typically|often|usually|generally|normally)\b'
   - '(?<=(?:^|[.!?]\s+))(?:typically|usually|generally|normally|often), (?:we|our)\b'

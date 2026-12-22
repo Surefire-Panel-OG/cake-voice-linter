@@ -1,5 +1,5 @@
 extends: script
-message: "CAKE Voice Linter: Vary these sentences, one short and one long, because they are all about the same length."
+message: "CAKE Voice Linter: Join two of these sentences or split one, because they are all about the same length."
 link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 scope: paragraph

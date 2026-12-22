@@ -1,5 +1,5 @@
 extends: existence
-message: "CAKE Voice Linter: End this sentence on the fact and cut the '-ing' tail after the comma."
+message: "CAKE Voice Linter: End this sentence on the fact and cut the '-ing' tail, or give a real result its own sentence."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: false

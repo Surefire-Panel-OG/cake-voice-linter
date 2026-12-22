@@ -1,5 +1,5 @@
 extends: existence
-message: "CAKE Voice Linter: Cut the stock phrase '%s' and say the specific thing instead."
+message: "CAKE Voice Linter: Cut the stock phrase '%s' and state the fact it stands in for, if there is one."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: true
@@ -58,7 +58,7 @@ tokens:
   - 'track record of (?:success|excellence)'
   - unparalleled
   - second to none
-  - '(?:we are|we remain|[\w-]+(?<!\bfunds?) (?:is|remains)) (?:fully |deeply |firmly |strongly )?committed to'
+  - '\b(?:we are|we remain|(?!funds? )[\w-]+ (?:is|remains)) (?:fully |deeply |firmly |strongly )?committed to'
   - 'we[''’]re committed to'
   - we are dedicated to
   - 'we[''’]re dedicated to'
