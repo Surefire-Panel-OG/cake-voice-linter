@@ -89,7 +89,10 @@ function pick() {
     app.activate();
     return app.chooseFile({ withPrompt: "Pick the draft to check (.docx, .md or .txt)", multipleSelectionsAllowed: true })
       .map(p => p.toString());
-  } catch (e) { return []; } // Cancel
+  } catch (e) {
+    if (e.errorNumber === -128) return []; // Cancel
+    throw e;
+  }
 }
 
 function checkFile(path, vale, config, open) {

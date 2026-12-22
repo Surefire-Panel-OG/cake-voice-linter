@@ -1,5 +1,18 @@
 # Known issues
 
+## Open in v1.3.0
+
+- **The Windows Word checker has never been run on Windows.** It was read line by line against the tested Mac version, and that is all.
+- **One alert on the clean sample.** write-good.Passive flags "was fixed" in the third paragraph of `samples/after.md`. It is a suggestion, and the suite allows it.
+- **SerialComma misses about one in three missing commas.** It stays quiet on a three-part list of longer items, such as "tablets, spare batteries and a printed map," because the same shape often is not a list.
+- **Acronyms counts every use.** One undefined acronym used ten times raises ten alerts. The Word checker folds them into one line. In a .md file the definition has to come before the first use.
+- **ClaimWithoutProof only looks for figures.** A paragraph that proves its claim with a name and no number still gets flagged, as a suggestion.
+- **"Phase 1: Staff answer calls" passes as a bullet.** BoldLabelBullets treats a numbered label as something the solicitation asked for.
+
+## History
+
+Everything below describes v1.2.1 and earlier. Some of it no longer holds.
+
 Fixed on December 22, 2026, same day as the report below, in the rules themselves:
 
 - UniformSentences: cutoff lowered from 3.5 to 2.5 words of spread, so clean prose with sentences of 14, 12, 8, and 7 words no longer trips it. The rule still fires on the fixture paragraphs (spread under 0.5).

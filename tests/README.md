@@ -1,6 +1,6 @@
 # Tests for the CAKE Voice Linter
 
-These tests prove that each of the 18 rules in `styles/AITells/` and the 6 in `styles/Punctuation/` fires on the text it should catch and stays quiet on clean proposal prose.
+These tests prove that each of the 24 rules in `styles/AITells/` and the 6 in `styles/Punctuation/` fires on the text it should catch and stays quiet on clean proposal prose.
 
 ## Run it
 
@@ -15,7 +15,7 @@ You need Vale 3 (`brew install vale`) and Python 3. Nothing else. On a fresh clo
 A good run ends with one line:
 
 ```
-PASSED: 24 rules, 50 checks (48 fixtures + 2 samples), 0 failures
+PASSED: 30 rules, 62 checks (60 fixtures + 2 samples), 0 failures
 ```
 
 A bad run ends with `FAILED:` and a list naming each fixture that broke, the rule, and the words that fired. The exit code is 0 on success and 1 on failure.
@@ -28,26 +28,27 @@ A bad run ends with `FAILED:` and a list naming each fixture that broke, the rul
 4. `samples/before.md` raises at least the baseline below, in total and per rule.
 5. `samples/after.md` raises zero alerts, apart from the known exceptions listed in `KNOWN-ISSUES.md`. Any new alert fails the run.
 
-## Baseline, Dec 22, 2026, Vale 3.32.0
+## Baseline for v1.3.0, Dec 22, 2026, Vale 3.32.0
 
-`samples/before.md` raises 47 alerts. 39 come from AITells:
+`samples/before.md` raises 49 alerts. 47 come from AITells:
 
 | Rule | Alerts |
 |---|---|
-| Vocabulary | 16 |
-| Phrases | 7 |
+| Vocabulary | 21 |
+| Phrases | 8 |
 | Transitions | 4 |
 | BoldLabelBullets | 3 |
 | Acronyms | 2 |
+| ClaimWithoutProof | 2 |
 | NotXButY | 2 |
 | Triplets | 2 |
 | ColonHeadlines | 1 |
 | EmDash | 1 |
 | RhetoricalQuestions | 1 |
 
-The other 8 come from the community packages: write-good Adverbs 4, Passive 1, So 1, and Readability FleschReadingEase 1, GunningFog 1.
+The other 2 come from write-good: Passive 1, So 1.
 
-`samples/after.md` raises 5 alerts today. All five are recorded in `KNOWN-ISSUES.md`.
+`samples/after.md` raises 1 alert today, from write-good's passive-voice check. It is recorded in `KNOWN-ISSUES.md`.
 
 ## When a rule changes
 
@@ -63,6 +64,10 @@ The other 8 come from the community packages: write-good Adverbs 4, Passive 1, S
 3. Add `tests/fixtures/<Rule>.pass.md` with clean prose on the same subject that should not.
 4. Add `"<Rule>": {"fail_min": N}` to `expected.json` (under `rules`, or `punctuation_rules`), where N is the number of hits you wrote into the fail fixture.
 5. Run the suite. It fails if any of the three files is missing.
+
+## The Word checker
+
+The suite does not test the `check` folder. After you change `check-draft.jxa`, run it on a Word file with headings, bullets, a table, tracked changes, and a footnote, and read the report. Then make the same change in `check-draft.ps1`. That file needs a run on Windows, because nothing here can test it.
 
 ## House rules for fixtures
 

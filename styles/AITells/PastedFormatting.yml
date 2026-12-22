@@ -8,6 +8,7 @@ level: warning
 scope: text
 nonword: true
 tokens:
-  - '\*\*[^*\n]{1,80}\*\*'
+  # The word right after the stars matters: Vale shows inline code to this rule as a run of stars.
+  - '(?<!\*)\*\*(?=[\w"“‘(])[^*\n]{1,80}(?<!\s)\*\*(?!\*)'
   - '(?m)^#{1,6} (?=\S)'
   - '[✅✔☑❌⚡⭐✨➡👉🚀🎯💡🔑📌📈📊🔍🔒🛡🤝🏆🌟🔥💪📝📅⏱⚙🧩🌐👥✍📣🎉🙌]'
