@@ -4,12 +4,12 @@ link: https://www.surefirepanel.com/voice-kit
 level: error
 nonword: true
 # Allowed: a lone dash standing in for an empty table cell, and an en-dash inside a
-# number, time, weekday or month range (1:00–2:30, pages 2–3, March–May, March 2023 – Present).
+# range: times, pages, months, full dates, dollars, fiscal years, sections and tabs
+# (1:00–2:30, March–May, May 5, 2026 – May 4, 2031, $1.1M–$1.4M, FY26–FY28, Tabs A–C, 2023 – Present).
 tokens:
   - '(?<=\S\s*)—'
   - '—(?=\s*\S)'
-  - '(?<![\d%]|\d ?[AaPp][Mm]|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|uary|March|April|June|July|August|ember|October|Mon|Tue|Wed|Thu|Fri|Sat|Sun|day)–(?=\s*\S)'
-  - '–(?=\s+\S)(?!\s*(?:[$\d]|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\b|[Pp]resent\b|[Cc]urrent\b|[Oo]ngoing\b|[Tt]oday\b))'
-  - '–(?=[A-Za-z])(?!Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Mon|Tue|Wed|Thu|Fri|Sat|Sun|[Pp]resent\b|[Cc]urrent\b|[Oo]ngoing\b)'
+  - '(?<!(?:\d[\w.,%]*(?: ?[AaPp]\.?[Mm]\.?)?|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?|\b[A-Z])\s?)–(?=\s*\S)'
+  - '–(?=\s*\S)(?!\s?(?:[$A-Z]{0,3}\d|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?(?![a-z])|[A-Z]\b|(?i:present|current|ongoing|today)\b))'
   - " -- "
   - "\\w--\\w"

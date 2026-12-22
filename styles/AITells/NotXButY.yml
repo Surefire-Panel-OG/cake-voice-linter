@@ -21,6 +21,6 @@ tokens:
   - '\b(?:a|an|the)\s+[\w''’-]+(?:\s+[\w''’-]+){0,4},\s+not\s+(?:a|an|the)\s+[\w''’-]+'
   - '\bnot\s+(?:a|an|the)\s+(?:[\w''’-]+\s+){0,4}[\w''’-]+,?\s+but\s+(?:a|an|the)\s+[\w''’-]+'
   # is not a plan. It is a promise.
-  - '\b(?:is|are|was|were|isn|aren|wasn|weren)(?:\s+not|[''’]t)\s+(?:a|an|the)\s+(?:[\w''’-]+\s+){0,5}[\w''’-]+[,;.]\s+(?:it|they|this|that)(?:[''’]s|[''’]re|\s+is|\s+are|\s+was|\s+were)\s+(?:a|an|the)\b'
+  - '(?:\b(?:is|are|was|were|isn|aren|wasn|weren)|[''’](?:s|re))(?:\s+not|[''’]t)\s+(?:a|an|the)\s+(?:[\w''’-]+\s+){0,5}[\w''’-]+[,;.]\s+(?:it|they|this|that)(?:[''’]s|[''’]re|\s+is|\s+are|\s+was|\s+were)\s+(?:a|an|the)\b'
   # The goal isn't more data. The goal is better decisions.
   - '\bthe\s+([\w-]+)\s+(?:is not|isn[''’]t|was not|wasn[''’]t)\s+[^.;:!?]{1,60}[.;]\s+(?:the\s+\1|it)\s+(?:is|was)\b(?!\s+not\b)'

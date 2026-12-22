@@ -1,0 +1,559 @@
+// CAKE Voice Linter: the Mac checker. Started by check-draft.command.
+// Written for the JavaScript engine that ships with macOS, so there is nothing to install.
+// The Windows version is check-draft.ps1. When you change one, change the other the same way.
+//
+// What it does, in order:
+//   1. Reads the draft (.docx, .md, .txt) into memory.
+//   2. Turns a Word file into Markdown, so headings stay headings and list items stay list items.
+//   3. Sends that text to Vale through a pipe. No copy of the draft is written to disk.
+//   4. Writes one report next to the draft and opens it.
+
+ObjC.import("Foundation");
+ObjC.import("stdlib");
+
+const MARKER = "cake-voice-linter-report";
+const KIT = "https://www.surefirepanel.com/voice-kit";
+
+// Names a writer can read, in place of the rule file names.
+const NAMES = {
+  "AITells.Acronyms": "Acronyms not spelled out",
+  "AITells.BoldLabelBullets": "Bullets that start with a label",
+  "AITells.ChatLeftovers": "Text left over from a chat window",
+  "AITells.ClaimWithoutProof": "Claims with no proof nearby",
+  "AITells.ClosingSummary": "Closing sections that repeat",
+  "AITells.ColonHeadlines": "Two-part headings with a colon",
+  "AITells.DramaticFragments": "Dramatic fragments",
+  "AITells.EmDash": "Dashes used as punctuation",
+  "AITells.Exclamations": "Too many exclamation points",
+  "AITells.Hedging": "Hedges",
+  "AITells.NotXButY": "\u201cNot this, but that\u201d",
+  "AITells.ParticipialTails": "Sentences that end in an \u201c-ing\u201d tail",
+  "AITells.PastedFormatting": "Leftover chat formatting",
+  "AITells.Phrases": "Stock phrases",
+  "AITells.ReadabilityGrade": "Reading level",
+  "AITells.RhetoricalQuestions": "Rhetorical questions",
+  "AITells.SentenceLength": "Long sentences",
+  "AITells.Signposting": "Announcing the point",
+  "AITells.Tells2026": "Newer AI habits",
+  "AITells.Transitions": "Connectors",
+  "AITells.Triplets": "Lists of three",
+  "AITells.UniformSentences": "Sentences all the same length",
+  "AITells.VagueAttribution": "Sources with no name",
+  "AITells.Vocabulary": "Overused words",
+  "Punctuation.ColonPlacement": "Colons in the wrong place",
+  "Punctuation.CommaAfterYear": "Comma after the year",
+  "Punctuation.CommaBeforeBut": "Comma before \u201cbut\u201d",
+  "Punctuation.CommaSplice": "Two sentences joined by a comma",
+  "Punctuation.SerialComma": "Comma before the last \u201cand\u201d",
+  "Punctuation.Spacing": "Spacing around commas and colons",
+  "Vale.Spelling": "Spelling and names",
+  "Vale.Terms": "Names typed the wrong way",
+  "Vale.Avoid": "Words your team banned",
+  "Vale.Repetition": "Repeated words",
+};
+const LEVELS = { error: "Fix", warning: "Check", suggestion: "Consider" };
+const RANK = { error: 0, warning: 1, suggestion: 2 };
+// These fire on every use of the same word, so the report shows the first one and a count.
+const ONCE = ["AITells.Acronyms", "Vale.Spelling", "Vale.Terms"];
+
+function Stop(message) { this.message = message; }
+
+function run(argv) {
+  const vale = argv[0], config = argv[1];
+  let files = [], open = true;
+  argv.slice(2).forEach(a => { if (a === "--no-open") open = false; else files.push(a); });
+  if (!files.length) files = pick();
+  if (!files.length) { say("No file was picked, so nothing was checked."); return; }
+  let failed = 0;
+  files.forEach(f => {
+    say("");
+    try { checkFile(f, vale, config, open); }
+    catch (e) {
+      failed++;
+      say("NOT CHECKED: " + f.split("/").pop());
+      say(e instanceof Stop ? e.message : "Something went wrong: " + e);
+    }
+  });
+  say("");
+  if (failed) $.exit(1);
+}
+
+function say(s) {
+  $.NSFileHandle.fileHandleWithStandardOutput.writeData($(s + "\n").dataUsingEncoding($.NSUTF8StringEncoding));
+}
+
+function pick() {
+  const app = Application.currentApplication();
+  app.includeStandardAdditions = true;
+  try {
+    app.activate();
+    return app.chooseFile({ withPrompt: "Pick the draft to check (.docx, .md or .txt)", multipleSelectionsAllowed: true })
+      .map(p => p.toString());
+  } catch (e) { return []; } // Cancel
+}
+
+function checkFile(path, vale, config, open) {
+  path = $.NSURL.fileURLWithPath($(path)).path.js; // the full path, so the report can always be found
+  const name = path.split("/").pop();
+  const ext = (name.match(/\.([^.]+)$/) || ["", ""])[1].toLowerCase();
+  const data = $.NSData.dataWithContentsOfFile($(path));
+  if (!data || data.isNil()) throw new Stop("The file could not be opened. Check that it still exists. If macOS asked whether Terminal may use this folder, choose Allow and try again.");
+  let doc;
+  if (["docx", "docm", "dotx", "dotm"].includes(ext)) doc = fromWord(path, data);
+  else if (["md", "markdown"].includes(ext)) doc = fromMarkdown(decode(data));
+  else if (["txt", "text"].includes(ext)) doc = fromText(decode(data));
+  else if (ext === "doc") throw new Stop("This is the older .doc format. In Word, use Save As and pick Word Document (.docx), then check that file.");
+  else throw new Stop("This tool reads .docx, .md and .txt files. For a PDF, check the Word file it came from.");
+  if (!doc.words) throw new Stop("There is no text in this file to check.");
+
+  const alerts = lint(doc.lines.join("\n") + "\n", vale, config);
+  const out = reportPath(path, name);
+  const html = report(name, doc, alerts);
+  const saved = $(html).writeToFileAtomicallyEncodingError($(out), true, $.NSUTF8StringEncoding, null);
+  if (!saved) throw new Stop("The report could not be saved next to the draft, because this folder does not let you add files. Copy the draft to a folder where you can save, one approved for what the draft contains, and check it there.");
+  say("Checked: " + name);
+  say(alerts.length + (alerts.length === 1 ? " flag in " : " flags in ") + doc.words.toLocaleString("en-US") + " words.");
+  say("Report:  " + out);
+  say("The report quotes your draft. If the draft holds CUI, handle the report the same way.");
+  if (open) runTool("/usr/bin/open", [out], null);
+}
+
+// ---------- reading files ----------
+
+function decode(data) {
+  const bytes = data.subdataWithRange($.NSMakeRange(0, Math.min(4, Number(data.length)))).description.js.toLowerCase();
+  const as = enc => { const s = $.NSString.alloc.initWithDataEncoding(data, enc); return s.isNil() ? null : s.js; };
+  const hex = (bytes.match(/0x([0-9a-f]*)/) || bytes.match(/<([0-9a-f ]*)>/) || ["", ""])[1];
+  let text = null;
+  if (/^(fffe|feff)/.test(hex)) text = as($.NSUTF16StringEncoding);
+  if (text === null) text = as($.NSUTF8StringEncoding);
+  if (text === null) text = as($.NSWindowsCP1252StringEncoding); // Word's default Plain Text
+  if (text === null) throw new Stop("This text file uses an encoding the tool cannot read. Save it again from Word as Plain Text with the UTF-8 option.");
+  return text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+}
+
+function countWords(s) { return (s.match(/[^\s]*[A-Za-z0-9][^\s]*/g) || []).length; }
+
+function fromMarkdown(text) {
+  const lines = text.split("\n"), where = [];
+  let head = "";
+  lines.forEach(l => {
+    const m = l.match(/^#{1,6}\s+(.*?)\s*#*$/);
+    if (m) head = plain(m[1]);
+    where.push(m ? "Heading" : head);
+  });
+  return { lines: lines, where: where, words: countWords(plain(text)) };
+}
+
+// Plain text. Word writes each paragraph as one long line with no blank line between, and Markdown
+// would run those together, so unless the file is wrapped by hand every line becomes a paragraph.
+function fromText(text) {
+  const raw = text.split("\n").map(clean);
+  const full = raw.filter(l => l);
+  const wrapped = raw.some(l => !l) && !full.some(l => l.length > 120);
+  const w = new Writer();
+  let hold = [];
+  const flush = () => { if (hold.length) w.add("p", escapeText(hold.join(" ")), ""); hold = []; };
+  raw.forEach(l => {
+    const b = bullet(l);
+    if (!l) flush();
+    else if (b !== null) { flush(); w.add("li", escapeText(b), ""); }
+    else if (wrapped) hold.push(l);
+    else w.add("p", escapeText(l), "");
+  });
+  flush();
+  return w.done();
+}
+
+// Collects paragraphs as Markdown, one per line, and remembers where each one came from.
+function Writer() { this.lines = []; this.where = []; this.words = 0; this.last = ""; }
+Writer.prototype.add = function (kind, md, where) {
+  if (!md) return;
+  if (this.lines.length && !(kind === "li" && this.last === "li")) { this.lines.push(""); this.where.push(""); }
+  this.lines.push((kind === "li" ? "- " : kind === "p" ? "" : "#".repeat(kind) + " ") + md);
+  this.where.push(where);
+  this.words += countWords(plain(md));
+  this.last = kind;
+};
+Writer.prototype.done = function () { return { lines: this.lines, where: this.where, words: this.words }; };
+
+function clean(s) { return s.replace(/[\s\u00A0]+/g, " ").trim(); }
+function bullet(s) { const m = s.match(/^(?:[\u2022\u00B7\u25AA\u25CF\u25E6\u2023\uF0B7]\s*|[-*+o\u2013]\s+(?=\S))(\S.*)$/); return m ? m[1] : null; }
+
+// Keeps Markdown from reading a character in the draft as formatting.
+function escapeText(s) {
+  return s.replace(/([\\*`~<])/g, "\\$1").replace(/^([#>=+|-])/, "\\$1");
+}
+function plain(s) {
+  return s.replace(/\[([^\]]*)\]\(<?([^)>]*)>?\)/g, "$1 ($2)").replace(/(^|[^\\])\*\*/g, "$1").replace(/(^|[^\\])\*\*/g, "$1")
+    .replace(/\\([\\*`~<#>=+|.)-])/g, "$1");
+}
+
+// ---------- Word ----------
+
+function part(path, name) {
+  // tar reads .docx (a zip file) and writes the part to memory, not to disk.
+  const r = runTool("/usr/bin/tar", ["-xOf", path, name], null);
+  return r.status === 0 ? r.out : "";
+}
+function targets(rels) {
+  const out = {};
+  (rels.match(/<Relationship\b[^>]*>/g) || []).forEach(t => {
+    const a = attrs(t);
+    out[a.Id] = { type: (a.Type || "").split("/").pop(), target: a.Target || "" };
+  });
+  return out;
+}
+function byType(rels, type, base) {
+  for (const id in rels) if (rels[id].type === type) {
+    const t = rels[id].target;
+    return t.startsWith("/") ? t.slice(1) : base + t;
+  }
+  return "";
+}
+function unxml(s) {
+  return s.replace(/&(#x[0-9a-fA-F]+|#\d+|\w+);/g, (m, e) => {
+    if (e[0] === "#") return String.fromCodePoint(e[1] === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10));
+    return { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'" }[e] || m;
+  });
+}
+function attrs(tag) {
+  const out = {}, re = /([\w:]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+  let m;
+  while ((m = re.exec(tag))) out[m[1]] = unxml(m[2] !== undefined ? m[2] : m[3]);
+  return out;
+}
+// Calls back once for each start tag, end tag and piece of text, in order.
+function walk(xml, start, end, text) {
+  const re = /<!--[\s\S]*?-->|<!\[CDATA\[([\s\S]*?)\]\]>|<[?!][^>]*>|<\/([\w:.-]+)\s*>|<([\w:.-]+)((?:[^>"']|"[^"]*"|'[^']*')*?)(\/?)>|([^<]+)/g;
+  let m;
+  while ((m = re.exec(xml))) {
+    if (m[3]) { start(m[3], m[4], !!m[5]); }
+    else if (m[2]) end(m[2]);
+    else if (m[6]) text(unxml(m[6]));
+    else if (m[1]) text(m[1]);
+  }
+}
+function isOn(a) { return !/^(0|false|off|none)$/.test(a["w:val"] || ""); }
+
+function readStyles(xml) {
+  const styles = {};
+  let s = null;
+  walk(xml, (n, raw) => {
+    const a = attrs(raw);
+    if (n === "w:style") { s = styles[a["w:styleId"]] = { name: "", based: "", level: null, list: null, bold: null }; }
+    else if (!s) return;
+    else if (n === "w:name") s.name = a["w:val"] || "";
+    else if (n === "w:basedOn") s.based = a["w:val"] || "";
+    else if (n === "w:outlineLvl") s.level = Number(a["w:val"]);
+    else if (n === "w:numId") s.list = a["w:val"] !== "0";
+    else if (n === "w:b") s.bold = isOn(a);
+  }, n => { if (n === "w:style") s = null; }, () => {});
+  const get = (id, key) => { for (let i = 0, c = styles[id]; c && i < 20; i++, c = styles[c.based]) if (c[key] !== null) return c[key]; return null; };
+  return id => {
+    const name = ((styles[id] || {}).name || id || "").toLowerCase();
+    const h = name.match(/^heading ?(\d)/);
+    let level = h ? Number(h[1]) : /^(title|subtitle)$/.test(name) ? 1 : null;
+    if (level === null) { const o = get(id, "level"); if (o !== null && o < 9) level = Math.min(o + 1, 6); }
+    return {
+      level: level === null ? null : Math.min(level, 6),
+      list: get(id, "list") || /^list (bullet|number|paragraph)/.test(name) && !/paragraph/.test(name),
+      bold: get(id, "bold") || false,
+      skip: /^(toc|table of figures|index)( |\d|$)/.test(name) && name !== "toc heading" || name === "toc heading",
+    };
+  };
+}
+
+// Left out: deleted and moved-from text, old formatting, field codes, and the second copy Word
+// keeps of every text box.
+const SKIP = new Set(["w:del", "w:moveFrom", "mc:Fallback", "w:instrText", "w:delText", "w:delInstrText", "w:pPrChange", "w:rPrChange", "w:tblPrChange",
+  "w:trPrChange", "w:tcPrChange", "w:sectPrChange", "w:sectPr", "w:tabs", "w:tblPr", "w:tcPr", "w:rubyPr", "w:rt"]);
+
+function fromWord(path, data) {
+  const magic = data.subdataWithRange($.NSMakeRange(0, Math.min(4, Number(data.length)))).description.js.toLowerCase();
+  if (/d0cf11e0/.test(magic)) throw new Stop("This Word file is locked, by a password or a sensitivity label, so the text cannot be read. Ask whoever set the lock how to work with it. Do not remove a CUI label just to run this check.");
+  if (!Number(data.length)) throw new Stop("There is no text in this file to check. The file is empty.");
+  const main = byType(targets(part(path, "_rels/.rels")), "officeDocument", "") || "word/document.xml";
+  const xml = part(path, main);
+  if (!xml) throw new Stop("This does not look like a Word document, or it is damaged. Open it in Word, save it again as .docx, and try once more.");
+  const base = main.replace(/[^/]*$/, ""), file = main.split("/").pop();
+  const rels = targets(part(path, base + "_rels/" + file + ".rels"));
+  const stylesAt = byType(rels, "styles", base);
+  const style = readStyles(stylesAt ? part(path, stylesAt) : "");
+  const w = new Writer(), state = { head: "" };
+  readBody(xml, w, style, rels, state, "");
+  [["footnotes", "Footnote"], ["endnotes", "Endnote"]].forEach(k => {
+    const at = byType(rels, k[0], base);
+    if (!at) return;
+    const noteRels = targets(part(path, base + "_rels/" + at.split("/").pop() + ".rels"));
+    readBody(part(path, at), w, style, noteRels, state, k[1]);
+  });
+  return w.done();
+}
+
+function readBody(xml, w, style, rels, state, note) {
+  const paras = [];        // open paragraphs; more than one when a text box sits inside a paragraph
+  let p = null, skip = 0, tables = 0, depth = 0, dropRow = -1, noteNo = 0;
+  const rows = [];
+  let carry = null;        // text of a paragraph whose paragraph mark was deleted
+
+  const finish = () => {
+    let runs = p.runs;
+    if (carry && carry.depth === paras.length) { runs = carry.runs.concat(runs); carry = null; }
+    if (p.markDeleted) { carry = { runs: runs, depth: paras.length }; return; }
+    emit(p, runs);
+  };
+  const emit = (q, runs) => {
+    const st = style(q.style);
+    if (st.skip) return;
+    const text = clean(runs.map(r => r.t).join(""));
+    if (!text) return;
+    let level = q.level !== null ? (q.level < 9 ? Math.min(q.level + 1, 6) : null) : st.level;
+    let list = q.list !== null ? q.list : st.list;
+    const inked = runs.filter(r => r.t.trim());
+    const allBold = inked.every(r => r.b !== null ? r.b : st.bold);
+    // Many writers bold a line instead of using a heading style. A short bold line counts as one.
+    if (level === null && !list && !tables && !note && allBold && countWords(text) <= 12 && !/[.!?:;,]$/.test(text)) level = 3;
+    const where = note ? note + " " + noteNo : (tables ? "Table" + (state.head ? ", under " + state.head : "") : state.head);
+    if (level !== null && !tables && !note) {
+      state.head = text;
+      w.add(level, escapeText(text), "Heading");
+      return;
+    }
+    const typed = list ? null : bullet(text);
+    if (typed !== null && !(tables && /^[-\u2013]$/.test(text))) list = true;
+    let md = "";
+    if (list && !allBold && typed === null) {
+      // Keep a bold opening bold, so "Label." bullets are caught.
+      let i = 0, lead = "";
+      while (i < runs.length && (!runs[i].t.trim() || runs[i].b)) lead += runs[i++].t;
+      const rest = clean("x" + runs.slice(i).map(r => r.t).join("")).slice(1);
+      if (clean(lead) && rest) md = "**" + escapeText(clean(lead)) + "**" + (/\s$/.test(lead) && !/^\s/.test(rest) ? " " : "") + rest.replace(/([\\*`~<])/g, "\\$1");
+    }
+    if (!md) md = escapeText(typed !== null ? typed : text);
+    q.links.forEach(u => { md += " [link](<" + u + ">)"; });
+    w.add(list ? "li" : "p", md, where);
+  };
+
+  walk(xml, (n, raw, empty) => {
+    if (!empty) depth++;
+    if (skip) { if (!empty) skip++; return; }
+    if (dropRow >= 0) return;
+    if (n === "w:del" && p && p.inPr) { p.markDeleted = true; if (!empty) skip = 1; return; }
+    if (n === "w:del" && rows.length && rows[rows.length - 1].inPr) { dropRow = rows[rows.length - 1].depth; if (!empty) skip = 1; return; }
+    if (SKIP.has(n)) { if (!empty) skip = 1; return; }
+    switch (n) {
+      case "w:tbl": tables++; break;
+      case "w:tr": if (!empty) rows.push({ depth: depth, inPr: false }); break;
+      case "w:trPr": if (!empty && rows.length) rows[rows.length - 1].inPr = true; break;
+      case "w:footnote": case "w:endnote": {
+        const a = attrs(raw);
+        if (a["w:type"] && a["w:type"] !== "normal") { if (!empty) skip = 1; } else noteNo++;
+        break;
+      }
+      case "w:p":
+        if (empty) break;
+        p = { style: "", level: null, list: null, runs: [], links: [], markDeleted: false, inPr: false, inRun: false, inT: false, bold: null, hidden: false };
+        paras.push(p);
+        break;
+      case "w:hyperlink": {
+        const r = rels[attrs(raw)["r:id"]];
+        // Only links that carry a chat tool's tag matter to the rules.
+        if (p && r && /utm_source/i.test(r.target)) p.links.push(r.target.replace(/[<>\s]/g, ""));
+        break;
+      }
+      default:
+        if (!p) return;
+        if (n === "w:pPr") p.inPr = !empty;
+        else if (n === "w:pStyle") p.style = attrs(raw)["w:val"] || "";
+        else if (n === "w:outlineLvl") p.level = Number(attrs(raw)["w:val"]);
+        else if (n === "w:numId") p.list = attrs(raw)["w:val"] !== "0";
+        else if (n === "w:r") { p.inRun = !empty; p.bold = null; p.hidden = false; }
+        else if (!p.inRun) return;
+        else if (n === "w:b") p.bold = isOn(attrs(raw));
+        else if (n === "w:rStyle") { if (/strong/i.test(attrs(raw)["w:val"] || "") && p.bold === null) p.bold = true; }
+        else if (n === "w:vanish") p.hidden = isOn(attrs(raw));
+        else if (n === "w:t") p.inT = !empty;
+        else if (n === "w:tab" || n === "w:br" || n === "w:cr") p.runs.push({ t: " ", b: p.bold });
+        else if (n === "w:noBreakHyphen") p.runs.push({ t: "-", b: p.bold });
+    }
+  }, n => {
+    depth--;
+    if (skip) { skip--; return; }
+    if (dropRow >= 0) { if (n === "w:tr" && depth === dropRow - 1) { dropRow = -1; rows.pop(); } return; }
+    if (n === "w:tbl") tables--;
+    else if (n === "w:tr") rows.pop();
+    else if (n === "w:trPr") { if (rows.length) rows[rows.length - 1].inPr = false; }
+    else if (!p) return;
+    else if (n === "w:pPr") p.inPr = false;
+    else if (n === "w:r") p.inRun = false;
+    else if (n === "w:t") p.inT = false;
+    else if (n === "w:p") { finish(); paras.pop(); p = paras.length ? paras[paras.length - 1] : null; }
+  }, t => { if (!skip && dropRow < 0 && p && p.inT && !p.hidden) p.runs.push({ t: t, b: p.bold }); });
+  if (carry) emit({ style: "", level: null, list: null, links: [] }, carry.runs);
+}
+
+// ---------- Vale ----------
+
+function runTool(tool, args, input) {
+  const task = $.NSTask.alloc.init, out = $.NSPipe.pipe, inp = $.NSPipe.pipe;
+  task.launchPath = $(tool);
+  task.arguments = $(args);
+  task.standardOutput = out;
+  task.standardError = input === null ? $.NSFileHandle.fileHandleWithNullDevice : out;
+  task.standardInput = input === null ? $.NSFileHandle.fileHandleWithNullDevice : inp;
+  task.launch;
+  if (input !== null) {
+    inp.fileHandleForWriting.writeData($(input).dataUsingEncoding($.NSUTF8StringEncoding));
+    inp.fileHandleForWriting.closeFile;
+  }
+  const data = out.fileHandleForReading.readDataToEndOfFile;
+  task.waitUntilExit;
+  const s = $.NSString.alloc.initWithDataEncoding(data, $.NSUTF8StringEncoding);
+  return { status: Number(task.terminationStatus), out: s.isNil() ? "" : s.js };
+}
+
+function lint(text, vale, config) {
+  const r = runTool(vale, ["--config=" + config, "--no-global", "--ext=.md", "--output=JSON", "--no-exit"], text);
+  let j = null;
+  try { j = JSON.parse(r.out); } catch (e) { /* handled below */ }
+  if (!j || j.Code) throw new Stop("Vale could not run the rules. It said: " + (j ? j.Text : r.out.trim().slice(0, 400)) + "\nThe usual cause is a missing file. Download the linter folder again and keep the check folder inside it.");
+  let all = [];
+  for (const f in j) all = all.concat(j[f]);
+  return all;
+}
+
+// ---------- report ----------
+
+function reportPath(path, name) {
+  const stem = path.slice(0, path.length - name.length) + name.replace(/\.[^.]+$/, "") + " - voice report";
+  for (let i = 1; ; i++) {
+    const out = stem + (i > 1 ? " " + i : "") + ".html";
+    const old = $.NSString.stringWithContentsOfFileEncodingError($(out), $.NSUTF8StringEncoding, null);
+    // Replace an earlier report from this tool. Never replace anything else.
+    if (!$.NSFileManager.defaultManager.fileExistsAtPath($(out)) || (!old.isNil() && old.js.slice(0, 400).includes(MARKER))) return out;
+  }
+}
+
+function html(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+// The lines that make up the paragraph around line i, joined, and where line i starts in it.
+function block(lines, i) {
+  const starts = l => /^\s*(?:[-*+]|\d+[.)])\s|^#{1,6}\s|^\s*\||^\s*>/.test(l);
+  let a = i, b = i;
+  while (a > 0 && lines[a - 1].trim() && !starts(lines[a]) && !/^#{1,6}\s/.test(lines[a - 1])) a--;
+  while (b + 1 < lines.length && lines[b + 1].trim() && !starts(lines[b + 1]) && !/^#{1,6}\s/.test(lines[b])) b++;
+  return { text: lines.slice(a, b + 1).join(" "), offset: lines.slice(a, i).reduce((n, l) => n + l.length + 1, 0) };
+}
+
+const SHORT = /(?:^|[\s(\u201c"])(?:[A-Z]|[A-Z]\.[A-Z]|[ap]\.m|Mr|Mrs|Ms|Dr|No|Nos|Inc|Co|Corp|Ltd|St|vs|e\.g|i\.e|Sec|Fig|Vol|approx|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)$/;
+function sentences(s) {
+  const out = [], re = /[.!?]+["\u201d\u2019')\]]*\s+(?=["\u201c\u2018'(\[]?[A-Z0-9])/g;
+  let from = 0, m;
+  while ((m = re.exec(s))) {
+    if (s[m.index] === "." && SHORT.test(s.slice(from, m.index))) continue;
+    out.push([from, m.index + m[0].length]);
+    from = m.index + m[0].length;
+  }
+  out.push([from, s.length]);
+  return out;
+}
+
+// The sentence an alert sits in, split into the text before, on and after the flagged words.
+function quote(doc, a) {
+  if (a.Check === "AITells.ReadabilityGrade") return { before: "", hit: "", after: "" };
+  const i = Math.max(0, Math.min(a.Line - 1, doc.lines.length - 1));
+  const b = block(doc.lines, i);
+  const lead = b.text.match(/^\s*(?:[-*+]\s+|#{1,6}\s+)?/)[0].length;
+  const shown = plain(b.text.slice(lead));
+  let match = clean(a.Match || "");
+  if (!shown.toLowerCase().includes(match.toLowerCase())) match = clean(plain(a.Match).replace(/^[-*+]\s+/, ""));
+  // Of the places the words appear, take the one nearest to where Vale says they are.
+  const near = plain(b.text.slice(lead, Math.max(lead, b.offset + (a.Span ? a.Span[0] : 1) - 1))).length;
+  const low = shown.toLowerCase(), want = match.toLowerCase();
+  let at = -1;
+  for (let k = want ? low.indexOf(want) : -1; k >= 0; k = low.indexOf(want, k + 1)) if (at < 0 || Math.abs(k - near) < Math.abs(at - near)) at = k;
+  let from = 0, to = shown.length;
+  if (at >= 0) {
+    const s = sentences(shown);
+    s.forEach(x => { if (x[0] <= at && at < x[1]) from = x[0]; if (x[0] < at + match.length && at + match.length <= x[1]) to = x[1]; });
+    return { before: shown.slice(from, at), hit: shown.slice(at, at + match.length), after: shown.slice(at + match.length, to).trimEnd() };
+  }
+  return { before: shown, hit: "", after: "" };
+}
+
+function report(name, doc, alerts) {
+  const groups = {};
+  alerts.forEach(a => {
+    const g = groups[a.Check] = groups[a.Check] || { id: a.Check, level: a.Severity, count: 0, items: [], seen: {} };
+    g.count++;
+    if (RANK[a.Severity] < RANK[g.level]) g.level = a.Severity;
+    const q = quote(doc, a);
+    const key = ONCE.includes(a.Check) ? "w:" + a.Match : "s:" + a.Line + q.before + "|" + q.hit;
+    if (g.seen[key]) { g.seen[key].times++; return; }
+    const item = { q: q, where: doc.where[a.Line - 1] || "", advice: a.Message.replace(/^CAKE Voice Linter:\s*/, ""), times: 1, match: a.Match };
+    g.seen[key] = item;
+    g.items.push(item);
+  });
+  const isName = g => g.id === "Vale.Spelling";
+  const list = Object.values(groups).sort((x, y) => isName(x) - isName(y) || RANK[x.level] - RANK[y.level] || y.count - x.count || (x.id < y.id ? -1 : 1));
+  const rate = n => (1000 * n / doc.words).toFixed(1);
+  const count = l => alerts.filter(a => a.Severity === l && a.Check !== "Vale.Spelling").length;
+  const spelling = alerts.filter(a => a.Check === "Vale.Spelling").length;
+  const total = alerts.length - spelling;
+  const now = $.NSDateFormatter.alloc.init;
+  now.dateFormat = $("MMMM d, yyyy 'at' h:mm a");
+  const title = g => html(NAMES[g.id] || g.id.replace(/^.*\./, ""));
+  const o = [];
+  o.push("<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"generator\" content=\"" + MARKER + "\">");
+  o.push("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">");
+  o.push("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Voice report: " + html(name) + "</title>");
+  o.push("<style>" + CSS + "</style></head><body><main>");
+  o.push("<p class=\"kicker\">CAKE Voice Linter</p><h1>" + html(name) + "</h1>");
+  o.push("<p class=\"meta\">Checked " + now.stringFromDate($.NSDate.date).js + ", from the last saved version. " + doc.words.toLocaleString("en-US") + " words.</p>");
+  o.push("<p class=\"care\"><strong>This report quotes your draft.</strong> If the draft holds controlled unclassified information (CUI), handle this file the same way. It is saved in the same folder as the draft. Delete it when you are done.</p>");
+  if (!alerts.length) o.push("<h2>Nothing flagged</h2><p>No rule found anything in this draft. A person should still read it.</p>");
+  else {
+    o.push("<p class=\"score\"><b>" + rate(total) + "</b> flags per 1,000 words</p>");
+    o.push("<p class=\"meta\">" + count("error") + " to fix, " + count("warning") + " to check, " + count("suggestion") + " to consider" + (spelling ? ", and " + spelling + " spelling or name flags counted apart" : "") + ". A flag is a question, not a verdict. Read the sentence and decide.</p>");
+    o.push("<table><thead><tr><th>Rule</th><th>Level</th><th class=\"n\">Flags</th><th class=\"n\">Per 1,000 words</th></tr></thead><tbody>");
+    list.forEach((g, i) => o.push("<tr><td><a href=\"#g" + i + "\">" + title(g) + "</a></td><td>" + (LEVELS[g.level] || "") + "</td><td class=\"n\">" + g.count + "</td><td class=\"n\">" + rate(g.count) + "</td></tr>"));
+    o.push("</tbody></table>");
+  }
+  list.forEach((g, i) => {
+    o.push("<section id=\"g" + i + "\"><p class=\"kicker " + g.level + "\">" + (LEVELS[g.level] || "") + "</p><h2>" + title(g) + "</h2>");
+    o.push("<p class=\"meta\">" + g.count + (g.count === 1 ? " flag, " : " flags, ") + rate(g.count) + " per 1,000 words</p>");
+    if (isName(g)) {
+      o.push("<p>These words are not in the dictionary. Fix the misspellings. If a word is a real name or term, ask whoever looks after the linter to add it to the accept list, and it will stop showing up.</p><p class=\"names\">");
+      o.push(g.items.map(x => html(x.match) + (x.times > 1 ? " <span>(" + x.times + ")</span>" : "")).join(", ") + "</p></section>");
+      return;
+    }
+    o.push("<ol>");
+    g.items.forEach(x => {
+      const q = x.q;
+      o.push("<li>" + (q.before || q.hit ? "<blockquote>" + html(q.before) + (q.hit ? "<mark>" + html(q.hit) + "</mark>" : "") + html(q.after) + "</blockquote>" : ""));
+      o.push("<p class=\"advice\">" + html(x.advice) + "</p>");
+      const notes = [];
+      if (x.where) notes.push(x.where === "Heading" ? "In a heading" : /^(Table|Footnote|Endnote)/.test(x.where) ? x.where : "Under: " + x.where);
+      if (x.times > 1) notes.push(ONCE.includes(g.id) ? "Used " + x.times + " times. This is the first." : x.times + " times in this sentence");
+      if (notes.length) o.push("<p class=\"where\">" + html(notes.join(". ")) + "</p>");
+      o.push("</li>");
+    });
+    o.push("</ol></section>");
+  });
+  o.push("<footer><p>To find a sentence in Word, copy a few words of it and press Command+F (Mac) or Ctrl+F (Windows). Headers, footers, comments and pictures are not checked.</p>");
+  o.push("<p>CAKE Voice Linter, the free part of the <a href=\"" + KIT + "\">CAKE Voice Kit</a> by Surefire Panel.</p></footer></main></body></html>\n");
+  return o.join("\n");
+}
+
+const CSS = "body{margin:0;background:#FFF8EC;color:#4E342E;font:17px/1.55 Georgia,'Times New Roman',serif}"
+  + "main{max-width:760px;margin:0 auto;padding:56px 24px 80px}h1{font-size:34px;line-height:1.2;margin:4px 0 8px;overflow-wrap:anywhere}h2{font-size:23px;line-height:1.3;margin:2px 0 4px}"
+  + ".kicker,th,.where,.meta,.advice,footer,td{font-family:'Segoe UI',-apple-system,'Helvetica Neue',Arial,sans-serif}"
+  + ".kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1F6B4F;margin:0}.kicker.error{color:#A12F33}.kicker.suggestion{color:#6B4A42}"
+  + ".meta{font-size:14px;color:#6B4A42;margin:0 0 16px}.care{border-top:1px solid #A12F33;border-bottom:1px solid #A12F33;padding:12px 0;margin:24px 0;font-size:15px}"
+  + ".score{font-size:19px;margin:32px 0 0}.score b{font-size:44px;line-height:1;color:#A12F33;margin-right:6px}"
+  + "table{border-collapse:collapse;width:100%;margin:20px 0 0;font-size:14px}th{text-align:left;font-size:12px;color:#6B4A42;border-bottom:1px solid #4E342E;padding:6px 8px 6px 0}td{border-bottom:1px solid #D9C9B0;padding:7px 8px 7px 0}.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:0}"
+  + "a{color:#A12F33}section{border-top:1px solid #4E342E;margin-top:48px;padding-top:16px}ol{list-style:none;margin:0;padding:0}li{padding:16px 0;border-top:1px solid #D9C9B0;break-inside:avoid}"
+  + "blockquote{margin:0 0 6px;overflow-wrap:anywhere}mark{background:#F6E3B4;color:inherit;border-bottom:2px solid #D9A441;padding:0 1px}"
+  + ".advice{font-size:15px;margin:0;color:#1F6B4F;font-weight:600}.where{font-size:13px;color:#6B4A42;margin:4px 0 0}.names span{color:#6B4A42;font-size:14px}"
+  + "footer{border-top:1px solid #4E342E;margin-top:56px;padding-top:16px;font-size:13px;color:#6B4A42}@media print{body{background:#fff}main{padding:0}}";
