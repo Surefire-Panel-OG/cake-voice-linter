@@ -1,12 +1,16 @@
 # Known issues
 
-## Open in v1.3.0
+## Open in v1.4.0
 
 - **The Windows Word checker has never been run on Windows.** It was read line by line against the tested Mac version, and that is all.
 - **One alert on the clean sample.** write-good.Passive flags "was fixed" in the third paragraph of `samples/after.md`. It is a suggestion, and the suite allows it.
 - **SerialComma misses about one in three missing commas.** It stays quiet on a three-part list of longer items, such as "tablets, spare batteries and a printed map," because the same shape often is not a list.
 - **Acronyms counts every use.** One undefined acronym used ten times raises ten alerts. The Word checker folds them into one line. In a .md file the definition has to come before the first use.
 - **ClaimWithoutProof only looks for figures.** A paragraph that proves its claim with a name and no number still gets flagged, as a suggestion.
+- **ClaimWithoutProof cannot tell a sales line from a plain reason.** "Crews carry spare parts, so fountains are back sooner" and "The form is long, so search time can run past review time" look the same to it. It is a suggestion. Add the figure if there is one, and move on if it is only a reason.
+- **ChatLeftovers flags a form's own blanks.** "[insert sheet numbers]" in a clause you copied from the FAR gets flagged as a blank to fill in.
+- **"Innovative" and "in a timely manner" are in the solicitation, too.** Agencies write both. When you are quoting the agency, leave the words alone.
+- **No rule can see a wise-sounding one-liner.** "Whatever they can't find, the evaluator won't either" has no word or shape that a pattern can hold on to. The same goes for an opening line that sets a scene. A person or an AI reviewer has to catch those.
 - **"Phase 1: Staff answer calls" passes as a bullet.** BoldLabelBullets treats a numbered label as something the solicitation asked for.
 
 ## History

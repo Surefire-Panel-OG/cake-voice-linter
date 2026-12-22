@@ -2,6 +2,55 @@
 
 What changed in each version of the CAKE Voice Linter. To update without losing your own settings, read [Updating](README.md#updating) in the README.
 
+## v1.4.0 (not released yet)
+
+**In short:** the same 30 rules, taught the habits that current AI models really have. No rule was added, renamed or removed, so your own settings keep working.
+
+We asked three current Claude models for ordinary proposal sections and never mentioned style. They hardly used "delve" or "tapestry." What they do instead is open paragraphs with a bold label, end sentences on a benefit ("so the team can focus on the mission"), promise things with no figure ("with no interruption"), and leave blanks such as [Name]. Version 1.3.0 had almost nothing for those.
+
+### How much it catches
+
+This is a hidden set: 40 AI passages and 20 by people, 10,600 words. The rules were finished before it was scored, and it was scored once.
+
+| | v1.3.0 | v1.4.0 |
+|---|---|---|
+| Clear AI habits caught | 44 of 176 (25%) | 134 of 176 (76%) |
+| The same, leaving out blanks such as [Name] | 44 of 121 (36%) | 88 of 121 (73%) |
+| The same, leaving out bold labels too | 19 of 56 (34%) | 35 of 56 (62%) |
+| Clear and arguable habits together, no blanks | 61 of 293 (21%) | 120 of 293 (41%) |
+| Flags that were right | 96% | 92% |
+| Wrong flags per 1,000 words by people | 1.4 | 2.1 |
+
+On the older hidden set, whose AI passages were written to carry habits, it catches 70%, up from 67%.
+
+Read these with care:
+
+- AI models wrote the passages and marked the habits. No person has checked the marks. The two readers agreed on 77% of them.
+- All the AI writing came from Claude models. Other tools may have other habits.
+- Bold labels and blanks are easy to catch and there are many of them, so they lift the total. The 62% line is the fairer guide to the wording itself.
+- On 122,000 words of published federal writing, the CAKE rules raised 1,443 flags, up from 1,387.
+
+### What got stronger
+
+- **BoldLabelBullets** catches two or more paragraphs that each open with a bold label. People's names and fact fields pass.
+- **ClaimWithoutProof** catches promises with no figure in them: "with no surprises," "without disruption," "so crews are back at work sooner," "which gives the agency more time."
+- **ChatLeftovers** catches blanks nobody filled in, such as [Name], [number] and [Describe one problem].
+- **Phrases** adds letter openers and closers, "built around," "from day one," "long-term partner," "what success looks like," and "tailored to your needs."
+- **Tells2026** adds "what actually matters," "our goal is simple:", "an honest look," and "does the heavy lifting."
+- **Vocabulary** adds world-class, best-in-class, next-generation, innovative, ecosystem, synergy, paradigm, and invaluable.
+- **NotXButY** adds "takes more than X. It takes Y" and "planned, not improvised."
+- **Triplets** adds drumbeat threes: "new tools, new hours, and new people."
+- **Hedging** adds schedules with no schedule in them: "on a regular basis," "in a timely manner."
+- **Signposting** adds "our approach has four parts."
+- **DramaticFragments** adds "The bid was good. The matrix wasn't."
+- **ClosingSummary** adds closing lines that repeat the section, such as "Together, these steps ensure..."
+- **SerialComma** is faster and no longer stops in the middle of a word.
+- **Several messages** are reworded so they don't push an AI tool to make up a fact.
+
+### Still gets past it
+
+Wise-sounding one-liners, opening lines that set a scene, and vague claims in ordinary words. They have no fixed wording for a pattern to match. A person or an AI reviewer has to catch those.
+
 ## v1.3.0 (December 22, 2026)
 
 **In short:** a checker for Word documents, six new rules, far fewer false alarms, and messages that say what to do. There are now 30 rules, 24 for AI tells and 6 for commas and colons. No rule was renamed or removed, so your own `.vale.ini`, accept list and reject list keep working.

@@ -134,11 +134,11 @@ CHANGELOG.md                       what changed in each version, with the number
 | Rule | Level | What it catches |
 |---|---|---|
 | EmDash | error | Em-dashes, double hyphens, and en-dashes used as punctuation. Ranges of times, dates and fiscal years pass, and so does a lone dash in an empty table cell |
-| ChatLeftovers | error | What a chat tool says around a draft: "Certainly!", "Would you like me to," "feel free to ask," NEED SOURCE, and links tagged utm_source=chatgpt.com |
-| Vocabulary | warning | The 2023 to 2025 word list: delve, tapestry, testament, robust, seamless, leverage, utilize, landscape, journey, and about 60 more. Plain uses pass, such as "unlock the account" and "landscape crew" |
-| Tells2026 | warning | The newer habits: "this matters," "why this matters," "looking ahead," dependable, grounded, genuine, steady, "serves as," "does not establish," "not necessarily," "let that sink in" |
-| Phrases | warning | Stock phrases: "in today's fast-paced," "stands as a testament," "plays a crucial role," "whether you're a," "we are committed to," "above and beyond," "proven track record" |
-| NotXButY | warning | "It's not X, it's Y," "not just X but Y," "not only X but also Y," "more than just," "a staffing problem, not a process problem," "This is not a plan. It is a promise." |
+| ChatLeftovers | error | What a chat tool leaves in a draft: "Certainly!", "Would you like me to," NEED SOURCE, links tagged utm_source=chatgpt.com, and blanks nobody filled in, such as [Name] or [number] |
+| Vocabulary | warning | The word list: delve, tapestry, robust, seamless, leverage, utilize, landscape, journey, world-class, innovative, ecosystem, synergy, and about 70 more. Plain uses pass, such as "unlock the account" and "landscape crew" |
+| Tells2026 | warning | The newer habits: "this matters," "looking ahead," dependable, genuine, steady, "serves as," "what actually works," "our goal is simple:", "does the heavy lifting," "let that sink in" |
+| Phrases | warning | Stock phrases: "in today's fast-paced," "plays a crucial role," "we are committed to," "proven track record," "built around," "from day one," "tailored to your needs," "we would welcome the opportunity" |
+| NotXButY | warning | "It's not X, it's Y," "not just X but Y," "more than just," "a staffing problem, not a process problem," "This is not a plan. It is a promise," "takes more than X. It takes Y" |
 | ParticipialTails | warning | Sentences ending ", ensuring...", ", highlighting...", ", resulting in...", ", making...". Lists of -ing items pass |
 | VagueAttribution | warning | "Experts say," "studies show," "widely recognized," with nobody named |
 | PastedFormatting | warning | Asterisks, pound signs, and emoji bullets that came in with a chat answer. Real bold and real headings pass |
@@ -147,14 +147,14 @@ CHANGELOG.md                       what changed in each version, with the number
 | ReadabilityGrade | warning | Flesch-Kincaid grade above 12 for the whole file |
 | Exclamations | warning | More than one exclamation point in a paragraph |
 | Transitions | suggestion | Furthermore, Moreover, Additionally, Ultimately, In conclusion, Thus, Notably, and friends, at the start of a sentence |
-| Hedging | suggestion | arguably, generally speaking, may potentially, to some extent, tends to, various, numerous, "a number of" |
-| Signposting | suggestion | "In this section," "as mentioned above," "let's explore," "here's why," "below is" |
-| Triplets | suggestion | Three-word lists of self-praise ("innovation, dedication, and excellence") and stock threes ("people, process, and technology"). A list of plain facts, such as three cities, passes |
-| ClaimWithoutProof | suggestion | "Extensive experience," "uniquely qualified," "exceed expectations" in a paragraph that holds no figure at all |
-| DramaticFragments | suggestion | "The result: ...", "No handoffs. No guesswork. Just answers.", "A partner that listens. A partner that plans." |
-| ClosingSummary | suggestion | Closing headings such as Conclusion, Summary, or Future Outlook. "Executive Summary" passes |
+| Hedging | suggestion | arguably, generally speaking, may potentially, tends to, various, numerous, "a number of," and schedules with no schedule in them, such as "on a regular basis" or "in a timely manner" |
+| Signposting | suggestion | "In this section," "as mentioned above," "let's explore," "here's why," "below is," "our approach has four parts" |
+| Triplets | suggestion | Three-word lists of self-praise ("innovation, dedication, and excellence"), stock threes ("people, process, and technology"), and drumbeat threes ("new tools, new hours, and new people"). A list of plain facts, such as three cities, passes |
+| ClaimWithoutProof | suggestion | "Extensive experience," "uniquely qualified," "exceed expectations" in a paragraph that holds no figure at all. Also promises with no figure in them: "with no surprises," "without disruption," and the sentence ending that sells a benefit ("so crews are back at work sooner") |
+| DramaticFragments | suggestion | "The result: ...", "No handoffs. No guesswork. Just answers.", "The bid was good. The matrix wasn't." |
+| ClosingSummary | suggestion | Closing headings such as Conclusion or Future Outlook, and closing lines that repeat the section ("Together, these steps ensure..."). "Executive Summary" passes |
 | RhetoricalQuestions | suggestion | "So what does this mean for...?", "Why does this matter?", "Sound familiar?" |
-| BoldLabelBullets | suggestion | List items that start "Label: text" or "**Label.** text". Fact fields ("Contract value: $4.2 million") pass |
+| BoldLabelBullets | suggestion | List items that start "Label: text" or "**Label.** text", and two or more paragraphs that each open with a bold label. Fact fields ("Contract value: $4.2 million") and people's names pass |
 | ColonHeadlines | suggestion | Headings shaped "Topic: Subtitle". Numbered labels ("Volume II: Technical") pass |
 | UniformSentences | suggestion | A paragraph of four or more sentences whose word counts barely vary. This is the "burstiness" check, written as a Vale script rule |
 

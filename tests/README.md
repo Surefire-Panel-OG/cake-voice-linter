@@ -28,18 +28,18 @@ A bad run ends with `FAILED:` and a list naming each fixture that broke, the rul
 4. `samples/before.md` raises at least the baseline below, in total and per rule.
 5. `samples/after.md` raises zero alerts, apart from the known exceptions listed in `KNOWN-ISSUES.md`. Any new alert fails the run.
 
-## Baseline for v1.3.0, Dec 22, 2026, Vale 3.32.0
+## Baseline for v1.4.0, Dec 22, 2026, Vale 3.32.0
 
-`samples/before.md` raises 49 alerts. 47 come from AITells:
+`samples/before.md` raises 56 alerts. 54 come from AITells:
 
 | Rule | Alerts |
 |---|---|
-| Vocabulary | 21 |
-| Phrases | 8 |
+| Vocabulary | 22 |
+| Phrases | 12 |
 | Transitions | 4 |
 | BoldLabelBullets | 3 |
 | Acronyms | 2 |
-| ClaimWithoutProof | 2 |
+| ClaimWithoutProof | 4 |
 | NotXButY | 2 |
 | Triplets | 2 |
 | ColonHeadlines | 1 |
