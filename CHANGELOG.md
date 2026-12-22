@@ -2,7 +2,7 @@
 
 What changed in each version of the CAKE Voice Linter. To update without losing your own settings, read [Updating](README.md#updating) in the README.
 
-## v1.4.0 (not released yet)
+## v1.4.0 (December 22, 2026)
 
 **In short:** the same 30 rules, taught the habits that current AI models really have. No rule was added, renamed or removed, so your own settings keep working.
 
