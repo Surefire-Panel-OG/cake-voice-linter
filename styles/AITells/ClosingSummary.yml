@@ -1,12 +1,14 @@
 extends: existence
-message: "CAKE Voice Linter: Cut the '%s' section unless the solicitation asks for it, because it repeats what you already said."
+message: "CAKE Voice Linter: Cut '%s' unless the solicitation asks for it, because it only sums up what you already said."
 link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 # Why: the research report (2.1, "Paragraph and structure level") lists the closing section nobody asked for and
 # outline headings such as "Future Outlook." Transitions only catches "In conclusion," inside a sentence.
 # "Executive Summary" passes.
-scope: heading
+scope: [heading, paragraph]
 ignorecase: true
 nonword: true
 tokens:
   - '^(?:(?-i:\d+(?:\.\d+)*|[A-Z]|[IVX]+)\.? )?(?:in )?(?:conclusion|closing|summary|final thoughts|closing thoughts|concluding (?:remarks|thoughts)|conclusion and next steps|summary and conclusion|future outlook|the path forward|(?:key )?takeaways|the bottom line|challenges and (?:legacy|opportunities|future (?:outlook|directions|prospects)))$'
+  # The last sentence of a paragraph that only sums up, with no figure in it: "Our proven approach ensures lasting results."
+  - '(?<=[.!?][\"”’)]*\s[^.!?]+[.!?][\"”’)]*\s+)(?:(?:together|taken together|as a result|in this way|this way|with this|through this|by doing so),? |(?:our|this|these|that|the same) (?:[\w-]+ ){0,3}?(?:approach|commitments?|process(?:es)?|focus|dedication|model|methods?|methodology|framework|strategy|structure|plan|solutions?|combination|discipline|philosophy|culture|mindset|experience|expertise|partnership|foundation|capabilities|efforts|steps|measures)\b)(?=[^.!?]*\b(?:ensur|deliver|help|empower|giv|allow|enabl|position|reflect|demonstrat|support|provid|mak|build|keep|reduc|creat|driv|strengthen|foster|protect|maintain|mean|guarantee|promot|improv|let)[a-z]*\b)[^.!?\d]+[.!?][\"”’)]*\s*$'

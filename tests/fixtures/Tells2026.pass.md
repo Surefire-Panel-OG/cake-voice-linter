@@ -5,3 +5,5 @@ A stopped fountain is visible to the public within the hour. Buttercream Federal
 Two agents show up early on Mondays. Name it in the shift log.
 
 Steady-state operations begin on June 1. Each outlet is grounded. The crew installs genuine parts from the maker.
+
+The agency reviews such matters each quarter. The beam is load-bearing, and the inspector counts the bolts.

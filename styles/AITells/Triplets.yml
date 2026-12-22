@@ -44,6 +44,20 @@ script: |
     matches = append(matches, {begin: m[0].begin, end: m[0].end})
   }
 
+  // The same word three times: "new staff, new systems, and new ways of working",
+  // "report it, explain it, and fix it."
+  echo := `(?i)\b(?:(?:new|better|more|every|one|no|our|your|a single|the right|less|fewer) [a-z-]+(?: [a-z-]+)?(?:, | and |, and )){2,}(?:and )?(?:new|better|more|every|one|no|our|your|a single|the right|less|fewer) [a-z-]+`
+  for m in text.re_find(echo, scope, -1) {
+    f := text.fields(text.to_lower(m[0].text))
+    n := 0
+    for w in f { if w == f[0] { n++ } }
+    if n >= 3 { matches = append(matches, {begin: m[0].begin, end: m[0].end}) }
+  }
+  pronoun := `(?i)\b[a-z]+ (?:it|them), (?:[a-z]+ )?[a-z]+ (?:it|them),? and (?:[a-z]+ )?[a-z]+ (?:it|them)\b`
+  for m in text.re_find(pronoun, scope, -1) {
+    matches = append(matches, {begin: m[0].begin, end: m[0].end})
+  }
+
   announced := `(?i)\b(?:bring|brings|offer|offers|gets?|gives?|deliver|delivers|provides?|rests? on|built on|on|with|our|these|share|these are|there are|taught us|has|have) three (?:\w+ )?(?:things|strengths|pillars|principles|reasons|benefits|advantages|commitments|lessons|promises|priorities)\b`
   for m in text.re_find(announced, scope, -1) {
     matches = append(matches, {begin: m[0].begin, end: m[0].end})

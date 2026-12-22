@@ -1,5 +1,5 @@
 extends: existence
-message: "CAKE Voice Linter: Delete '%s', which is left over from the chat window."
+message: "CAKE Voice Linter: Fill in or delete '%s', which the chat tool left behind."
 link: https://www.surefirepanel.com/voice-kit
 level: error
 # Why: the research report (2.1, "Tone level") lists what a chat tool says around a draft: "Certainly!",
@@ -14,10 +14,14 @@ tokens:
   - '\b(?:certainly|absolutely|of course|sure|sure thing)!'
   - '\byou[''’]re absolutely right\b'
   - '\bwould you like me to\b'
-  - '\b(?:please )?feel free to (?:ask|reach out|let me know|adjust|modify|customize)\b'
+  - '\b(?:please )?feel free to (?:ask|reach out|let me know|adjust|modify|customize|contact|call|email)\b'
   - '\blet me know if you(?:[''’]d| would| need| want)\b'
   - '\bas (?:an AI|a large language model|of my last (?:update|training))\b'
   - '\bmy (?:knowledge|training) cutoff\b'
   - '\bhere(?:[''’]s| is) (?:a|the|your) (?:revised|rewritten|polished|updated|improved|refined|draft|cleaner|tightened) (?:version|draft|section|paragraph)\b'
   - '(?-i:\bNEED SOURCE\b)'
+  # A blank the tool left for you: [Name], [Your Company], [insert date].
+  - '\[(?!email protected)(?=[^\]\n]*\b(?:names?|date|signature|title|(?:tele)?phone|email|address|numbers?|amount|percent(?:age)?|score|years|degrees?|certifications?|insert|add|attach|describe|confirm|identify|specify|to complete|complete|verify|include|your|tbd|tbc|xx+)\b)[^\]\n]{1,300}\](?![(:])'
+  - '\[(?i:company|firm|attachment|vendor|partner|client|agency) ?(?:[A-Z]|name)?\](?![(:])'
+  - '\[\$?(?:\d+|[xX]+)%\]|\[\$?[xX]+\]'
   - 'utm_source=(?:chatgpt|openai|copilot|perplexity|gemini|claude)[\w.]*'

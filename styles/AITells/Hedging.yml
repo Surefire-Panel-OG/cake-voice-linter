@@ -21,6 +21,11 @@ tokens:
   - '\bit is possible that\b'
   - '\btends? to\b'
   - '\b(?:numerous|countless)\b'
+  # A schedule with no schedule in it. Say weekly, or by the 5th, or within 10 days.
+  - '\b(?:on|at) (?:a |an )?(?:regular|defined|fixed|set|agreed|agreed-upon|periodic|routine|predictable|documented) (?:schedule|basis|intervals?|cadence|cycle)\b'
+  - '\bwithin (?:a|the|an) (?:set|reasonable|defined|agreed|short|established) (?:period|time|timeframe|timeline|window)\b'
+  - '\bin a timely (?:manner|fashion|way)\b'
+  - '\bon a (?:stated|clear|defined|tight) timeline\b'
   - '(?<!\b(?:the|these|those|all) )\bvarious\b'
   - '\b(?:several|a number of) (?:[\w''’-]+ ){0,2}(?:agenc(?:y|ies)|contracts?|task orders?|customers?|clients?|projects?|programs?|awards?|sites?|locations?|years|months|employees|staff|people|engineers|agents|technicians|specialists|experts|professionals|certifications|occasions|systems|users|initiatives|partners|subcontractors|tools|offices|facilities|deliverables|improvements|departments|organizations|deployments|migrations|transitions)\b'
   - '\b(?:we|our [\w-]+(?: [\w-]+)?|the (?:team|desk|crew|staff)|(?-i:[A-Z][\w-]+ [A-Z][\w-]+)) (?:will |can )?(?:typically|often|usually|generally|normally)\b'

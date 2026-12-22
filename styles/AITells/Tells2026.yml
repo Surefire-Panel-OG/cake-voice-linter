@@ -12,6 +12,8 @@ tokens:
   - 'here[''’]s what matters'
   - '(?:this|that) matters'
   - what matters
+  - '(?:matters?|counts?) (?:to|most|because|more than|here|just as much)'
+  - '(?:goal|approach|promise|commitment|philosophy|idea|premise|principle|rule|message|answer|logic) is (?:simple|straightforward|clear)(?=[:.,])'
   - looking ahead
   - dependable
   - quietly
@@ -20,6 +22,18 @@ tokens:
   - 'grounded (?:approach|perspective|understanding|solution|view)'
   - 'genuine(?! (?:parts?|part|OEM|replacement|spare|leather|emergency|emergencies|Microsoft|[A-Z][a-z]+ parts))'
   - genuinely
+  - actually
+  - 'the (?:honest|short|simple) (?:answer|version|truth)'
+  - 'an honest (?:review|look|assessment|account|answer|conversation|picture)'
+  - 'the (?:real|hard|harder|hardest) (?:work|question|test|risk|cost|part|problem|value|story|answer)(?= (?:is|was|starts|begins|comes|lies|here))'
+  - 'do(?:es|ing)? the heavy lifting'
+  - 'earns? (?:its|their) (?:place|keep)'
+  - 'load-bearing (?:part|word|claim|idea|assumption|sentence|question|point|decision|piece)'
+  - 'com(?:es|e) down to'
+  - 'the cheapest insurance'
+  - 'nothing (?:falls|slips) through the cracks'
+  - 'falls? through the cracks'
+  - '(?:that|this)(?:[''’]s| is) (?:the (?:whole )?point|the difference|where (?:we|the|our)|exactly (?:what|why|how|where))'
   - 'resonates?'
   - 'sit with (?:that|this|it|the (?:question|idea|feeling|tension|discomfort))'
   - 'show up (?:for|as) (?:your|you|yourself|their|our|each other|one another)'

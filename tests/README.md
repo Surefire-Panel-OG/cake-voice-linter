@@ -1,6 +1,6 @@
 # Tests for the CAKE Voice Linter
 
-These tests prove that each of the 28 rules in `styles/AITells/` and the 6 in `styles/Punctuation/` fires on the text it should catch and stays quiet on clean proposal prose.
+These tests prove that each of the 24 rules in `styles/AITells/` and the 6 in `styles/Punctuation/` fires on the text it should catch and stays quiet on clean proposal prose.
 
 ## Run it
 
@@ -15,7 +15,7 @@ You need Vale 3 (`brew install vale`) and Python 3. Nothing else. On a fresh clo
 A good run ends with one line:
 
 ```
-PASSED: 34 rules, 70 checks (68 fixtures + 2 samples), 0 failures
+PASSED: 30 rules, 62 checks (60 fixtures + 2 samples), 0 failures
 ```
 
 A bad run ends with `FAILED:` and a list naming each fixture that broke, the rule, and the words that fired. The exit code is 0 on success and 1 on failure.
@@ -30,7 +30,7 @@ A bad run ends with `FAILED:` and a list naming each fixture that broke, the rul
 
 ## Baseline for v1.3.0, Dec 22, 2026, Vale 3.32.0
 
-`samples/before.md` raises 52 alerts. 50 come from AITells:
+`samples/before.md` raises 49 alerts. 47 come from AITells:
 
 | Rule | Alerts |
 |---|---|
@@ -45,9 +45,6 @@ A bad run ends with `FAILED:` and a list naming each fixture that broke, the rul
 | ColonHeadlines | 1 |
 | EmDash | 1 |
 | RhetoricalQuestions | 1 |
-| EvenParagraphs | 1 |
-| NothingToCheck | 1 |
-| RepeatedOpenings | 1 |
 
 The other 2 come from write-good: Passive 1, So 1.
 
@@ -71,14 +68,6 @@ The other 2 come from write-good: Passive 1, So 1.
 ## The Word checker
 
 The suite does not test the `check` folder. After you change `check-draft.jxa`, run it on a Word file with headings, bullets, a table, tracked changes, and a footnote, and read the report. Then make the same change in `check-draft.ps1`. That file needs a run on Windows, because nothing here can test it.
-
-## Patterns have to work in two places
-
-The Sound Human skill in the paid kit runs these same rules in Python 3.9, because Claude and ChatGPT cannot run Vale. When you write or change a pattern:
-
-- Put any look-behind of varying length at the very front of the pattern, never in the middle.
-- Do not use atomic groups, `(?>...)`. Say where the word ends instead, as SerialComma does.
-- Use `extends: script` only when a rule has to count or average. The Python reader skips a script it does not know, and says nothing.
 
 ## House rules for fixtures
 

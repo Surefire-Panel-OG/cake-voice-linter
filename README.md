@@ -5,7 +5,7 @@ The free part of the CAKE Voice Kit: a Vale rule set that flags the habits of AI
 A working Vale setup that flags the habits of AI-drafted prose, plus a small checker that runs it on a Word document. It catches em-dashes, "not X, it's Y," lists of three self-praising words, rhetorical questions, bland connectors, hedges, and participial tails. It catches bold-label bullets, uniform sentence rhythm, claims with no proof, sources with no name, text left over from a chat window, the 2023 vocabulary (delve, tapestry, robust), and the 2026 vocabulary ("this matters," "looking ahead," "grounded"). It also checks sentence length, readability grade, and undefined acronyms, and it has six rules for commas and colons. Two community packages add passive voice and weasel words.
 
 **Writing in Word?** Go straight to [Check a Word document](#check-a-word-document).
-Tested on December 22, 2026, with Vale 3.32.0 on macOS. Each of the 34 custom rules has a sample it must catch and a clean one it must leave alone. The human-written `samples/after.md` passes all of them, with one suggestion from the community packages. [CHANGELOG.md](CHANGELOG.md) has the right and wrong flags for every rule, before and after the last update.
+Tested on December 22, 2026, with Vale 3.32.0 on macOS. Each of the 30 custom rules has a sample it must catch and a clean one it must leave alone. The human-written `samples/after.md` passes all of them, with one suggestion from the community packages. [CHANGELOG.md](CHANGELOG.md) has the right and wrong flags for every rule, before and after the last update.
 
 ## Three ways to use it
 
@@ -79,7 +79,7 @@ vale sync
 ```
 That downloads the two community packages named in `.vale.ini` (write-good for passive voice and weasel words, Readability for the Flesch scores) into `styles/`. Run it once, and again whenever you edit the `Packages` line.
 
-**No downloads allowed on your machine?** Skip `vale sync` and run `vale --config=vale-offline.ini samples/before.md`. That runs all 34 CAKE rules with no network.
+**No downloads allowed on your machine?** Skip `vale sync` and run `vale --config=vale-offline.ini samples/before.md`. That runs all 30 CAKE rules with no network.
 
 ```bash
 vale samples/before.md
@@ -114,11 +114,11 @@ vale --filter='.Name matches "AITells|Punctuation"' draft.md
 
 ```
 .vale.ini                          the configuration
-vale-offline.ini                   the same 34 rules for a machine that blocks downloads
+vale-offline.ini                   the same 30 rules for a machine that blocks downloads
 check/                             the Word checker: check-draft.cmd (Windows), check-draft.command (Mac)
 brief/voice-brief-short.txt        the short voice brief, paste into any AI tool
 skills/past-performance-rewrite/   a SKILL.md plus its rewrite rules
-styles/AITells/*.yml               28 rules for AI tells, one per file, described below
+styles/AITells/*.yml               24 rules for AI tells, one per file, described below
 styles/Punctuation/*.yml           6 rules for commas and colons, described below
 styles/config/vocabularies/Proposals/accept.txt   words Vale should never flag (product, system, and agency names)
 styles/config/vocabularies/Proposals/reject.txt   words Vale should always flag as errors
@@ -133,7 +133,7 @@ CHANGELOG.md                       what changed in each version, with the number
 
 | Rule | Level | What it catches |
 |---|---|---|
-| EmDash | error | Em-dashes, double hyphens, and en-dashes used as punctuation. Ranges (1:00–2:30, May 5, 2026 – May 4, 2031, FY26–FY28) and a lone dash in an empty table cell pass |
+| EmDash | error | Em-dashes, double hyphens, and en-dashes used as punctuation. Ranges of times, dates and fiscal years pass, and so does a lone dash in an empty table cell |
 | ChatLeftovers | error | What a chat tool says around a draft: "Certainly!", "Would you like me to," "feel free to ask," NEED SOURCE, and links tagged utm_source=chatgpt.com |
 | Vocabulary | warning | The 2023 to 2025 word list: delve, tapestry, testament, robust, seamless, leverage, utilize, landscape, journey, and about 60 more. Plain uses pass, such as "unlock the account" and "landscape crew" |
 | Tells2026 | warning | The newer habits: "this matters," "why this matters," "looking ahead," dependable, grounded, genuine, steady, "serves as," "does not establish," "not necessarily," "let that sink in" |
@@ -157,10 +157,6 @@ CHANGELOG.md                       what changed in each version, with the number
 | BoldLabelBullets | suggestion | List items that start "Label: text" or "**Label.** text". Fact fields ("Contract value: $4.2 million") pass |
 | ColonHeadlines | suggestion | Headings shaped "Topic: Subtitle". Numbered labels ("Volume II: Technical") pass |
 | UniformSentences | suggestion | A paragraph of four or more sentences whose word counts barely vary. This is the "burstiness" check, written as a Vale script rule |
-| RepeatedOpenings | suggestion | Three sentences in a row that start with the same word |
-| ClosingLine | suggestion | A last sentence that only sums up: "Our proven approach ensures lasting results." It needs two sentences before it and no figure in it |
-| NothingToCheck | suggestion | Three sentences or more about "we" and "our" with no figure, no date, and no name anywhere in the paragraph |
-| EvenParagraphs | suggestion | Five paragraphs in a row that are all about the same length |
 
 ### Commas and colons
 

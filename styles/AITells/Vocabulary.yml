@@ -8,10 +8,13 @@ ignorecase: true
 # rule from flagging a word that Phrases, Tells2026 or ParticipialTails already flags.
 tokens:
   - 'delve[sd]?'
+  - '(?-i:utilization of)'
+  - 'endeavors?'
+  - 'profoundly?'
   - delving
   - '(?<!rich )tapestry'
   - 'testament(?! to\b)'
-  - 'underscored? (?:the|our|its|their|how|why|that|this)'
+  - 'underscored? (?:the|our|its|their|how|why|that|this|a|an)'
   - underscores
   - '(?<!, )underscoring'
   - '(?<!play(?:s|ed|ing)? an? )pivotal(?! moment)'
@@ -48,12 +51,24 @@ tokens:
   - 'harness(?:es|ed|ing)?(?= (?:the|our|your|its|their|this|these|data|technology|AI|automation|innovation|modern|new)\b)'
   - holistic
   - holistically
-  - synergy
+  - 'synerg(?:y|ies|ize[sd]?|izing)'
   - synergistic
   - seamless
   - seamlessly
   - robust
   - cutting-edge
+  - leading-edge
+  - best-in-class
+  - best-of-breed
+  - world-class
+  - next-generation
+  - future-proof
+  - forward-thinking
+  - mission-driven
+  - innovative
+  - frictionless
+  - impactful
+  - invaluable
   - state-of-the-art
   - 'streamline[sd]?'
   - streamlining
@@ -65,14 +80,15 @@ tokens:
   - 'spearhead(?:s|ed|ing)?'
   - unwavering
   - nuanced
-  - paradigm shift
+  - 'paradigms?(?: shifts?)?'
+  - 'ecosystems?(?! (?:services?|restoration|health|management|function|impacts?|model))'
   - 'showcase[sd]?'
   - '(?<!, )showcasing'
   - paramount
   - myriad
   - plethora
   - beacon
-  - journey
+  - 'journeys?'
   - '(?<!in the )ever-evolving'
   - '(?<!in today[''’]s )fast-paced'
   # A comprehensive plan or review is a real thing the agency asks for. These uses are filler.

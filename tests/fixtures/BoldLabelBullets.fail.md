@@ -7,3 +7,7 @@ Buttercream Federal ran the desk for three years. The numbers come from the agen
 - **Staffing:** Twelve agents, no unfilled seats since 2024.
 
 - **Reporting.** The lead sends a status note each Friday.
+
+**Access control.** Badges open the pump room.
+
+**Monitoring.** The desk watches the sensors.

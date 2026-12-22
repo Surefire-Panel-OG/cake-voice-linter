@@ -22,6 +22,12 @@ tokens:
   - '\bnot\s+(?:a|an|the)\s+(?:[\w''’-]+\s+){0,4}[\w''’-]+,?\s+but\s+(?:a|an|the)\s+[\w''’-]+'
   # is not a plan. It is a promise.
   - '(?:\b(?:is|are|was|were|isn|aren|wasn|weren)|[''’](?:s|re))(?:\s+not|[''’]t)\s+(?:a|an|the)\s+(?:[\w''’-]+\s+){0,5}[\w''’-]+[,;.]\s+(?:it|they|this|that)(?:[''’]s|[''’]re|\s+is|\s+are|\s+was|\s+were)\s+(?:a|an|the)\b'
+  # planned in advance, not improvised. / built from interviews, not from templates.
+  - ',\s+not\s+(?!to exceed|less than|more than|including|applicable|required|later|yet|all\b|every\b|because|if\b|when\b|only\b|just\b|necessarily)(?:[\w''’-]+\s+){0,5}[\w''’-]+(?=[.;!?])'
+  # takes more than a strong bid. It takes a team that...
+  - '\b(?:takes|requires|needs|means|is)\s+more\s+than\s+[^.;:!?]{2,60}[.;,]\s+(?:it|they|this|that)\s+(?:takes|requires|needs|means|is)\b'
+  # We don't promise uptime. We measure it.
+  - '\b(?<who>we|it|they|this|you)\s+(?:do|does|did)(?:\s+not|n[''’]t)\s+[^.;:!?]{2,60}[.;]\s+\k<who>\s+(?!do|does|did|will not|can)[\w''’-]+'
   # The goal isn't more data. The goal is better decisions.
   - '\bthe\s+([\w-]+)\s+(?:is not|isn[''’]t|was not|wasn[''’]t)\s+[^.;:!?]{1,60}[.;]\s+the\s+\1\s+(?:is|was)\b(?!\s+not\b)'
   # The goal is not speed. It is accuracy.

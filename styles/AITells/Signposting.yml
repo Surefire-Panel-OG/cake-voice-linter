@@ -23,4 +23,9 @@ tokens:
   - 'here[''’]s what'
   - 'the following (?:sections?|paragraphs?|points|steps)'
   - 'below is an?'
+  # Announcing how many things are coming.
+  - '(?:our|the|this) (?:approach|proposal|plan|model|method|strategy|solution|team|work)\b[^.!?:\n]{0,30}? (?:has|offers?|rests on|includes?|covers?|follows?|uses?|provides?|brings?|delivers?) (?:[\w-]+ ){0,3}?(?:two|three|four|five|six) (?:[\w-]+ ){0,2}(?:parts|stages|elements|components|benefits|principles|pillars|priorities|layers|commitments|goals|ways|strengths|advantages|features)'
+  - '(?:in|one of) (?:these |the following )?(?:two|three|four|five) (?:[\w-]+ )?(?:ways|respects|areas)(?=[:.])'
+  - 'we (?:propose|offer|bring|make|see|focus on) (?:two|three|four|five|six) (?:[\w-]+ ){0,2}[\w-]+s(?: [^.!?:\n]{0,40})?(?=[:.])'
+  - 'we have (?:identified|organized|outlined|developed) the following'
   - below are

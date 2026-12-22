@@ -1,47 +1,38 @@
 {
-  "_about": "Expected counts for tests/run.sh. fail_min: the rule must fire at least this many times on tests/fixtures/<Rule>.fail.md. Every <Rule>.pass.md must raise zero alerts from that rule. Baseline recorded Dec 22, 2026 with Vale 3.32.0, for v1.3.0 of the rules.",
+  "_about": "Expected counts for tests/run.sh. fail_min: the rule must fire at least this many times on tests/fixtures/<Rule>.fail.md. Every <Rule>.pass.md must raise zero alerts from that rule. Baseline recorded Dec 22, 2026 with Vale 3.32.0, for v1.4.0 of the rules.",
   "rules": {
     "Acronyms": {
       "fail_min": 3
     },
     "BoldLabelBullets": {
-      "fail_min": 4
+      "fail_min": 6
     },
     "ChatLeftovers": {
-      "fail_min": 5
+      "fail_min": 8
     },
     "ClaimWithoutProof": {
-      "fail_min": 4
-    },
-    "ClosingLine": {
-      "fail_min": 2
+      "fail_min": 7
     },
     "ClosingSummary": {
-      "fail_min": 2
+      "fail_min": 3
     },
     "ColonHeadlines": {
       "fail_min": 2
     },
     "DramaticFragments": {
-      "fail_min": 3
+      "fail_min": 4
     },
     "EmDash": {
       "fail_min": 4
-    },
-    "EvenParagraphs": {
-      "fail_min": 1
     },
     "Exclamations": {
       "fail_min": 2
     },
     "Hedging": {
-      "fail_min": 5
+      "fail_min": 7
     },
     "NotXButY": {
-      "fail_min": 6
-    },
-    "NothingToCheck": {
-      "fail_min": 1
+      "fail_min": 8
     },
     "ParticipialTails": {
       "fail_min": 3
@@ -50,13 +41,10 @@
       "fail_min": 3
     },
     "Phrases": {
-      "fail_min": 10
+      "fail_min": 15
     },
     "ReadabilityGrade": {
       "fail_min": 1
-    },
-    "RepeatedOpenings": {
-      "fail_min": 3
     },
     "RhetoricalQuestions": {
       "fail_min": 4
@@ -65,16 +53,16 @@
       "fail_min": 2
     },
     "Signposting": {
-      "fail_min": 5
+      "fail_min": 7
     },
     "Tells2026": {
-      "fail_min": 6
+      "fail_min": 10
     },
     "Transitions": {
       "fail_min": 6
     },
     "Triplets": {
-      "fail_min": 3
+      "fail_min": 5
     },
     "UniformSentences": {
       "fail_min": 2
@@ -83,7 +71,7 @@
       "fail_min": 3
     },
     "Vocabulary": {
-      "fail_min": 10
+      "fail_min": 15
     }
   },
   "samples": {

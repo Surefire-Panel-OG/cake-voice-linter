@@ -11,4 +11,6 @@ tokens:
   - '(?<=(?:^|[.!?]\s+))no [^.,!?;:]{1,40}\. no [^.,!?;:]{1,40}\.(?: (?:just|only|no) [^.,!?;:]{1,40}\.)?'
   - '(?<=(?:^|[.!?]\s+))(?:the|our) (?:result|results|outcome|payoff|bottom line|takeaway|upshot|difference|answer|solution): (?=\S)'
   - '(?<=(?:^|[.!?]\s+))(an? [\w-]+) (?:that|who|with|for) [^.!?]{2,60}\. \1 (?:that|who|with|for) [^.!?]{2,60}\.'
+  # The bid was good. The matrix wasn't.
+  - '(?<=(?:^|[.!?]\s+))(?:the|our|their|your) [^.!?,;:]{3,40} (?:was|is|were|are) [\w-]+\. (?:the|our|their|your|it) [^.!?,;:]{0,40}(?:was|is|were|are)(?:n[''’]t| not)\.'
   - '(?<=[.!?]\s+)(?:simple|period|enough said|end of story|just [\w-]+(?: [\w-]+)?)\.'

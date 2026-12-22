@@ -32,12 +32,13 @@ tokens:
   - deep dive
   - i hope this helps
   - great question
-  - 'whether you[''’]re an?'
-  - 'whether you are an?'
+  - 'whether you[''’]re an?(?= [^.!?\n]{1,80} or )'
+  - 'whether you are an?(?= [^.!?\n]{1,80} or )'
   - look no further
   - 'the bottom line(?! up front| of\b)'
   - at its core
-  - at the heart of
+  - 'at the (?:heart|center|core|forefront) of'
+  - '(?:is|are|remains?) central to (?:our|the|every|how)'
   - above and beyond
   - a game changer
   - 'unlock the (?:full )?potential'
@@ -51,6 +52,56 @@ tokens:
   - in a nutshell
   - last but not least
   - hit the ground running
+  - '(?:from|starting) day one'
+  - just getting started
+  - 'ready to (?:start|begin|deliver|support|serve|mobilize)(?=[.,]| (?:on|from|immediately|now|work)\b)'
+  - 'stands? ready to'
+  - peace of mind
+  - 'time and (?:time )?again'
+  - 'embrac(?:e|es|ing) (?:change|innovation|technology|new|the|a)'
+  - 'one-stop(?:[- ]shop)?(?= (?:shop|solution|partner|provider|source)|[.,])'
+  - '(?:tried and true|tried-and-true)'
+  - win-win
+  - '(?:raise|raises|raised|raising) the bar'
+  - 'mov(?:e|es|ed|ing) the needle'
+  - 'extra mile'
+  - best and brightest
+  - 'leav(?:e|es|ing) no stone unturned'
+  - 'day in and day out|day in, day out'
+  - 'pav(?:e|es|ed|ing) the way'
+  - 'sheds? light on'
+  - '(?:strong|solid|firm|robust) foundation (?:for|of|to|on)'
+  - 'lay(?:s|ing)? the (?:groundwork|foundation)'
+  - 'mak(?:e|es|ing) a (?:real |lasting |meaningful |tangible )?difference'
+  - '(?:tangible|meaningful|lasting) (?:results|impact|value|change|difference|progress)(?! of\b)'
+  - 'driv(?:e|es|ing) (?:innovation|results|value|efficiency|efficiencies|success|growth|improvement|outcomes|performance|excellence)'
+  - 'deliver(?:s|ing)? (?:results|excellence|success|(?:real |lasting |exceptional |measurable |greater )(?:results|value|outcomes))'
+  - '(?:your|their|its|the agency[''’]s) (?:unique|specific|evolving) (?:needs|challenges|goals)'
+  - 'tailored to (?:meet )?(?:(?:the|your|their|its|each) (?:unique|specific|particular|exact|needs|agency[''’]s)|your|our)'
+  - 'ever-(?:changing|growing|increasing)'
+  - 'rapidly (?:changing|evolving)'
+  # The letter that opens every bid, and the letter that closes it.
+  - '(?:am|are|is) (?:very |truly )?(?:pleased|proud|excited|honored|thrilled|delighted) to (?:submit|present|offer|announce|introduce|propose|share|support|partner|serve)'
+  - '(?:welcome|appreciate|value) (?:the|this|any) (?:opportunity|chance) to'
+  - 'looks? forward to (?:the opportunity|working|partnering|supporting|serving|discussing|continuing|building|bringing|helping|a (?:long|strong|successful|productive))'
+  # Who we say we are.
+  - 'a (?:true |trusted |reliable |strong |real |dedicated )?partner (?:who|that|you can)'
+  - 'more than (?:just )?a (?:vendor|contractor|provider|service provider|staffing company)'
+  - '(?:our|a|an|its|the same) (?:\w+ )?commitment to (?:quality|excellence|service|delivering|results|safety|integrity|innovation|continuous|transparency|accountability|collaboration|providing|supporting|ensuring|serving|your|the mission)'
+  - 'dedicated to (?:providing|delivering|supporting|ensuring|helping|serving|the success|excellence|your)'
+  - 'puts? (?:the |our |your )?(?:[\w-]+ )?(?:customers?|clients?|people|patients?|veterans?|users?|citizens?|residents?|callers?|safety|quality|mission|students?|families) first'
+  - '(?:built|designed|organized|structured|centered|shaped) (?:[\w-]+ ){0,3}around(?! the (?:perimeter|edges?|outside|base|building|site|clock|fountain|property|block))'
+  - 'our (?:commitment|promise|pledge|mission) is (?:to|that|simple)'
+  - '(?:explore|discuss|pursue) (?:this|the|a) (?:\w+ )?opportunity'
+  - 'here[''’]s to (?:the|a|many|another|what)'
+  - 'we (?:know|understand) (?:how|what it takes) to'
+  - 'we understand (?:[a-z]+ ){1,2}(?:programs|agencies|communities|missions?|operations|environments|needs)'
+  - 'a (?:deep|thorough|solid|strong|firm|full) (?:understanding|grasp|command|appreciation) of'
+  - 'long-term (?:partner|partnership|relationship)'
+  - 'what success looks like'
+  - 'before (?:they|it) (?:escalates?|becomes? (?:a |an )?(?:problems?|issues?|crisis|emergency|emergencies|bigger))'
+  - 'at no (?:added|additional|extra) cost'
+  - 'we (?:begin|start) (?:by listening|with (?:the people|listening|people))'
   # Agencies publish best practices, so the bare words pass. Claiming to use them is the filler.
   - '(?:industry|proven|established|recognized|commercial)(?:[- ](?:leading|standard))? best practices'
   - '(?:apply|applies|applying|use|uses|using|follow|follows|following|leverage|leverages|leveraging|utilize|utilized|utilizing|employ|employs|employing|bring|brings) best practices'
@@ -58,11 +109,11 @@ tokens:
   - 'track record of (?:success|excellence)'
   - unparalleled
   - second to none
-  - '\b(?:we are|we remain|(?!funds? )[\w-]+ (?:is|remains)) (?:fully |deeply |firmly |strongly )?committed to'
+  - '\b(?:we are|we remain|(?!funds? )[\w-]+ (?:is|remains|are)) (?:fully |deeply |firmly |strongly )?committed to'
   - 'we[''’]re committed to'
   - we are dedicated to
   - 'we[''’]re dedicated to'
   - we pride ourselves
-  - we understand that
+  - 'we (?:also |fully |deeply |truly )?understand (?:that|the|what|how|why|your)'
   - we recognize that
   - we believe that

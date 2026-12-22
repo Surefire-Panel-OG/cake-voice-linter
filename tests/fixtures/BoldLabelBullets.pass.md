@@ -9,3 +9,11 @@ Buttercream Federal ran the desk for three years. The agency's monthly reports g
 - Contract value: $4.2 million
 - Period of performance: March 2025 to March 2027
 - Phase 2: Repairs
+
+**Dana Whitfield, Program Manager.** Dana runs the desk.
+
+**Client:** Office of Public Fountains
+
+**Period of performance:** 2023 to 2026
+
+**Every badge expires on June 30.** Bring the old one with you to the office.
