@@ -1,16 +1,18 @@
 extends: script
-message: "CAKE Voice Linter: Sentences in this paragraph are nearly all the same length (low burstiness). Vary them: one short, one long."
+message: "CAKE Voice Linter: Vary these sentences, one short and one long, because they are all about the same length."
 link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 scope: paragraph
+# Four or more sentences whose word counts barely move. "Barely" is judged against the average
+# length: under 15 percent of it, or under 2.5 words when that is also under 25 percent.
 script: |
   text := import("text")
   math := import("math")
 
   matches := []
 
-  // Split the paragraph into sentences on ., ! or ? followed by a space.
-  raw := text.re_replace("([.!?])\\s+", scope, "$1\n")
+  // Split after ., ! or ? when the next word starts with a capital, so "U.S. agencies" stays whole.
+  raw := text.re_replace("([.!?][\"”')]?)\\s+([A-Z\"“(])", scope, "$1\n$2")
   parts := text.split(raw, "\n")
 
   lengths := []
@@ -34,9 +36,9 @@ script: |
       sq += d * d
     }
     sd := math.sqrt(sq / float(n))
+    spread := sd / mean
 
-    // Four or more sentences whose lengths differ by under 2.5 words on average.
-    if sd < 2.5 {
+    if spread < 0.15 || (sd < 2.5 && spread < 0.25) {
       matches = append(matches, {begin: 0, end: len(scope)})
     }
   }

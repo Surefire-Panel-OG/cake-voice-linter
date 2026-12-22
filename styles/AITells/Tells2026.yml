@@ -1,48 +1,49 @@
 extends: existence
-message: "CAKE Voice Linter: '%s' is a 2026-model habit (salience flags, therapy-speak, soft qualifiers). Cut it or replace it with the specific fact."
+message: "CAKE Voice Linter: Cut '%s' or replace it with the specific fact."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: true
+# Several of these are ordinary words with an ordinary use in proposals. They count only in
+# the figurative use: steady-state operations, a grounded outlet, genuine OEM parts, a full stop,
+# "sits with the help desk" and "Ms. Lee serves as program manager" all pass.
 tokens:
-  - this matters
-  - that matters
   - why this matters
-  - why it matters
+  - 'why (?:it|that) matters'
+  - 'here[''’]s what matters'
+  - '(?:this|that) matters'
   - what matters
-  - here's what matters
   - looking ahead
   - dependable
   - quietly
-  - steady
-  - grounded
-  - genuine
+  - 'steady(?![- ]state)(?! (?:pressure|flow|current|voltage|stream|supply|speed|temperature|load))'
+  - '(?:well[- ])?grounded in(?! accordance)'
+  - 'grounded (?:approach|perspective|understanding|solution|view)'
+  - 'genuine(?! (?:parts?|part|OEM|replacement|spare|leather|emergency|emergencies|Microsoft|[A-Z][a-z]+ parts))'
   - genuinely
-  - resonate
-  - resonates
-  - sit with
-  - show up (?:for|as) (?:your|you|yourself|their|our|each other|one another)
-  - show up (?:fully|authentically)
+  - 'resonates?'
+  - 'sit with (?:that|this|it|the (?:question|idea|feeling|tension|discomfort))'
+  - 'show up (?:for|as) (?:your|you|yourself|their|our|each other|one another)'
+  - 'show up (?:fully|authentically)'
   - carries real weight
   - carries weight
-  - the kind of
-  - does not by itself establish
-  - does not establish
+  - 'the kind of [\w-]+(?: [\w-]+)? that'
+  - 'does not by itself (?:establish|prove|mean|show)'
+  - 'does not establish (?:that|whether|an?)'
   - not necessarily
   - based on available information
   - should be distinguished from
-  - serves as
-  - functions as
-  - represents a
+  - '(?:serves|functions|acts) as (?:an?|the|our|your) (?:[\w-]+ )?(?:foundation|backbone|cornerstone|catalyst|hub|bridge|reminder|bedrock|anchor|engine|heart|blueprint|roadmap|springboard|beacon|pillar|glue)'
+  - 'represents an? (?:significant|major|critical|important|key|new|unique|fundamental|bold|powerful|shift|step|turning|commitment|opportunity|milestone)'
   - boasts
   - nestled in
   - indelible mark
-  - evolving landscape
+  - '(?<!ever-)evolving landscape'
   - setting the stage
   - set the stage
-  - a pivotal moment
+  - pivotal moment
   - let that sink in
   - read that again
-  - full stop
-  - it's that simple
+  - '(?<!\ba )(?<!complete )full stop'
+  - 'it[''’]s that simple'
   - simple as that
   - plain and simple

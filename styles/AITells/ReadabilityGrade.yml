@@ -1,5 +1,5 @@
 extends: metric
-message: "CAKE Voice Linter: Flesch-Kincaid grade is %s. Proposal prose reads best at grade 10 to 12. Shorten sentences and swap long words."
+message: "CAKE Voice Linter: This file reads at grade %s, so shorten sentences and swap long words until it is 12 or lower."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 formula: |

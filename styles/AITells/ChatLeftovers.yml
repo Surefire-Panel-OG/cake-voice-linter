@@ -1,0 +1,23 @@
+extends: existence
+message: "CAKE Voice Linter: Delete '%s', which is left over from the chat window."
+link: https://www.surefirepanel.com/voice-kit
+level: error
+# Why: the research report (2.1, "Tone level") lists what a chat tool says around a draft: "Certainly!",
+# "Would you like me to," "feel free to ask," "as of my last update," and links tagged
+# utm_source=chatgpt.com. No other rule caught them, and one in a submitted volume is the worst
+# tell there is. NEED SOURCE is the marker the kit's own rewrite pass leaves for a missing fact.
+# scope raw, so it can see inside a link address.
+scope: raw
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:certainly|absolutely|of course|sure|sure thing)!'
+  - '\byou[''’]re absolutely right\b'
+  - '\bwould you like me to\b'
+  - '\b(?:please )?feel free to (?:ask|reach out|let me know|adjust|modify|customize)\b'
+  - '\blet me know if you(?:[''’]d| would| need| want)\b'
+  - '\bas (?:an AI|a large language model|of my last (?:update|training))\b'
+  - '\bmy (?:knowledge|training) cutoff\b'
+  - '\bhere(?:[''’]s| is) (?:a|the|your) (?:revised|rewritten|polished|updated|improved|refined|draft|cleaner|tightened) (?:version|draft|section|paragraph)\b'
+  - '(?-i:\bNEED SOURCE\b)'
+  - 'utm_source=(?:chatgpt|openai|copilot|perplexity|gemini|claude)[\w.]*'

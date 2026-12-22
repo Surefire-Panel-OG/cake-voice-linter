@@ -1,8 +1,10 @@
 extends: existence
-message: "CAKE Voice Linter: Heading with a colon subtitle ('Topic: Why It Matters'). AI drafts do this on every heading. Pick one half."
+message: "CAKE Voice Linter: Keep one half of this two-part heading and drop the colon."
 link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 scope: heading
 nonword: true
+# Numbered labels that a solicitation asks for (Volume II: Technical, Phase 1: Mobilization,
+# Task 3: Monitoring) and a role followed by a person's name (Program Manager: Dana Whitfield) pass.
 tokens:
-  - "^[^:\\n]{3,60}:\\s+[A-Z][^\\n]{3,60}$"
+  - '^(?!(?i:volume|vol|section|part|phase|task|subtask|step|factor|subfactor|element|criterion|appendix|attachment|annex|exhibit|enclosure|figure|table|tab|chapter|article|item|clin|project|reference|contract|option|objective|goal|tier|level|week|day|month|year|stage|site|lot|area|risk|question|amendment|module)\.? (?:\d|[A-Z]\b|[IVX]+\b|one\b|two\b|three\b|four\b|five\b))(?![^:\n]*\b(?i:manager|lead|director|officer|engineer|president|architect|analyst|specialist|coordinator|supervisor|administrator)s?:\s+[A-Z]\S+ (?:[A-Z]\.? )?[A-Z]\S+$)[^:\n]{3,60}:\s+\S[^\n]{3,80}$'

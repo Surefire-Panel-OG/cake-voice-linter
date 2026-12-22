@@ -1,0 +1,20 @@
+extends: script
+message: "CAKE Voice Linter: Back up '%s' with a number, a date, or a name in this paragraph, or cut it."
+link: https://www.surefirepanel.com/voice-kit
+level: suggestion
+# Why: the research report (2.1) names claims without evidence as the first tell that matters for
+# proposals, and nothing here looked for it. This flags a word of self-praise only when its whole
+# paragraph or bullet holds no figure at all, in digits or in words. Add your own claims below.
+scope: [paragraph, list]
+script: |
+  text := import("text")
+
+  proof := `(?i)\d|\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|twenty|thirty|forty|fifty|sixty|ninety|hundred|thousand|million|percent)\b`
+  claims := `(?i)\b(?:extensive (?:experience|expertise|knowledge|background)|deep (?:experience|expertise|understanding|knowledge|bench)|vast (?:experience|expertise|knowledge)|highly (?:qualified|skilled|experienced|trained|capable)|(?:seasoned|top-tier|best-of-breed) [a-z]+|proven (?:ability|approach|methodology|methodologies|process|processes|success|solutions?|expertise|experience|performance|results|leader|partner|methods?)|demonstrated (?:ability|success|expertise|commitment|excellence)|industry[- ]leading|leading provider|trusted (?:partner|advisor|provider)|(?:exceptional|superior|outstanding|unmatched|unrivaled|unsurpassed|exemplary|first-class) (?:service|services|results|performance|quality|support|value|outcomes|customer|team|people|staff|talent)|(?:uniquely|ideally|well|strongly)[- ](?:positioned|qualified|suited|equipped)|consistently (?:deliver|delivers|delivered|exceed|exceeds|exceeded|meet|meets|met|provide|provides|provided)|(?:exceed|exceeds|exceeding|exceeded) (?:all |your |our |the )?(?:[a-z]+ )?expectations|commitment to excellence|results that matter)\b`
+
+  matches := []
+  if !text.re_match(proof, scope) {
+    for m in text.re_find(claims, scope, -1) {
+      matches = append(matches, {begin: m[0].begin, end: m[0].end})
+    }
+  }

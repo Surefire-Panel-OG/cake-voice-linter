@@ -1,12 +1,16 @@
 extends: conditional
-message: "CAKE Voice Linter: '%s' has no definition. Spell it out on first use, then use the acronym."
+message: "CAKE Voice Linter: Spell out '%s' the first time you use it, with the acronym in parentheses."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: false
-# Flag an acronym unless it appears as "Spelled Out Name (ACRONYM)" somewhere in the file.
-# Skips clock times (2:00 PM) and the state in a mailing address (Dover, DE 19904).
-first: (?<!\d ?)\b([A-Z]{2,6})\b(?! \d{5}\b)
-second: (?:\b[A-Z][a-zA-Z-]+\s)+\(([A-Z]{2,6})s?\)
+# Flags an acronym until it has been defined. Three ways to define one count:
+#   Office of Public Fountains (OPF)          capitalized name, then the acronym
+#   contracting officer's representative (COR)  any name whose first letter matches
+#   OPF (Office of Public Fountains)          acronym first
+# Skips clock times (2:00 PM), the state in a mailing address (Dover, DE 19904), publication
+# numbers (SP 800-53, OMB-123), names with an ampersand (AT&T) and anything on the exceptions list.
+first: (?<!\d ?|[-&])\b([A-Z]{2,6})\b(?! \d{5}\b|&|-\d| \d{3,4}-\d)
+second: (?:\b[A-Z][a-zA-Z-]+\s)+\(([A-Z]{2,6})s?\)|\b([A-Za-z])[\w'’-]*(?:[\s/&-]+[\w'’&.-]+){1,8}\s+\((?=(?i:\2))([A-Z]{2,6})s?\)|\b([A-Z]{2,6}) \([A-Z][a-z]+ [A-Za-z]
 scope: text
 exceptions:
   - US
@@ -48,3 +52,32 @@ exceptions:
   - AM
   - EST
   - ET
+  - PT
+  - CT
+  - MT
+  - LLC
+  - DC
+  - ID
+  - TV
+  # Roman numerals (Volume II, Phase IV) and words typed in capitals for emphasis.
+  - II
+  - III
+  - IV
+  - VI
+  - VII
+  - VIII
+  - IX
+  - XI
+  - XII
+  - NOT
+  - AND
+  - OR
+  - THE
+  - ALL
+  - NO
+  - NOTE
+  - MUST
+  - SHALL
+  - WILL
+  - YES
+  - NA

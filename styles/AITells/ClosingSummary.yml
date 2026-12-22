@@ -1,0 +1,12 @@
+extends: existence
+message: "CAKE Voice Linter: Cut the '%s' section unless the solicitation asks for it, because it repeats what you already said."
+link: https://www.surefirepanel.com/voice-kit
+level: suggestion
+# Why: the research report (2.1, "Paragraph and structure level") lists the closing section nobody asked for and
+# outline headings such as "Future Outlook." Transitions only catches "In conclusion," inside a sentence.
+# "Executive Summary" passes.
+scope: heading
+ignorecase: true
+nonword: true
+tokens:
+  - '^(?:(?-i:\d+(?:\.\d+)*|[A-Z]|[IVX]+)\.? )?(?:in )?(?:conclusion|closing|summary|final thoughts|closing thoughts|concluding (?:remarks|thoughts)|conclusion and next steps|summary and conclusion|future outlook|the path forward|(?:key )?takeaways|the bottom line|challenges and (?:legacy|opportunities|future (?:outlook|directions|prospects)))$'

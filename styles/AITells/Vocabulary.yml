@@ -1,63 +1,75 @@
 extends: existence
-message: "CAKE Voice Linter: '%s' is a word AI drafts lean on. Use a plainer word or cut it."
+message: "CAKE Voice Linter: Swap '%s' for a plainer word, or cut it."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: true
+# The (?!...) and (?<!...) parts do two jobs. They let the ordinary use of a word pass (unlock the
+# account, navigate to the page, a comprehensive plan, leverage buying power), and they stop this
+# rule from flagging a word that Phrases, Tells2026 or ParticipialTails already flags.
 tokens:
-  - delve
-  - delves
+  - 'delve[sd]?'
   - delving
-  - tapestry
-  - testament
-  - underscore (?:the|our|its|their|how|why|that|this)
+  - '(?<!rich )tapestry'
+  - 'testament(?! to\b)'
+  - 'underscored? (?:the|our|its|their|how|why|that|this)'
   - underscores
-  - underscoring
-  - pivotal
-  - crucial
-  - realm
-  - (?<!, |in |\d )landscape(?! (?:page|mode|orientation|format|print|layout|crew|contract|architect))
-  - navigate
-  - navigating
-  - embark
-  - foster
-  - fostering
-  - bolster
+  - '(?<!, )underscoring'
+  - '(?<!play(?:s|ed|ing)? an? )pivotal(?! moment)'
+  - '(?<!play(?:s|ed|ing)? an? )crucial'
+  - '(?<!in the )realm'
+  - '(?<!, |in |\d |evolving )landscapes?(?! (?:page|mode|orientation|format|print|layout|crews?|contract|contractor|architects?|architecture|maintenance|services|design|plan))'
+  - 'navigat(?:e|es|ed|ing)(?! to\b)(?! (?:the |a )?(?:menu|site|website|portal|page|screen))'
+  - 'embark(?:s|ed|ing)?'
+  - 'fosters?(?! (?:care|child|children|parents?|homes?|youth|famil))'
+  - fostered
+  - '(?<!, )fostering'
+  - 'bolster(?:s|ed)?'
+  - '(?<!, )bolstering'
   - multifaceted
   - intricate
   - intricacies
+  - interplay
+  - 'garner(?:s|ed|ing)?'
+  - renowned
   - meticulous
   - meticulously
   - commendable
   - groundbreaking
   - game-changing
-  - game changer
+  - '(?<!\ba )game changer'
   - transformative
   - revolutionary
-  - unlock
-  - unleash
-  - elevate
-  - empower
-  - harness
+  - '(?<!account )(?<!door )unlock(?:s|ed|ing)?(?! the (?:full )?(?:potential|power))(?! (?:the |an? |their |your |its )?(?:[\w-]+ )?(?:accounts?|doors?|gates?|cabinets?|valves?|panels?|devices?|phones?|badges?|screens?|files?|users?|cases?)\b)(?!s? requests?)'
+  - 'unleash(?:es|ed|ing)?'
+  - 'elevate(?:s|d)?(?= (?:the|our|your|its|their|every|each) )(?! (?:the |our |your |its |their |every |each )(?:ticket|issue|incident|call|request|case|concern|matter|problem|privilege|permission|platform|tank|pump|risk))'
+  - 'elevating(?= (?:the|our|your|its|their|every|each) )'
+  - 'empower(?:s|ing)?'
+  - 'empowered(?! to\b)'
+  - 'harness(?:es|ed|ing)?(?= (?:the|our|your|its|their|this|these|data|technology|AI|automation|innovation|modern|new)\b)'
   - holistic
+  - holistically
   - synergy
+  - synergistic
   - seamless
   - seamlessly
   - robust
   - cutting-edge
   - state-of-the-art
-  - streamline
-  - leverage
-  - leveraging
-  - utilize
+  - 'streamline[sd]?'
+  - streamlining
+  - 'leverage[sd]?(?! (?:[\w-]+ ){0,3}(?:buying|purchasing) (?:power|volume))'
+  - 'leveraging(?! (?:[\w-]+ ){0,3}(?:buying|purchasing) (?:power|volume))'
+  - 'utilize[sd]?'
   - utilizing
   - vibrant
-  - showcase
-  - showcasing
+  - 'showcase[sd]?'
+  - '(?<!, )showcasing'
   - paramount
   - myriad
   - plethora
   - beacon
   - journey
-  - ever-evolving
-  - fast-paced
-  - comprehensive
+  - '(?<!in the )ever-evolving'
+  - '(?<!in today[''’]s )fast-paced'
+  # A comprehensive plan or review is a real thing the agency asks for. These uses are filler.
+  - 'comprehensive(?:,| and| yet)?(?= (?:[\w-]+ )?(?:solutions?|approach|suite|support|services?|understanding|range|array of|expertise|experience|knowledge|capabilit(?:y|ies)|portfolio|offerings?|platform|toolset|set of|view)\b)'

@@ -1,0 +1,13 @@
+extends: existence
+message: "CAKE Voice Linter: Delete the leftover chat formatting '%s'."
+link: https://www.surefirepanel.com/voice-kit
+level: warning
+# Why: the research report (2.1, "Paragraph and structure level") lists stray Markdown asterisks and pound signs, and
+# emoji at the start of list items. Both arrive when a chat answer is pasted into Word or a .txt file.
+# In a Markdown file, real bold and real headings are formatting, so they pass.
+scope: text
+nonword: true
+tokens:
+  - '\*\*[^*\n]{1,80}\*\*'
+  - '(?m)^#{1,6} (?=\S)'
+  - '[✅✔☑❌⚡⭐✨➡👉🚀🎯💡🔑📌📈📊🔍🔒🛡🤝🏆🌟🔥💪📝📅⏱⚙🧩🌐👥✍📣🎉🙌]'

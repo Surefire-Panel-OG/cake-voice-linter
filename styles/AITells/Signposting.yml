@@ -1,27 +1,26 @@
 extends: existence
-message: "CAKE Voice Linter: '%s' announces what you are about to say. Just say it."
+message: "CAKE Voice Linter: Cut '%s' and just say the point."
 link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 ignorecase: true
+# A pointer the evaluator needs (the following table, as discussed with the COR) passes, and so
+# does the data-rights legend ("information in this proposal shall not be disclosed").
 tokens:
-  - in this section
-  - in this document
-  - in this proposal
-  - this section describes
-  - this section outlines
-  - as mentioned above
-  - as noted above
-  - as discussed
+  - 'in this (?:section|document|proposal|volume|chapter)(?=,| we\b| you\b| our\b)'
+  - 'this (?:section|document|volume|chapter) (?:describes|outlines|presents|explains|provides|details|discusses|covers|will)'
+  - 'as (?:mentioned|noted|discussed|described|stated) (?:above|earlier|previously|below)'
+  - 'as discussed(?=,)'
   - as we will see
-  - let's explore
-  - let's take a look
-  - let's break it down
-  - let's unpack
-  - now that we've
-  - it's clear that
+  - 'let[''’]s explore'
+  - 'let[''’]s take a look'
+  - 'let[''’]s break it down'
+  - 'let[''’]s unpack'
+  - 'now that we[''’]ve'
+  - 'it[''’]s clear that'
   - it is clear that
-  - here's why
-  - here's how
-  - the following (?:section|sections|steps|points|items|list|table|paragraphs?)
-  - below is
+  - 'here[''’]s why'
+  - 'here[''’]s how'
+  - 'here[''’]s what'
+  - 'the following (?:sections?|paragraphs?|points|steps)'
+  - 'below is an?'
   - below are

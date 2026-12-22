@@ -1,28 +1,14 @@
 extends: existence
-message: "CAKE Voice Linter: '%s' is a bland connector AI drafts use to glue paragraphs. Cut it or join the ideas directly."
+message: "CAKE Voice Linter: Cut the connector '%s' and join the two ideas directly."
 link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 ignorecase: true
+nonword: true
+# Most of these are connectors only when a comma follows them. "Overall goals," "significantly
+# faster" and "in addition to the pumps" are ordinary uses, so they pass.
 tokens:
-  - furthermore
-  - moreover
-  - additionally
-  - in addition
-  - in conclusion
-  - in summary
-  - to summarize
-  - to sum up
-  - overall
-  - ultimately
-  - consequently
-  - thus
-  - hence
-  - notably
-  - importantly
-  - significantly
-  - essentially
-  - fundamentally
-  - in essence
-  - that said
-  - with that in mind
-  - as such
+  - '\b(?:furthermore|moreover|additionally)\b'
+  - '\bin (?:conclusion|summary|essence|closing)(?=,)'
+  - '\bto (?:summarize|sum up)(?=,)'
+  - '\b(?:in addition|overall|ultimately|consequently|notably|importantly|significantly|essentially|fundamentally|hence|as such|that said|with that in mind)(?=,)'
+  - '(?<=(?:^|[.!?;]\s+))(?:thus|hence)\b'

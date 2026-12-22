@@ -1,10 +1,11 @@
 extends: existence
-message: "CAKE Voice Linter: '%s' splits the sentence from its list. Drop the colon, or finish the thought before it."
+message: "CAKE Voice Linter: Drop the colon in '%s', or finish the thought before it."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: true
 nonword: true
 # A colon follows a complete statement. It never comes between a verb or a preposition and what it introduces.
+# A stem that ends its line and leads into bullets is left alone.
 tokens:
-  - '\b(?:such as|including|includes|include|consists of|consist of|especially):(?=\s)'
-  - '(?<!\b(?:what|who|where|when|how|why|which|that)\b[^.:?!]{0,40})\b(?:is|are|was|were):(?=\s+[a-z])'
+  - '\b(?:such as|including|includes|include|consists of|consist of|especially):(?=[ \t]+\S)'
+  - '(?<!\b(?:what|who|where|when|how|why|which|that)\b[^.:?!]{0,40})\b(?:is|are|was|were):(?=[ \t]+[a-z])'

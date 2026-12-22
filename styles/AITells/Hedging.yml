@@ -1,29 +1,25 @@
 extends: existence
-message: "CAKE Voice Linter: '%s' hedges. Decide, then say it plainly, or give the number."
+message: "CAKE Voice Linter: Replace the hedge '%s' with the number or a plain statement."
 link: https://www.surefirepanel.com/voice-kit
 level: suggestion
 ignorecase: true
+nonword: true
+# "Several," "often" and "typically" are ordinary words, so they count only in two places:
+# in front of something you could count (several agencies), and on what you or your team does
+# (we typically answer within an hour). "Pumps often fail in July" passes.
 tokens:
-  - arguably
-  - generally speaking
-  - in many cases
-  - in some cases
-  - in most cases
-  - can potentially
-  - could potentially
-  - may potentially
-  - has the potential to
-  - may help
-  - can help to
-  - to some extent
-  - to a certain degree
-  - it could be argued
-  - some might say
-  - it is possible that
-  - tends to
-  - often
-  - typically
-  - various
-  - numerous
-  - several
-  - a number of
+  - '\barguably\b'
+  - '\bgenerally speaking\b'
+  - '\bin (?:many|some|most) cases\b'
+  - '\b(?:can|could|may|might) potentially\b'
+  - '\b(?:has|have) the potential to\b'
+  - '\b(?:may|might|could) help\b'
+  - '\bcan help to\b'
+  - '\bto (?:some extent|a certain (?:degree|extent))\b'
+  - '\bit could be argued\b'
+  - '\bsome might say\b'
+  - '\bit is possible that\b'
+  - '\btends? to\b'
+  - '\b(?:several|numerous|(?<!\bthe )various|countless|a number of) (?:[\w''’-]+ ){0,2}(?:agenc(?:y|ies)|contracts?|task orders?|customers?|clients?|projects?|programs?|awards?|sites?|locations?|years|months|employees|staff|people|engineers|agents|technicians|specialists|experts|professionals|certifications|occasions|systems|users|initiatives|partners|subcontractors|tools|offices|facilities|deliverables|improvements|departments|organizations|deployments|migrations|transitions)\b'
+  - '\b(?:we|our [\w-]+(?: [\w-]+)?|the (?:team|desk|crew|staff)|(?-i:[A-Z][\w-]+ [A-Z][\w-]+)) (?:will |can )?(?:typically|often|usually|generally|normally)\b'
+  - '(?<=(?:^|[.!?]\s+))(?:typically|usually|generally|normally|often), (?:we|our)\b'

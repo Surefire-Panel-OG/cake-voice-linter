@@ -1,63 +1,65 @@
 extends: existence
-message: "CAKE Voice Linter: '%s' is a stock AI phrase. Say the specific thing instead."
+message: "CAKE Voice Linter: Cut the stock phrase '%s' and say the specific thing instead."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: true
+# ['’] matches both the straight apostrophe and the curly one Word types.
 tokens:
-  - in today's fast-paced
-  - in today's world
-  - in today's digital
+  - 'in today[''’]s (?:fast-paced|world|digital|environment|complex)'
   - in the ever-evolving
   - in an era of
   - in the realm of
-  - stands as a testament
-  - serves as a testament
-  - a testament to
-  - plays a crucial role
-  - plays a vital role
-  - plays a pivotal role
-  - a wide range of
-  - a wide array of
+  - '(?:(?:stands?|serves?) as )?(?:a )?testament to'
+  - 'play(?:s|ed|ing)? an? (?:crucial|vital|pivotal) role'
+  - 'a wide (?:range|array) of'
   - a rich tapestry
   - at the end of the day
   - when it comes to
-  - it's worth noting
+  - 'it[''’]s worth noting'
   - it is worth noting
   - it is important to note
-  - it's important to note
+  - 'it[''’]s important to note'
   - it should be noted
+  - it is understandable that
+  - 'it[''’]s understandable that'
+  - while specific details are limited
   - needless to say
-  - here's the thing
+  - 'here[''’]s the thing'
   - here is the thing
-  - let's dive in
-  - let's delve
+  - 'let[''’]s dive in'
+  - 'let[''’]s delve'
   - dive into
   - deep dive
   - i hope this helps
   - great question
-  - whether you're a
-  - whether you are a
+  - 'whether you[''’]re an?'
+  - 'whether you are an?'
   - look no further
-  - the bottom line
+  - 'the bottom line(?! up front| of\b)'
   - at its core
   - a game changer
-  - unlock the potential
-  - unlock the power
+  - 'unlock the (?:full )?potential'
+  - 'unlock the (?:full )?power'
   - take it to the next level
   - a step in the right direction
-  - moving forward
+  - 'moving forward(?! with\b)'
   - going forward
   - the key takeaway
   - key takeaways
   - in a nutshell
   - last but not least
   - hit the ground running
-  - best practices
+  # Agencies publish best practices, so the bare words pass. Claiming to use them is the filler.
+  - '(?:industry|proven|established|recognized|commercial)(?:[- ](?:leading|standard))? best practices'
+  - '(?:apply|applies|applying|use|uses|using|follow|follows|following|leverage|leverages|leveraging|utilize|utilized|utilizing|employ|employs|employing|bring|brings) best practices'
   - proven track record
+  - 'track record of (?:success|excellence)'
   - unparalleled
   - second to none
   - we are committed to
+  - 'we[''’]re committed to'
   - we are dedicated to
+  - 'we[''’]re dedicated to'
   - we pride ourselves
   - we understand that
   - we recognize that

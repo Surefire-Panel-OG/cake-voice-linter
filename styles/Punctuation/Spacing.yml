@@ -1,11 +1,11 @@
 extends: existence
-message: "CAKE Voice Linter: '%s' has a spacing slip. No space before a comma or colon, one space after, never two commas."
+message: "CAKE Voice Linter: Fix the spacing at '%s', with no space before a comma or colon and one space after."
 link: https://www.surefirepanel.com/voice-kit
 level: error
 ignorecase: true
 nonword: true
 tokens:
   - '\w ,'
-  - '\w :(?=\s)'
+  - '\w :(?=\s)(?<!\d :(?=\s*\d))'
   - ',,'
   - '[a-z],[A-Za-z]{2,}'

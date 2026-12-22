@@ -1,5 +1,5 @@
 extends: occurrence
-message: "CAKE Voice Linter: More than one exclamation point in a paragraph. Keep the one that is earned."
+message: "CAKE Voice Linter: Keep one exclamation point in this paragraph at most, and end the other sentences with periods."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 scope: paragraph

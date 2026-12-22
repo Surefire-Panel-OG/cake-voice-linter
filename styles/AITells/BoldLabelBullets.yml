@@ -1,8 +1,12 @@
 extends: existence
-message: "CAKE Voice Linter: Label-colon bullet ('%s'). AI drafts stamp a bold label on every list item. Write the bullet as a sentence, or make the labels real headings."
+message: "CAKE Voice Linter: Rewrite this 'Label: text' bullet as a plain sentence, or turn the labels into real headings."
 link: https://www.surefirepanel.com/voice-kit
 level: suggestion
-scope: list
+# scope raw reads the line as typed, so the rule works in plain .txt files as well as Markdown,
+# and sees the bold label that ends in a period ("**Reliability.** 99.9 percent").
+# Fact fields that belong in a list (Contract value: $4.2 million, Tier 1: on site in 4 hours) pass.
+scope: raw
 nonword: true
 tokens:
-  - "^[A-Z][A-Za-z /&-]{1,30}:\\s"
+  - '(?m)^[ \t]*(?:[-*+•▪●]|\d{1,2}[.)])[ \t]+(?!\W*(?i:(?:tier|phase|task|step|priority|level|week|day|month|year|site|volume|section|factor) (?:\d|[IVX]))|\W*(?i:contract|client|customer|agency|value|total|price|cost|budget|period|term|dates?|start|end|phone|tel|fax|e-?mail|name|title|role|location|place|address|website|url|NAICS|DUNS|UEI|CAGE|POC|point of contact|reference|size|status|number|scope)\b[^:\n]{0,25}:)(?:\*\*|__)?[A-Z][A-Za-z0-9’'' /&,()-]{1,40}:(?:\*\*|__)?[ \t]+(?=\S)'
+  - '(?m)^[ \t]*(?:[-*+•▪●]|\d{1,2}[.)])[ \t]+(?:\*\*|__)[A-Z][^*_\n]{1,60}\.(?:\*\*|__)[ \t]+(?=\S)'

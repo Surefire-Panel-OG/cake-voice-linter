@@ -1,8 +1,10 @@
 extends: existence
-message: "CAKE Voice Linter: '%s' is a participial tail: a sentence that ends by telling the reader what to conclude. End on the fact, or make the point its own sentence."
+message: "CAKE Voice Linter: End this sentence on the fact and cut the '-ing' tail after the comma."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
-ignorecase: true
+ignorecase: false
 nonword: true
+# Case matters so a book title (", Ensuring Safe Food") passes. A list of -ing items
+# (", ensuring X, and transforming Y") is a list, so it passes too.
 tokens:
-  - ",\\s+(?:highlighting|ensuring|underscoring|showcasing|emphasizing|reflecting|demonstrating|reinforcing|signaling|signalling|marking|cementing|solidifying|positioning|enabling|fostering|driving|paving|further\\s+\\w+ing)\\s+[^.;:]{3,80}\\."
+  - ",\\s+(?:(?:thereby|thus|while|all while|ultimately|effectively|further)\\s+)?(?:highlighting|ensuring|underscoring|showcasing|emphasizing|reflecting|demonstrating|reinforcing|signaling|signalling|marking|cementing|solidifying|positioning|enabling|empowering|fostering|driving|paving|illustrating|proving|strengthening|enhancing|maximizing|minimizing|bolstering|further\\s+\\w+ing)\\s+(?!(?:[^.:]|\\.(?=\\w)|U\\.S\\. ){0,200}[,;]\\s+(?:and|or)\\s+\\w+ing\\b)[^.;:]{3,200}\\."

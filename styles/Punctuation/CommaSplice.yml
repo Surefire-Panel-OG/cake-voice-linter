@@ -1,10 +1,11 @@
 extends: existence
-message: "CAKE Voice Linter: '%s' joins two sentences with a comma. Use a period, or add 'and' or 'but.'"
+message: "CAKE Voice Linter: Two sentences are joined by a comma at '%s', so end the first one with a period."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: true
 nonword: true
-# Catches the clear cases: a comma, a linking adverb and a new subject.
+# Catches the clear cases: a full clause, a comma, a linking adverb and a new subject.
+# An opening phrase ("In 2009, however, we moved") is not a full clause, so it passes.
 tokens:
-  - '\w, (?:therefore|nevertheless|consequently) (?:I|we|you|he|she|they|it|there|this|that|these|those)\b \w+'
-  - '\w, however, (?:I|we|you|he|she|they|it|there|this|that|these|those)\b \w+'
+  - '(?<=(?:^|[.!?:;]\s+)(?!(?:in|at|on|by|for|from|with|without|within|under|during|after|before|since|until|while|when|where|if|as|although|though|because|despite|unlike|once|given|through|to)\b)[^.!?:;]{10,220}\w), (?:therefore|nevertheless|consequently),? (?:I|we|you|he|she|they|it|there|this|that|these|those|the|our)\b \w+'
+  - '(?<=(?:^|[.!?:;]\s+)(?!(?:in|at|on|by|for|from|with|without|within|under|during|after|before|since|until|while|when|where|if|as|although|though|because|despite|unlike|once|given|through|to)\b)[^.!?:;]{10,220}\w), however, (?:I|we|you|he|she|they|it|there|this|that|these|those|the|our)\b \w+'

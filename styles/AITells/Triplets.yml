@@ -1,8 +1,44 @@
-extends: existence
-message: "CAKE Voice Linter: Rule-of-three list '%s'. Check it is real, not padding. Two true things beat three round ones."
+extends: script
+message: "CAKE Voice Linter: Keep the one or two items in '%s' that you can prove and cut the rest."
 link: https://www.surefirepanel.com/voice-kit
 level: suggestion
-ignorecase: true
-nonword: true
-tokens:
-  - "\\b[a-z-]+,\\s+[a-z-]+,?\\s+and\\s+[a-z-]+\\b"
+scope: [paragraph, list]
+# The rule of three makes a thin point look complete. Plain factual lists (phones, badges, and
+# laptops) pass. It flags a one-word three-part list when at least two of the three are words of
+# self-praise, and it flags "three strengths" style announcements. Add your own words below.
+script: |
+  text := import("text")
+
+  praise := "|" + text.join([
+    "accountability", "accountable", "accurate", "adaptability", "adaptable", "agile", "agility",
+    "attentive", "clarity", "clear", "collaboration", "collaborative", "commitment", "committed",
+    "compassion", "compliant", "comprehensive", "confidence", "consistency", "consistent",
+    "creativity", "credibility", "dedicated", "dedication", "dependability", "dependable",
+    "diligence", "disciplined", "discipline", "effective", "effectiveness", "efficiency",
+    "efficient", "empathy", "excellence", "experienced", "expertise", "fast", "flexibility",
+    "flexible", "focused", "friendly", "honesty", "insight", "ingenuity", "innovation",
+    "innovative", "integrity", "leadership", "modern", "nimble", "partnership", "passion",
+    "precise", "precision", "proactive", "professional", "professionalism", "proven",
+    "readiness", "reliability", "reliable", "repeatable", "resilience", "resilient",
+    "responsive", "responsiveness", "rigor", "rigorous", "robust", "scalability", "scalable",
+    "seamless", "simple", "skilled", "smooth", "stability", "stable", "stewardship",
+    "strategic", "strong", "sustainable", "tailored", "teamwork", "timely", "transparency",
+    "transparent", "trust", "trusted", "trustworthy", "value", "vigilance", "vision"
+  ], "|") + "|"
+
+  matches := []
+
+  for m in text.re_find(`(?i)\b([a-z-]+), ([a-z-]+),? and ([a-z-]+)\b`, scope, -1) {
+    n := 0
+    for i := 1; i <= 3; i++ {
+      if text.contains(praise, "|" + text.to_lower(m[i].text) + "|") { n++ }
+    }
+    if n >= 2 {
+      matches = append(matches, {begin: m[0].begin, end: m[0].end})
+    }
+  }
+
+  announced := `(?i)\b(?:bring|brings|offer|offers|gets?|gives?|deliver|delivers|provides?|rests? on|built on|on|with|our|these|share|these are|there are|taught us|has|have) three (?:\w+ )?(?:things|strengths|pillars|principles|reasons|benefits|advantages|commitments|lessons|promises|priorities)\b`
+  for m in text.re_find(announced, scope, -1) {
+    matches = append(matches, {begin: m[0].begin, end: m[0].end})
+  }

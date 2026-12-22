@@ -1,12 +1,18 @@
 extends: existence
-message: "CAKE Voice Linter: '%s' is the 'not X, it's Y' contrast AI drafts love. State Y on its own."
+message: "CAKE Voice Linter: State the point on its own and drop the 'not this, but that' contrast."
 link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: true
 nonword: true
+# The last three patterns are the forms the late-2026 models use now that "not just X, it's Y" is
+# trained down: "a process problem, not a staffing problem," "is not a cost, it is a promise,"
+# "This is not a plan. It is a promise." They need matching a/an/the on both sides,
+# so "The part is not in stock. It is on order." passes.
 tokens:
-  - "\\b(?:it'?s|this is|that'?s|this isn'?t|it isn'?t|is|are|was|were)\\s+not\\s+(?:just|only|merely|simply|about)\\s+[^.;:]{1,60}?[,;]?\\s+(?:but|it'?s|they'?re|rather)\\b"
-  - "\\bisn'?t\\s+(?:just|only|about)\\s+[^.;:]{1,60}?[,;]?\\s+(?:it'?s|but)\\b"
+  - "\\b(?:it['’]?s|this is|that['’]?s|this isn['’]?t|it isn['’]?t|is|are|was|were)\\s+not\\s+(?:just|only|merely|simply|about)\\s+[^.;:]{1,60}?[,;]?\\s+(?:but|it['’]?s|it is|they['’]?re|they are|rather)\\b"
+  - "\\b(?:is|are|was|were|do|does)n['’]?t\\s+(?:just|only|merely|simply|about)\\s+[^.;:]{1,60}?[,;]?\\s+(?:it['’]?s|it is|they['’]?re|they are|but)\\b"
   - "\\bnot\\s+only\\s+[^.;:]{1,80}?\\bbut\\s+also\\b"
   - "\\bmore\\s+than\\s+just\\b"
   - "\\bless\\s+about\\s+[^.;:]{1,40}?\\s+and\\s+more\\s+about\\b"
+  - "\\b(?:a|an|the)\\s+[\\w'’-]+(?:\\s+[\\w'’-]+){0,4},\\s+not\\s+(?:a|an|the)\\s+[\\w'’-]+"
+  - "\\b(?:is|are|was|were)(?:\\s+not|n['’]t)\\s+(?:a|an|the|about)\\s+(?:[\\w'’-]+\\s+){0,5}[\\w'’-]+[,;.]\\s+(?:it|they|this|that)(?:['’]s|['’]re|\\s+is|\\s+are|\\s+was|\\s+were)\\s+(?:a|an|the|about)\\b"
