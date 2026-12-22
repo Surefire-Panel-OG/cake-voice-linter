@@ -1,0 +1,10 @@
+extends: existence
+message: "CAKE Voice Linter: '%s' is a list of three or more. Put a comma before the last 'and' or 'or.'"
+link: https://www.surefirepanel.com/voice-kit
+level: warning
+ignorecase: true
+nonword: true
+# Red, white, and blue. Catches one-word items, and longer items once there are four or more.
+tokens:
+  - '(?<=[\s(:])(?!\d{4}\b)(?!(?:me|you|us|it|him|them|this|that|now|first|yes|no|so)\b)[\w''’$%-]+, (?!(?:you|we|I|it|they|he|she|if|when|as|then|so|but|which|who|that|please|because|while|where|not)\b|\d{4}\b)[\w''’$%-]+ (?:and|or) (?!(?:you|we|I|it|they|he|she|if|when|as|then|so|but|which|who|that|please|because|while|where|not)\b|\d{4}\b)[\w''’$%-]+(?![\w,''’-])'
+  - '(?<=[\s(:])[\w''’$%-]+(?: [\w''’$%-]+){0,2}, (?!(?:you|we|I|it|they|he|she|if|when|as|then|so|but|which|who|that|please|because|while|where|not)\b|\d{4}\b)[\w''’$%-]+(?: [\w''’$%-]+){0,2}, (?!(?:you|we|I|it|they|he|she|if|when|as|then|so|but|which|who|that|please|because|while|where|not)\b|\d{4}\b)[\w''’$%-]+(?: [\w''’$%-]+){0,2} (?:and|or) (?!(?:you|we|I|it|they|he|she|if|when|as|then|so|but|which|who|that|please|because|while|where|not)\b|\d{4}\b)[\w''’$%-]+'

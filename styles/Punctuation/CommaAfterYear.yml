@@ -1,0 +1,9 @@
+extends: existence
+message: "CAKE Voice Linter: '%s' needs a comma after the year when the sentence keeps going."
+link: https://www.surefirepanel.com/voice-kit
+level: warning
+ignorecase: true
+nonword: true
+# On May 5, 2027, the class meets. A full date is set off by commas on both sides.
+tokens:
+  - '\b(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.? \d{1,2}, \d{4}(?= [a-z])'

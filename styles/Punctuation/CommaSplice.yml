@@ -1,0 +1,10 @@
+extends: existence
+message: "CAKE Voice Linter: '%s' joins two sentences with a comma. Use a period, or add 'and' or 'but.'"
+link: https://www.surefirepanel.com/voice-kit
+level: warning
+ignorecase: true
+nonword: true
+# Catches the clear cases: a comma, a linking adverb and a new subject.
+tokens:
+  - '\w, (?:therefore|nevertheless|consequently) (?:I|we|you|he|she|they|it|there|this|that|these|those)\b \w+'
+  - '\w, however, (?:I|we|you|he|she|they|it|there|this|that|these|those)\b \w+'

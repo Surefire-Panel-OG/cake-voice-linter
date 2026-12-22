@@ -2,9 +2,18 @@
 
 Fixed on December 22, 2026, same day as the report below, in the rules themselves:
 
-- UniformSentences: cutoff lowered from 3.5 to 2.5 words of spread, so clean prose with sentences of 14, 12, 8 and 7 words no longer trips it. The rule still fires on the fixture paragraphs (spread under 0.5).
+- UniformSentences: cutoff lowered from 3.5 to 2.5 words of spread, so clean prose with sentences of 14, 12, 8, and 7 words no longer trips it. The rule still fires on the fixture paragraphs (spread under 0.5).
 - Acronyms: `PM` removed from the exception list. "The PM plan" now raises an undefined-acronym warning, which matches the house rule to spell out "proposal manager."
-- Signposting: `the following` now matches only when a section, step, point, item, list, table or paragraph follows it, so "the following year" passes.
+- Signposting: `the following` now matches only when a section, step, point, item, list, table, or paragraph follows it, so "the following year" passes.
+- EmDash: number, time, weekday, and month ranges pass, and so does a lone dash in an empty table cell.
+- Acronyms: clock times (1:00 PM) and the state in a street address pass.
+- Vocabulary, Tells2026: "landscape" as page orientation, "show up late," and "name it" pass.
+
+Known limits of the new Punctuation rules:
+
+- SerialComma cannot tell a list from a pair. "The critic pass, flags everything and changes nothing" can trip it. In a test on about 160 real flags, roughly 1 in 10 was wrong, mostly in dense reference tables. Read the sentence before you add the comma.
+- SerialComma misses three-part lists whose items run past one word.
+- CommaSplice only looks for "however," "therefore," "nevertheless," and "consequently."
 
 The original report, kept for the record:
 
@@ -15,7 +24,7 @@ Recorded Dec 22, 2026 with Vale 3.32.0. No rule file was changed to make the sui
 
 The task for this suite says `samples/after.md` should raise zero alerts. It raises five today. The suite allows exactly these five, through `known_exceptions` in `expected.json`, and fails on anything else.
 
-1. **AITells.UniformSentences fires on the clean sample.** The opening paragraph has four sentences of 14, 12, 8 and 7 words. The spread is about 2.9 words, under the rule's 3.5 cutoff, so the rule calls it uniform. A reader would not. The paragraph that trips it:
+1. **AITells.UniformSentences fires on the clean sample.** The opening paragraph has four sentences of 14, 12, 8, and 7 words. The spread is about 2.9 words, under the rule's 3.5 cutoff, so the rule calls it uniform. A reader would not. The paragraph that trips it:
 
    > The desk takes about 41,000 tickets a month from 310,000 VA staff. We inherited a 71 percent first-call resolution rate. In September 2026 it was 88 percent.
 

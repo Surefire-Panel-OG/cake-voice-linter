@@ -9,13 +9,13 @@ tokens:
   - delving
   - tapestry
   - testament
-  - underscore
+  - underscore (?:the|our|its|their|how|why|that|this)
   - underscores
   - underscoring
   - pivotal
   - crucial
   - realm
-  - landscape
+  - (?<!, |in |\d )landscape(?! (?:page|mode|orientation|format|print|layout|crew|contract|architect))
   - navigate
   - navigating
   - embark

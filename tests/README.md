@@ -1,6 +1,6 @@
 # Tests for the CAKE Voice Linter
 
-These tests prove that each of the 18 rules in `styles/AITells/` fires on the text it should catch and stays quiet on clean proposal prose.
+These tests prove that each of the 18 rules in `styles/AITells/` and the 6 in `styles/Punctuation/` fires on the text it should catch and stays quiet on clean proposal prose.
 
 ## Run it
 
@@ -15,7 +15,7 @@ You need Vale 3 (`brew install vale`) and Python 3. Nothing else. On a fresh clo
 A good run ends with one line:
 
 ```
-PASSED: 18 rules, 38 checks (36 fixtures + 2 samples), 0 failures
+PASSED: 24 rules, 50 checks (48 fixtures + 2 samples), 0 failures
 ```
 
 A bad run ends with `FAILED:` and a list naming each fixture that broke, the rule, and the words that fired. The exit code is 0 on success and 1 on failure.
@@ -58,10 +58,10 @@ The other 8 come from the community packages: write-good Adverbs 4, Passive 1, S
 
 ## Adding a new rule
 
-1. Add `styles/AITells/<Rule>.yml`.
+1. Add `styles/AITells/<Rule>.yml`, or `styles/Punctuation/<Rule>.yml` for a comma or colon rule.
 2. Add `tests/fixtures/<Rule>.fail.md` with two to four sentences of made-up proposal prose that should trigger it.
 3. Add `tests/fixtures/<Rule>.pass.md` with clean prose on the same subject that should not.
-4. Add `"<Rule>": {"fail_min": N}` to `expected.json`, where N is the number of hits you wrote into the fail fixture.
+4. Add `"<Rule>": {"fail_min": N}` to `expected.json` (under `rules`, or `punctuation_rules`), where N is the number of hits you wrote into the fail fixture.
 5. Run the suite. It fails if any of the three files is missing.
 
 ## House rules for fixtures

@@ -1,3 +1,7 @@
 # Transition
 
-Buttercream Federal starts the transition on day one, and badge requests go in before the kickoff meeting. The first phase runs from March to May and covers account setup. The second phase, the one the agency cares about, moves the phone lines.
+Buttercream Federal starts the transition on day one, and badge requests go in before the kickoff meeting. The first phase runs March–May and covers account setup on pages 2–3. The kickoff is 1:00–2:30 on a Tuesday.
+
+| Phase | Owner |
+|---|---|
+| Phones | — |

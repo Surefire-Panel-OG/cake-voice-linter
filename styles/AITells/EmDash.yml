@@ -3,8 +3,13 @@ message: "CAKE Voice Linter: Em-dash. Use a period, a comma, or a colon. One per
 link: https://www.surefirepanel.com/voice-kit
 level: error
 nonword: true
+# Allowed: a lone dash standing in for an empty table cell, and an en-dash inside a
+# number, time, weekday or month range (1:00–2:30, pages 2–3, March–May).
 tokens:
-  - "—"
-  - "–"
+  - '(?<=\S\s*)—'
+  - '—(?=\s*\S)'
+  - '(?<![\d%]|\d ?[AaPp][Mm]|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|uary|March|April|June|July|August|ember|October|Mon|Tue|Wed|Thu|Fri|Sat|Sun|day)–(?=\s*\S)'
+  - '–(?=\s+\S)(?!\s*[$\d])'
+  - '–(?=[A-Za-z])(?!Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Mon|Tue|Wed|Thu|Fri|Sat|Sun)'
   - " -- "
   - "\\w--\\w"

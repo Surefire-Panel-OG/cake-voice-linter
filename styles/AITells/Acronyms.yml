@@ -4,7 +4,8 @@ link: https://www.surefirepanel.com/voice-kit
 level: warning
 ignorecase: false
 # Flag an acronym unless it appears as "Spelled Out Name (ACRONYM)" somewhere in the file.
-first: \b([A-Z]{2,6})\b
+# Skips clock times (2:00 PM) and the state in a mailing address (Dover, DE 19904).
+first: (?<!\d ?)\b([A-Z]{2,6})\b(?! \d{5}\b)
 second: (?:\b[A-Z][a-zA-Z-]+\s)+\(([A-Z]{2,6})s?\)
 scope: text
 exceptions:

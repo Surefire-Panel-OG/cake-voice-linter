@@ -26,7 +26,7 @@
       "fail_min": 3
     },
     "Phrases": {
-      "fail_min": 6
+      "fail_min": 7
     },
     "ReadabilityGrade": {
       "fail_min": 1
@@ -82,6 +82,26 @@
         "write-good.TooWordy": 1,
         "write-good.Passive": 1
       }
+    }
+  },
+  "punctuation_rules": {
+    "SerialComma": {
+      "fail_min": 3
+    },
+    "CommaAfterYear": {
+      "fail_min": 2
+    },
+    "CommaSplice": {
+      "fail_min": 2
+    },
+    "CommaBeforeBut": {
+      "fail_min": 2
+    },
+    "ColonPlacement": {
+      "fail_min": 2
+    },
+    "Spacing": {
+      "fail_min": 3
     }
   }
 }

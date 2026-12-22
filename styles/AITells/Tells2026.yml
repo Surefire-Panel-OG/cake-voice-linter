@@ -20,8 +20,8 @@ tokens:
   - resonate
   - resonates
   - sit with
-  - show up
-  - name it
+  - show up (?:for|as) (?:your|you|yourself|their|our|each other|one another)
+  - show up (?:fully|authentically)
   - carries real weight
   - carries weight
   - the kind of

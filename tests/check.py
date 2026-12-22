@@ -12,11 +12,9 @@ import sys
 ROOT = pathlib.Path(sys.argv[1]).resolve()
 TESTS = ROOT / "tests"
 FIXTURES = TESTS / "fixtures"
-RULES_DIR = ROOT / "styles" / "AITells"
-STYLE = "AITells"
+STYLES = {"AITells": "rules", "Punctuation": "punctuation_rules"}  # style folder: its section in expected.json
 
 expected = json.loads((TESTS / "expected.json").read_text(encoding="utf-8"))
-rules_expected = expected["rules"]
 before_exp = expected["samples"]["before"]
 after_exp = expected["samples"]["after"]
 
@@ -29,17 +27,22 @@ def rel(p):
 
 
 # 1. Every rule file has an expected entry and both fixtures, and nothing is orphaned.
-rule_names = sorted(p.stem for p in RULES_DIR.glob("*.yml"))
-for name in rule_names:
-    if name not in rules_expected:
-        failures.append(f"{name}: no entry in tests/expected.json")
-    for kind in ("fail", "pass"):
-        f = FIXTURES / f"{name}.{kind}.md"
-        if not f.exists():
-            failures.append(f"{name}: missing fixture {rel(f)}")
-for name in rules_expected:
-    if name not in rule_names:
-        failures.append(f"{name}: listed in expected.json but styles/{STYLE}/{name}.yml does not exist")
+rules = []  # (style, name, expected entry)
+for style, section in STYLES.items():
+    names = sorted(p.stem for p in (ROOT / "styles" / style).glob("*.yml"))
+    for name in names:
+        entry = expected[section].get(name)
+        if entry is None:
+            failures.append(f"{name}: no entry in tests/expected.json")
+        else:
+            rules.append((style, name, entry))
+        for kind in ("fail", "pass"):
+            f = FIXTURES / f"{name}.{kind}.md"
+            if not f.exists():
+                failures.append(f"{name}: missing fixture {rel(f)}")
+    for name in expected[section]:
+        if name not in names:
+            failures.append(f"{name}: listed in expected.json but styles/{style}/{name}.yml does not exist")
 
 # 2. Run Vale once over everything.
 targets = sorted(FIXTURES.glob("*.md")) + [ROOT / "samples" / "before.md", ROOT / "samples" / "after.md"]
@@ -72,11 +75,8 @@ def matches(path, check):
 
 # 3. Fixture pairs.
 checked = 0
-for name in rule_names:
-    exp = rules_expected.get(name)
-    if not exp:
-        continue
-    check = f"{STYLE}.{name}"
+for style, name, exp in rules:
+    check = f"{style}.{name}"
     fail_f = FIXTURES / f"{name}.fail.md"
     pass_f = FIXTURES / f"{name}.pass.md"
     if fail_f.exists():
@@ -125,8 +125,8 @@ for n in notes:
 if known_seen:
     print(f"note: samples/after.md raised {known_seen} known alert(s) listed in tests/KNOWN-ISSUES.md")
 if failures:
-    print(f"\nFAILED: {len(failures)} problem(s) across {len(rule_names)} rules")
+    print(f"\nFAILED: {len(failures)} problem(s) across {len(rules)} rules")
     for f in failures:
         print(f"  - {f}")
     sys.exit(1)
-print(f"\nPASSED: {len(rule_names)} rules, {checked} checks ({len(rule_names) * 2} fixtures + 2 samples), 0 failures")
+print(f"\nPASSED: {len(rules)} rules, {checked} checks ({len(rules) * 2} fixtures + 2 samples), 0 failures")

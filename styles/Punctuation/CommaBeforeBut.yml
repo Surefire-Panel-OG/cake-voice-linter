@@ -1,0 +1,9 @@
+extends: existence
+message: "CAKE Voice Linter: '%s' starts a new clause. Put a comma before 'but.'"
+link: https://www.surefirepanel.com/voice-kit
+level: warning
+ignorecase: true
+nonword: true
+# A comma goes before 'but' when what follows could stand alone as a sentence.
+tokens:
+  - '(?<![,;:.?!(]|not|all|nothing|anything|none|last) but (?:I|we|you|he|she|they|it|there)(?:''s|''re|''ve|''ll|’s|’re|’ve|’ll)? \w+'

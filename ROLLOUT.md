@@ -11,7 +11,7 @@ The three things you are setting up, in order:
 ## Before you start
 
 - **Name an owner.** One person holds the brief, the vocabulary file and the rule settings. Everybody else uses copies. Without an owner you will have five briefs in a month.
-- **Pick the tool your team drafts in.** Copilot, Claude, ChatGPT or Gemini. If it is more than one, the brief goes in each, but the checker is the same for all.
+- **Pick the tool your team drafts in.** Copilot, Claude, ChatGPT, or Gemini. If it is more than one, the brief goes in each, but the checker is the same for all.
 - **Pull three of your best sections.** Finished, submitted, won if you have them. You will use them to test the checker and to tune the vocabulary. Nothing in this repo needs them uploaded anywhere.
 
 ## Week 1: one person, one machine
@@ -22,8 +22,8 @@ The owner does this alone. The point is to see the alerts on your own prose befo
 2. **Get this repo.** Either clone it, or click the green Code button on GitHub, Download ZIP, and unzip it into a folder you keep, for example `Documents/voice-linter`.
 3. **Run the samples.** From that folder, `vale sync` once (it fetches two community packages for passive voice and readability), then `vale samples/before.md`. You should see a long list. Then `vale samples/after.md`, which should be close to clean. If the first command fails because your network blocks downloads, delete the `Packages` line from `.vale.ini` and run the AITells rules alone.
 4. **Run your own section.** Save one of your three sections as a `.md` or `.txt` file and run `vale yourfile.md`. If it is a Word file, convert it first: `pandoc "Section 3.docx" -t gfm -o section3.md` (pandoc installs with `brew install pandoc` or from pandoc.org). Read every alert. Decide which ones a good editor at your shop would agree with.
-5. **Tune the vocabulary.** Open `styles/config/vocabularies/Proposals/accept.txt` and add, one per line, every acronym, product name and agency name that got flagged as unknown. This file is yours now. Expect twenty to fifty lines after the first real proposal.
-6. **Turn off what you disagree with.** In `.vale.ini`, under the `[*.{md,txt,markdown}]` line, add a line like `AITells.Triplets = NO` for any rule that annoys you, or change a level with `AITells.Transitions = warning`. Keep EmDash, Vocabulary, NotXButY and ParticipialTails on. Those four are the tells evaluators notice.
+5. **Tune the vocabulary.** Open `styles/config/vocabularies/Proposals/accept.txt` and add, one per line, every acronym, product name, and agency name that got flagged as unknown. This file is yours now. Expect twenty to fifty lines after the first real proposal.
+6. **Turn off what you disagree with.** In `.vale.ini`, under the `[*.{md,txt,markdown}]` line, add a line like `AITells.Triplets = NO` for any rule that annoys you, or change a level with `AITells.Transitions = warning`. Keep EmDash, Vocabulary, NotXButY, and ParticipialTails on. Those four are the tells evaluators notice.
 7. **Record the numbers.** Alerts per 1,000 words on the three sections. Write them down. That is your baseline, and the only measure of whether this is working.
 
 ## Week 2: the brief
@@ -39,7 +39,7 @@ The owner does this alone. The point is to see the alerts on your own prose befo
 
 ## Week 3: the team
 
-1. **Share the folder, not the instructions.** Put the whole repo folder on SharePoint, OneDrive, a shared drive or your git server. Writers copy it; the owner edits it. When the owner changes `accept.txt` or `.vale.ini`, everyone re-copies, or you keep it in git and they pull.
+1. **Share the folder, not the instructions.** Put the whole repo folder on SharePoint, OneDrive, a shared drive, or your git server. Writers copy it; the owner edits it. When the owner changes `accept.txt` or `.vale.ini`, everyone re-copies, or you keep it in git and they pull.
 2. **Each writer installs Vale** (step 1 above) and runs `vale sync` once in their copy.
 3. **Give each writer one of three ways to run it.**
    - Writers who draft in Markdown or a text editor: the Vale extension for VS Code (search "Vale VSCode" in Extensions) shows alerts inline as they type. Point it at the shared `.vale.ini`.
@@ -54,7 +54,12 @@ The owner does this alone. The point is to see the alerts on your own prose befo
      Run it with the Word file as the argument. Alerts show line numbers in the converted file, so the writer reads the alert text and searches Word for the phrase.
    - Writers who draft inside an AI tool: ask the tool to run the critic itself. Paste the alert list back into the chat with "Fix these and keep every fact." That closes the loop without leaving the tool.
 4. **Set the rule of the road.** One sentence, from the owner, in writing: "Run Vale before you send a section to review. Fix the errors. Read the warnings and decide." Alerts are flags for a human, not verdicts. A "furthermore" is sometimes right.
-5. **Install the skill.** `skills/past-performance-rewrite/` is a folder with a `SKILL.md` and a `rewrite-rules.md`. Change Acme to your company in both. Then upload the folder as a skill in Claude (Settings > Capabilities > turn on Create and edit files > Customize > Skills > Upload a skill, as a zip of the folder), in ChatGPT (Plugins > Skills, on Business and Enterprise), or in Gemini (Customize > Skills > Create, pasting the SKILL.md text as the instructions and attaching rewrite-rules.md). Invoke it by name when someone needs a past-performance paragraph from raw facts.
+5. **Install the skill.** `skills/past-performance-rewrite/` is a folder with a `SKILL.md` and a `rewrite-rules.md`. Change Acme to your company in both. Then upload the folder as a skill in the tool you use.
+   - Claude: Settings > Capabilities > turn on Create and edit files > Customize > Skills > Upload a skill, as a zip of the folder.
+   - ChatGPT: Plugins > Skills, on Business and Enterprise.
+   - Gemini: Customize > Skills > Create. Paste the SKILL.md text as the instructions and attach rewrite-rules.md.
+
+   Invoke it by name when someone needs a past-performance paragraph from raw facts.
 
 ## For teams that already use git or CI
 
@@ -66,7 +71,7 @@ The owner does this alone. The point is to see the alerts on your own prose befo
 ## Keeping it alive
 
 - **Monthly, the owner** re-runs the three baseline sections, compares alerts per 1,000 words to the week-one number, and reads `accept.txt` for terms that no longer belong.
-- **When a new tell shows up** (every model release brings one), add a line under `tokens:` in `Vocabulary.yml` or `Phrases.yml`, and add the same word to the banned list in your brief so the model and the checker agree. The rule file is plain text; a change is one line.
+- **When a new tell shows up** (every model release brings one), add a line under `tokens:` in `Vocabulary.yml` or `Phrases.yml`. Add the same word to the banned list in your brief, so the model and the checker agree. The rule file is plain text; a change is one line.
 - **When a rule is wrong for you**, turn it off in `.vale.ini` rather than deleting the file, so an update does not bring it back by surprise.
 - **Tell people what changed.** One line in the team channel each time: "Added FedRAMP and three product names to accept. Turned Triplets down to suggestion."
 
