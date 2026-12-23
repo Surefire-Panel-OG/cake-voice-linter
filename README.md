@@ -28,7 +28,7 @@ Then `vale sync` once and `vale your-draft.md`. This route brings the rules only
 
 **Rolling it out to a whole team?** Read [ROLLOUT.md](ROLLOUT.md): three weeks of small steps, from one machine to every writer, with the Word route, the shared-folder route and the git route.
 
-The paid kit adds the full brief, the few-shot samples, the rewrite and critic passes, setup instructions for every tool, and the research behind it, plus a seat at the live workshop: https://www.surefirepanel.com/voice-kit
+The paid kit adds two tools. Sound Human asks you questions, then rewrites the draft from your answers. Cold Read points at sentences that say nothing, and it changes nothing. The kit also has the full brief, the few-shot samples, the voice pass, setup instructions for every tool, and the research behind it. Every kit includes a seat at the live workshop: https://www.surefirepanel.com/voice-kit
 
 ## Install Vale
 
